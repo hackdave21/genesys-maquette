@@ -151,6 +151,14 @@
     text-underline-offset: 0.2em;
   }
 
+  /* Étoile de mise en avant (vidéos) : remplie quand la vidéo est en avant */
+  .feature-toggle[aria-pressed="true"] {
+    color: var(--highlight);
+  }
+  .feature-toggle[aria-pressed="true"] > svg {
+    fill: currentColor;
+  }
+
   /* Le détail, quand il est dans le tiroir, s'affiche sans carte */
   .drawer > #devis-detail {
     border: 0;

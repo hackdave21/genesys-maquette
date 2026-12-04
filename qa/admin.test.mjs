@@ -6,6 +6,7 @@ import { start } from './server.mjs';
 import { characterization } from './devis.characterization.mjs';
 import { characterization as projetsCharacterization } from './projets.characterization.mjs';
 import { liste as temoListe, ajout as temoAjout, resetData as resetTemo } from './temoignages.characterization.mjs';
+import { liste as videosListe, ajout as videosAjout, ajoutReussi as videosAjoutReussi, resetVideos } from './videos.characterization.mjs';
 
 const server = await start(4177);
 const browser = await chromium.launch();
@@ -316,6 +317,104 @@ await test('Témoignages mobile : liste en cartes, sans débordement', 'admin/te
 }, { width: 360, height: 760 });
 
 await test('Ajout de témoignage mobile : sans débordement', 'admin/temoignages-ajouter.html', async (page) => {
+  assert.equal(await noOverflow(page), true);
+}, { width: 360, height: 760 });
+
+// --- Vidéos ----------------------------------------------------------------
+for (const [name, fn] of videosListe) await test(`${name} (comportement d’origine conservé)`, 'admin/videos-liste.html', fn, { width: 1440, height: 900 });
+for (const [name, fn] of videosAjout) await test(`${name} (comportement d’origine conservé)`, 'admin/videos-ajouter.html', fn, { width: 1440, height: 900 });
+for (const [name, fn] of videosAjoutReussi) await test(`${name} (défaut corrigé : plantait sur l’ancienne page)`, 'admin/videos-ajouter.html', fn, { width: 1440, height: 900 });
+
+await test('Vidéos : un ajout arrive en tête, avec une notification', 'admin/videos-ajouter.html', async (page) => {
+  await resetVideos(page);
+  await page.fill('#title', 'Spot Cajou Togo');
+  await page.fill('#url', 'https://vimeo.com/76979871');
+  await Promise.all([page.waitForURL(/videos-liste\.html$/), page.click('#form-video [type="submit"]')]);
+  assert.equal(await page.locator('#videos-grid .video-card h3 >> nth=0').textContent(), 'Spot Cajou Togo');
+  await page.waitForSelector('.toast-success:has-text("Vidéo ajoutée : Spot Cajou Togo")');
+});
+
+await test('Vidéos : aperçu seulement pour un lien reconnu, sans décaler la page', 'admin/videos-ajouter.html', async (page) => {
+  await resetVideos(page);
+  // Position du bouton avant toute saisie (un message d'erreur, lui, peut légitimement décaler)
+  const before = await page.locator('#form-video [type="submit"]').boundingBox();
+  await page.fill('#url', 'https://exemple.tg/x');
+  await page.locator('#url').blur();
+  assert.equal(await page.locator('[data-video-preview] iframe').count(), 0);
+  assert.equal(await page.isVisible('[data-preview-empty]'), true);
+  await page.fill('#url', 'https://www.youtube.com/watch?v=aqz-KE-bpKQ');
+  await page.locator('#url').blur();
+  assert.match(await page.locator('[data-video-preview] iframe').getAttribute('src'), /youtube-nocookie\.com\/embed\/aqz-KE-bpKQ/);
+  assert.equal(await page.isVisible('[data-preview-empty]'), false);
+  const after = await page.locator('#form-video [type="submit"]').boundingBox();
+  assert.equal(Math.round(after.y), Math.round(before.y), 'l’aperçu a décalé le bouton d’envoi');
+});
+
+await test('Vidéos : image de plus de 5 Mo refusée avec un message précis', 'admin/videos-ajouter.html', async (page) => {
+  await resetVideos(page);
+  await page.setInputFiles('#thumbnail', { name: 'grosse.jpg', mimeType: 'image/jpeg', buffer: Buffer.alloc(6 * 1024 * 1024) });
+  assert.match(await page.textContent('#thumbnail-error'), /6,0 Mo : la limite est de 5 Mo/);
+  assert.equal(await attr(page, '#thumbnail', 'aria-invalid'), 'true');
+});
+
+await test('Vidéos : stockage du navigateur plein → message, saisie conservée', 'admin/videos-ajouter.html', async (page) => {
+  await resetVideos(page);
+  await page.evaluate(() => {
+    const orig = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) { if (k === 'genesys_videos') throw new DOMException('plein', 'QuotaExceededError'); return orig.call(this, k, v); };
+  });
+  await page.fill('#title', 'Trop lourde');
+  await page.fill('#url', 'https://youtu.be/aqz-KE-bpKQ');
+  await page.click('#form-video [type="submit"]');
+  await page.waitForSelector('.toast-error');
+  assert.match(page.url(), /videos-ajouter\.html$/);
+  assert.equal(await page.inputValue('#title'), 'Trop lourde');
+});
+
+await test('Vidéos : un titre contenant du code n’est jamais exécuté', 'admin/videos-liste.html', async (page) => {
+  await resetVideos(page);
+  await page.evaluate(() => {
+    const list = JSON.parse(localStorage.getItem('genesys_videos'));
+    list.push({ id: String(Date.now()), title: '<img src=x onerror="window.__xss=1">', category: 'Reels', desc: '<script>window.__xss=2</script>', url: 'https://youtu.be/aqz-KE-bpKQ', thumbnail: 'javascript:window.__xss=3', status: 'visible', featured: false });
+    localStorage.setItem('genesys_videos', JSON.stringify(list));
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.equal(await page.evaluate(() => window.__xss), undefined);
+  assert.match(await page.locator('#videos-grid .video-card h3 >> nth=0').textContent(), /<img src=x/);
+  await resetVideos(page);
+});
+
+await test('Vidéos : étoile au clavier (état annoncé, focus conservé), compteurs', 'admin/videos-liste.html', async (page) => {
+  await resetVideos(page);
+  assert.deepEqual(await page.locator('[data-videos-filters] [data-count]').allTextContents(), ['(4)', '(1)', '(1)', '(1)', '(1)']);
+  const star = page.locator('.video-card:has-text("Teranga") [data-action="feature"]');
+  assert.equal(await star.getAttribute('aria-pressed'), 'false');
+  await star.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-pressed')), 'true');
+  assert.match(await page.locator('.video-card:has-text("Teranga")').textContent(), /En avant/);
+  await resetVideos(page);
+});
+
+await test('Vidéos : tiroir validé, lien non reconnu refusé', 'admin/videos-liste.html', async (page) => {
+  await resetVideos(page);
+  await page.click('.video-card:has-text("Ecobank") [data-action="edit"]');
+  await page.waitForTimeout(400);
+  await page.fill('#edit-url', 'https://exemple.tg/video');
+  await page.click('#form-edit [type="submit"]');
+  assert.match(await page.textContent('#edit-url-error'), /YouTube ou Vimeo/);
+  assert.equal(await page.locator('#edit-drawer').evaluate((d) => d.open), true);
+});
+
+await test('Vidéos : recherche sans résultat → état vide', 'admin/videos-liste.html', async (page) => {
+  await page.fill('#search-input', 'introuvable');
+  assert.equal(await page.isVisible('[data-videos-empty]'), true);
+  assert.equal(await page.isVisible('#videos-grid'), false);
+});
+
+await test('Vidéos mobile : liste et ajout sans débordement', 'admin/videos-liste.html', async (page) => {
+  assert.equal(await noOverflow(page), true);
+  await page.goto(`${server.url}/admin/videos-ajouter.html`, { waitUntil: 'networkidle' });
   assert.equal(await noOverflow(page), true);
 }, { width: 360, height: 760 });
 
