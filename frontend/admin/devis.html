@@ -1,477 +1,300 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 
 <head>
+  <!-- @partial head -->
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="assets/favicon.PNG">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestion des Devis - GENESYS Admin</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: { orange: '#FF6B2B', gold: '#C5A572', green: '#00A86B' }
-          },
-          fontFamily: {
-            jakarta: ['Plus Jakarta Sans', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <style>
-    .lucide {
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    html,
-    body {
-      height: 100%;
-    }
-
-    tr.row-active td {
-      background: rgba(255, 107, 43, 0.06);
-    }
-
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-  </style>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t})()</script>
+  <meta name="theme-color" content="#FBF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1F33" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="../assets/fonts/gotham/Gotham-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/gotham/Gotham-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <!-- @end head -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Demandes de devis, administration Genesys</title>
 </head>
 
-<body class="bg-[#070707] text-white font-jakarta antialiased h-screen flex overflow-hidden">
-
-  <!-- Sidebar Backdrop -->
-  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden transition-opacity duration-300"
-    onclick="toggleSidebar()"></div>
-
-  <!-- Detail Backdrop -->
-  <div id="detail-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden transition-opacity duration-300"
-    onclick="closeDetail()"></div>
-
-  <!-- SIDEBAR -->
-  <aside id="sidebar"
-    class="w-56 bg-[#0d0d0d] border-r border-[#1f1f1f] flex flex-col flex-shrink-0 fixed inset-y-0 left-0 z-50 -translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out">
-    <div class="p-5 border-b border-[#1f1f1f] flex items-center justify-between">
-      <div>
-        <a href="../index.html" class="block mb-2">
-          <img src="assets/logo.PNG" alt="GENESYS" class="h-7 w-auto">
-        </a>
-        <span class="text-[10px] text-[#444] uppercase tracking-widest font-medium">Admin Panel</span>
-      </div>
-      <button onclick="toggleSidebar()" class="md:hidden text-[#888] hover:text-white p-1" title="Fermer le menu">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-    </div>
-    <nav class="flex-1 p-4 flex flex-col gap-1 overflow-y-auto hide-scrollbar">
-      <p class="text-[9px] text-[#333] uppercase tracking-widest font-bold px-3 py-2">Général</p>
-      <a href="dashboard.html"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Tableau de bord
+<body>
+  <div class="admin-shell">
+    <!-- @partial admin-sidebar -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <aside class="admin-sidebar">
+      <a href="../admin/dashboard.html" class="admin-brand">
+        <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+        <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+        <span>Genesys<small>Administration</small></span>
       </a>
-      <a href="devis.html"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="clipboard-list" class="w-4 h-4"></i> Demandes de Devis
-      </a>
-      <a href="projets.html"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="clapperboard" class="w-4 h-4"></i> Projets & Kanban
-      </a>
-      <a href="#"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="users" class="w-4 h-4"></i> Clients & Contacts
-      </a>
-
-      <p class="text-[9px] text-[#333] uppercase tracking-widest font-bold px-3 py-2 mt-3">Contenu Site</p>
-      <!-- Témoignages -->
-      <div>
-        <button onclick="toggleSubmenu('submenu-temoignages')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <i data-lucide="message-square" class="w-4 h-4"></i> Témoignages
-          </span>
-          <i data-lucide="chevron-down" id="arrow-temoignages"
-            class="w-3.5 h-3.5 transition-transform duration-200"></i>
-        </button>
-        <div id="submenu-temoignages" class="hidden flex-col gap-1 pl-9 mt-1">
-          <a href="temoignages-ajouter.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Ajouter un témoignage
+      <nav class="admin-nav" aria-label="Administration">
+        <div class="admin-nav-group">
+          <p class="admin-nav-label">Activité</p>
+          <a href="../admin/dashboard.html" class="admin-nav-link" data-nav="dashboard.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#layout-dashboard"></use></svg> Tableau de bord
           </a>
-          <a href="temoignages-liste.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Liste témoignages
+          <a href="../admin/devis.html" class="admin-nav-link" data-nav="devis.html" aria-current="page">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#clipboard-list"></use></svg> Demandes de devis
+          </a>
+          <a href="../admin/projets.html" class="admin-nav-link" data-nav="projets.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#kanban"></use></svg> Projets
+          </a>
+          <a class="admin-nav-link" role="link" aria-disabled="true">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#users"></use></svg> Clients <span class="badge">Bientôt</span>
           </a>
         </div>
-      </div>
 
-      <!-- Vidéos -->
-      <div>
-        <button onclick="toggleSubmenu('submenu-videos')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <i data-lucide="video" class="w-4 h-4"></i> Vidéos
-          </span>
-          <i data-lucide="chevron-down" id="arrow-videos" class="w-3.5 h-3.5 transition-transform duration-200"></i>
-        </button>
-        <div id="submenu-videos" class="hidden flex-col gap-1 pl-9 mt-1">
-          <a href="videos-ajouter.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Ajouter une vidéo
-          </a>
-          <a href="videos-liste.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Liste vidéos
-          </a>
+        <div class="admin-nav-group">
+          <p class="admin-nav-label">Contenu du site</p>
+          <button type="button" class="admin-nav-link" aria-expanded="false" aria-controls="subnav-temoignages" data-disclosure data-nav-group="temoignages-liste.html temoignages-ajouter.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#message-square-quote"></use></svg> Témoignages
+            <svg class="chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
+          </button>
+          <div id="subnav-temoignages" class="admin-subnav" hidden>
+            <a href="../admin/temoignages-liste.html" class="admin-nav-link" data-nav="temoignages-liste.html">Tous les témoignages</a>
+            <a href="../admin/temoignages-ajouter.html" class="admin-nav-link" data-nav="temoignages-ajouter.html">Ajouter un témoignage</a>
+          </div>
+
+          <button type="button" class="admin-nav-link" aria-expanded="false" aria-controls="subnav-videos" data-disclosure data-nav-group="videos-liste.html videos-ajouter.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#video"></use></svg> Vidéos
+            <svg class="chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
+          </button>
+          <div id="subnav-videos" class="admin-subnav" hidden>
+            <a href="../admin/videos-liste.html" class="admin-nav-link" data-nav="videos-liste.html">Toutes les vidéos</a>
+            <a href="../admin/videos-ajouter.html" class="admin-nav-link" data-nav="videos-ajouter.html">Ajouter une vidéo</a>
+          </div>
         </div>
-      </div>
-
-
-
-      <div class="mt-auto pt-4 border-t border-[#1a1a1a]">
-        <a href="#"
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <i data-lucide="settings" class="w-4 h-4"></i> Configuration
+      </nav>
+      <div class="admin-nav-footer">
+        <a class="admin-nav-link" role="link" aria-disabled="true">
+          <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#settings"></use></svg> Réglages <span class="badge">Bientôt</span>
         </a>
-        <a href="../index.html"
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <i data-lucide="external-link" class="w-4 h-4"></i> Voir le site
+        <a href="../index.html" class="admin-nav-link">
+          <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#external-link"></use></svg> Voir le site
         </a>
       </div>
-    </nav>
-  </aside>
+    </aside>
+    <!-- @end admin-sidebar -->
 
-  <!-- MAIN -->
-  <div class="flex-1 flex flex-col overflow-hidden">
-    <header
-      class="h-14 bg-[#0a0a0a] border-b border-[#1a1a1a] px-4 md:px-6 flex items-center justify-between flex-shrink-0">
-      <div class="flex items-center gap-3">
-        <button onclick="toggleSidebar()" class="md:hidden text-[#888] hover:text-white transition-colors p-1"
-          title="Menu">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-        <h1 class="font-jakarta text-base md:text-lg font-bold">Demandes de Devis</h1>
-      </div>
-      <div class="flex items-center gap-3">
-        <button class="text-[#666] hover:text-white transition-colors"><i data-lucide="bell"
-            class="w-4 h-4"></i></button>
-        <div class="flex items-center gap-2 md:gap-4">
-          <div class="flex items-center gap-2">
-            <div
-              class="w-7 h-7 md:w-8 md:h-8 bg-brand-orange rounded-full flex items-center justify-center text-xs font-bold">
-              TA</div>
-            <span class="text-xs md:text-sm text-[#888] hidden sm:inline">Thierry Amenyah</span>
-          </div>
-          <a href="login.html" class="text-[#666] hover:text-red-400 transition-colors" title="Déconnexion">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
+    <div>
+      <!-- @partial admin-topbar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar-start">
+          <button type="button" class="btn btn-icon btn-ghost menu-toggle" data-dialog-open="admin-menu" aria-label="Ouvrir le menu">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#menu"></use></svg>
+          </button>
+          <a href="../admin/dashboard.html" class="admin-topbar-logo" aria-label="Tableau de bord">
+            <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+            <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
           </a>
         </div>
-      </div>
-    </header>
-
-    <!-- CONTENT SPLIT -->
-    <div class="flex-1 overflow-hidden flex">
-
-      <!-- LIST PANEL -->
-      <div class="flex-1 overflow-y-auto p-5 flex flex-col gap-4">
-        <!-- FILTERS -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-wrap">
-          <div class="flex gap-2 flex-wrap items-center">
-            <button
-              class="f-pill bg-brand-orange/10 border border-brand-orange text-brand-orange px-4 py-1.5 rounded-full text-xs font-semibold"
-              onclick="filterDevis(this,'all')">
-              Tous <span class="bg-brand-orange text-white rounded-full px-1.5 ml-1 text-[9px]">12</span>
-            </button>
-            <button
-              class="f-pill bg-transparent border border-[#2a2a2a] text-[#666] px-4 py-1.5 rounded-full text-xs font-semibold hover:border-[#444] hover:text-[#ccc] transition-colors"
-              onclick="filterDevis(this,'Nouveau')">Nouveau</button>
-            <button
-              class="f-pill bg-transparent border border-[#2a2a2a] text-[#666] px-4 py-1.5 rounded-full text-xs font-semibold hover:border-[#444] hover:text-[#ccc] transition-colors"
-              onclick="filterDevis(this,'Envoyé')">Devis Envoyé</button>
-            <button
-              class="f-pill bg-transparent border border-[#2a2a2a] text-[#666] px-4 py-1.5 rounded-full text-xs font-semibold hover:border-[#444] hover:text-[#ccc] transition-colors"
-              onclick="filterDevis(this,'Accepté')">Accepté</button>
-            <button
-              class="f-pill bg-transparent border border-[#2a2a2a] text-[#666] px-4 py-1.5 rounded-full text-xs font-semibold hover:border-[#444] hover:text-[#ccc] transition-colors"
-              onclick="filterDevis(this,'Refusé')">Refusé</button>
+        <div class="admin-topbar-end">
+          <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle>
+            <svg class="dark:hidden" aria-hidden="true"><use href="../assets/icons/sprite.svg#moon"></use></svg>
+            <svg class="hidden dark:block" aria-hidden="true"><use href="../assets/icons/sprite.svg#sun"></use></svg>
+          </button>
+          <div class="admin-user">
+            <span class="avatar avatar-sm" aria-hidden="true">TA</span>
+            <span class="admin-user-name"><span class="block font-medium">Thierry Amenyah</span><span class="block text-secondary">Administrateur</span></span>
           </div>
-
-          <div class="relative flex items-center w-full sm:w-auto sm:ml-auto">
-            <input type="text" placeholder="Rechercher..."
-              class="w-full sm:w-auto bg-[#0d0d0d] border border-[#2a2a2a] rounded-lg pl-8 pr-3 py-2 text-xs text-white placeholder:text-[#555] font-jakarta focus:border-brand-orange outline-none">
-            <i data-lucide="search" class="w-3.5 h-3.5 text-[#555] absolute left-2.5"></i>
-          </div>
+          <a href="../admin/login.html" class="btn btn-icon btn-ghost" aria-label="Se déconnecter" title="Se déconnecter">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#log-out"></use></svg>
+          </a>
         </div>
+      </header>
 
-        <!-- TABLE -->
-        <div class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[700px] border-collapse">
-              <thead>
-                <tr class="border-b border-[#1a1a1a]">
-                  <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-3 px-4 font-bold">Client</th>
-                  <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-3 px-4 font-bold">Service
-                    demandé</th>
-                  <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-3 px-4 font-bold">Budget</th>
-                  <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-3 px-4 font-bold">Statut</th>
-                  <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-3 px-4 font-bold">Date</th>
-                </tr>
-              </thead>
-              <tbody id="devis-table">
-
-                <tr
-                  class="devis-row row-active border-b border-[#111] cursor-pointer hover:bg-brand-orange/5 transition-colors"
-                  data-status="Nouveau"
-                  onclick="selectRow(this,'Hotel Sarakawa','Hôtel Sarakawa Lomé','contact@sarakawa.tg','+228 90 12 34 56','Couverture Galas & Fêtes','350k - 700k FCFA','Bonjour, nous aurions besoin d\'une couverture vidéo complète pour notre gala de fin d\'année en décembre 2026.','Nouveau','25 mai 2026')">
-                  <td class="py-3.5 px-4 text-sm font-medium text-white">Hotel Sarakawa</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">Couverture Galas & Fêtes</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">350k – 700k FCFA</td>
-                  <td class="py-3.5 px-4"><span
-                      class="bg-brand-orange/15 text-brand-orange text-[10px] font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1"><span
-                        class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>Nouveau</span></td>
-                  <td class="py-3.5 px-4 text-xs text-[#555]">Aujourd'hui</td>
-                </tr>
-
-                <tr class="devis-row border-b border-[#111] cursor-pointer hover:bg-brand-orange/5 transition-colors"
-                  data-status="Envoyé"
-                  onclick="selectRow(this,'NGO Espoir Togo','ONG Espoir Togo','contact@espoir-togo.org','+228 91 23 45 67','Film Institutionnel 3 min','Sur devis','Dans le cadre de notre projet de sensibilisation, nous recherchons une agence pour réaliser un court documentaire institutionnel de 3 minutes.','Envoyé','24 mai 2026')">
-                  <td class="py-3.5 px-4 text-sm font-medium text-white">NGO Espoir Togo</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">Film Institutionnel 3 min</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">Sur devis</td>
-                  <td class="py-3.5 px-4"><span
-                      class="bg-brand-gold/15 text-brand-gold text-[10px] font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1"><span
-                        class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>Devis Envoyé</span></td>
-                  <td class="py-3.5 px-4 text-xs text-[#555]">Hier</td>
-                </tr>
-
-                <tr class="devis-row border-b border-[#111] cursor-pointer hover:bg-brand-orange/5 transition-colors"
-                  data-status="Accepté"
-                  onclick="selectRow(this,'Le Belvédère','Le Belvédère Lomé','belvedere@togo.net','+228 92 34 56 78','Pack 4 Reels Promotion','250 000 FCFA','On veut booster nos réservations pour la terrasse cet été. On aimerait 4 Reels bien dynamiques axés sur nos cocktails.','Accepté','23 mai 2026')">
-                  <td class="py-3.5 px-4 text-sm font-medium text-white">Le Belvédère</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">Pack 4 Reels Promotion</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">250 000 FCFA</td>
-                  <td class="py-3.5 px-4"><span
-                      class="bg-brand-green/15 text-brand-green text-[10px] font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1"><span
-                        class="w-1.5 h-1.5 rounded-full bg-brand-green"></span>Accepté</span></td>
-                  <td class="py-3.5 px-4 text-xs text-[#555]">23 mai 2026</td>
-                </tr>
-
-                <tr class="devis-row border-b border-[#111] cursor-pointer hover:bg-brand-orange/5 transition-colors"
-                  data-status="Refusé"
-                  onclick="selectRow(this,'Kofi Mensah','Cabinet Mensah','kofi.mensah@gmail.com','','Spot Publicitaire TV','> 700 000 FCFA','Nous souhaitons lancer une campagne publicitaire pour notre cabinet. Spot de 30 secondes pour TV nationale.','Refusé','20 mai 2026')">
-                  <td class="py-3.5 px-4 text-sm font-medium text-white">Kofi Mensah</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">Spot Publicitaire TV</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">&gt; 700 000 FCFA</td>
-                  <td class="py-3.5 px-4"><span
-                      class="bg-red-500/15 text-red-400 text-[10px] font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1"><span
-                        class="w-1.5 h-1.5 rounded-full bg-red-400"></span>Refusé</span></td>
-                  <td class="py-3.5 px-4 text-xs text-[#555]">20 mai 2026</td>
-                </tr>
-
-                <tr class="devis-row border-b border-[#111] cursor-pointer hover:bg-brand-orange/5 transition-colors"
-                  data-status="Accepté"
-                  onclick="selectRow(this,'Abla Création','Abla Mode','abla@creation.tg','','Vidéo de Défilé','150k - 350k FCFA','Défilé de mode prévu le 12 juin à Lomé. Besoin d\'un aftermovie de 2 minutes.','Accepté','18 mai 2026')">
-                  <td class="py-3.5 px-4 text-sm font-medium text-white">Abla Création</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">Vidéo de Défilé</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">150k – 350k FCFA</td>
-                  <td class="py-3.5 px-4"><span
-                      class="bg-brand-green/15 text-brand-green text-[10px] font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1"><span
-                        class="w-1.5 h-1.5 rounded-full bg-brand-green"></span>Accepté</span></td>
-                  <td class="py-3.5 px-4 text-xs text-[#555]">18 mai 2026</td>
-                </tr>
-
-                <tr class="devis-row cursor-pointer hover:bg-brand-orange/5 transition-colors" data-status="Envoyé"
-                  onclick="selectRow(this,'Ecobank Bénin','Ecobank Bénin','benin.marketing@ecobank.com','','3 Vidéos Institutionnelles','Sur devis','Nous souhaitons réaliser une série de 3 vidéos de témoignages clients au Bénin.','Envoyé','15 mai 2026')">
-                  <td class="py-3.5 px-4 text-sm font-medium text-white">Ecobank Bénin</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">3 Vidéos Institutionnelles</td>
-                  <td class="py-3.5 px-4 text-sm text-[#888]">Sur devis</td>
-                  <td class="py-3.5 px-4"><span
-                      class="bg-brand-gold/15 text-brand-gold text-[10px] font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1"><span
-                        class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>Devis Envoyé</span></td>
-                  <td class="py-3.5 px-4 text-xs text-[#555]">15 mai 2026</td>
-                </tr>
-
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- PAGINATION -->
-        <div class="flex flex-col sm:flex-row gap-3 justify-between items-center text-xs text-[#555]">
-          <span class="text-center sm:text-left">Affichage de 1 à 6 sur 12 demandes</span>
-          <div class="flex gap-2 items-center">
-            <button
-              class="px-3 py-1.5 border border-[#2a2a2a] rounded text-[#666] hover:border-[#444] hover:text-white transition-colors">Précédent</button>
-            <button class="px-3 py-1.5 bg-brand-orange text-white rounded font-bold">1</button>
-            <button
-              class="px-3 py-1.5 border border-[#2a2a2a] rounded text-[#666] hover:border-[#444] hover:text-white transition-colors">2</button>
-            <button
-              class="px-3 py-1.5 border border-[#2a2a2a] rounded text-[#666] hover:border-[#444] hover:text-white transition-colors">Suivant</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- DETAIL PANEL -->
-      <div id="detail-panel"
-        class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-[#0a0a0a] border-l border-[#1a1a1a] p-5 overflow-y-auto flex flex-col gap-4 transition-transform duration-300 ease-in-out translate-x-full lg:translate-x-0 lg:static lg:w-80 lg:z-auto lg:flex-shrink-0">
-        <div class="flex justify-between items-center mb-1">
-          <p class="text-[10px] text-[#555] uppercase tracking-wide font-bold">Détails de la demande</p>
-          <button onclick="closeDetail()" class="lg:hidden text-[#888] hover:text-white p-1" title="Fermer les détails">
-            <i data-lucide="x" class="w-5 h-5"></i>
+      <dialog id="admin-menu" class="drawer drawer-start" aria-label="Menu d’administration">
+        <div class="drawer-header">
+          <a href="../admin/dashboard.html" class="admin-brand border-0 p-0">
+            <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+            <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+            <span>Genesys<small>Administration</small></span>
+          </a>
+          <button type="button" class="btn btn-icon btn-ghost btn-sm" data-dialog-close aria-label="Fermer le menu">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg>
           </button>
         </div>
-        <h2 class="font-jakarta text-base font-bold text-white flex items-center gap-2" id="det-title">
-          <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-orange"></i> Hotel Sarakawa
-        </h2>
+        <div data-admin-nav-mobile></div>
+      </dialog>
+      <!-- @end admin-topbar -->
 
-        <div class="flex flex-col gap-0 bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl overflow-hidden">
-          <div class="flex justify-between p-3.5 border-b border-[#111]">
-            <span class="text-xs text-[#555]">Client</span><span class="text-xs font-medium text-white"
-              id="det-name">Hotel Sarakawa</span>
-          </div>
-          <div class="flex justify-between p-3.5 border-b border-[#111]">
-            <span class="text-xs text-[#555]">Entreprise</span><span class="text-xs font-medium text-white"
-              id="det-company">Hôtel Sarakawa Lomé</span>
-          </div>
-          <div class="flex justify-between p-3.5 border-b border-[#111]">
-            <span class="text-xs text-[#555]">Email</span><span
-              class="text-xs font-medium text-white truncate max-w-[160px]" id="det-email">contact@sarakawa.tg</span>
-          </div>
-          <div class="flex justify-between p-3.5 border-b border-[#111]">
-            <span class="text-xs text-[#555]">Téléphone</span><span class="text-xs font-medium text-white"
-              id="det-phone">+228 90 12 34 56</span>
-          </div>
-          <div class="flex justify-between p-3.5 border-b border-[#111]">
-            <span class="text-xs text-[#555]">Service</span><span
-              class="text-xs font-medium text-white text-right max-w-[160px]" id="det-type">Couverture Galas</span>
-          </div>
-          <div class="flex justify-between p-3.5 border-b border-[#111]">
-            <span class="text-xs text-[#555]">Budget</span><span class="text-xs font-bold text-brand-orange"
-              id="det-budget">350k - 700k FCFA</span>
-          </div>
-          <div class="flex justify-between p-3.5 items-center">
-            <span class="text-xs text-[#555]">Statut</span>
-            <span id="det-status"
-              class="bg-brand-orange/15 text-brand-orange text-[10px] font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>Nouveau
-            </span>
+      <main id="contenu" class="admin-main">
+        <div class="admin-page-header">
+          <div>
+            <h1 class="text-h2 font-bold">Demandes de devis</h1>
+            <p class="mt-1 text-secondary" aria-live="polite" data-devis-count>6 demandes</p>
           </div>
         </div>
 
-        <div>
-          <p class="text-xs text-[#555] mb-2">Message client</p>
-          <p class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-3.5 text-xs text-[#888] leading-relaxed min-h-[80px]"
-            id="det-msg">
-            Bonjour, nous aurions besoin d'une couverture vidéo complète pour notre gala de fin d'année en décembre
-            2026.
-          </p>
-        </div>
+        <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+          <!-- LISTE -->
+          <section aria-label="Liste des demandes">
+            <div class="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par statut" data-chip-group data-devis-filters>
+                <button type="button" class="chip" aria-pressed="true" data-value="all">Tous <span data-count></span></button>
+                <button type="button" class="chip" aria-pressed="false" data-value="Nouveau">Nouveau <span data-count></span></button>
+                <button type="button" class="chip" aria-pressed="false" data-value="Envoyé">Devis envoyé <span data-count></span></button>
+                <button type="button" class="chip" aria-pressed="false" data-value="Accepté">Accepté <span data-count></span></button>
+                <button type="button" class="chip" aria-pressed="false" data-value="Refusé">Refusé <span data-count></span></button>
+              </div>
+              <div class="input-icon lg:w-64">
+                <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#search"></use></svg>
+                <label class="sr-only" for="devis-recherche">Rechercher une demande</label>
+                <input class="input" id="devis-recherche" type="search" placeholder="Client, service…" data-devis-search>
+              </div>
+            </div>
 
-        <div class="flex flex-col gap-2 mt-auto">
-          <button
-            class="w-full bg-brand-orange text-white text-xs font-bold py-3 rounded-lg hover:bg-orange-600 transition-colors">
-            Établir et envoyer le devis
-          </button>
-          <div class="grid grid-cols-2 gap-2">
-            <button
-              class="bg-transparent border border-[#2a2a2a] text-[#888] hover:text-white hover:border-[#444] text-xs font-semibold py-2.5 rounded-lg transition-colors">Refuser</button>
-            <button
-              class="bg-transparent border border-[#2a2a2a] text-[#888] hover:text-white hover:border-[#444] text-xs font-semibold py-2.5 rounded-lg transition-colors">Contacter</button>
+            <div class="table-wrap">
+              <table class="table table-stack">
+                <caption class="sr-only">Demandes de devis. Choisissez une demande pour afficher son détail.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Client</th>
+                    <th scope="col">Service demandé</th>
+                    <th scope="col">Budget</th>
+                    <th scope="col">Statut</th>
+                    <th scope="col">Date</th>
+                  </tr>
+                </thead>
+                <tbody data-devis-rows>
+                  <tr class="devis-row" data-status="Nouveau" data-name="Hotel Sarakawa" data-company="Hôtel Sarakawa Lomé" data-email="contact@sarakawa.tg" data-phone="+228 90 12 34 56" data-service="Couverture Galas &amp; Fêtes" data-budget="350k - 700k FCFA" data-date="25 mai 2026" data-message="Bonjour, nous aurions besoin d’une couverture vidéo complète pour notre gala de fin d’année en décembre 2026.">
+                    <td data-label="Client"><button type="button" class="devis-open">Hotel Sarakawa</button></td>
+                    <td data-label="Service">Couverture Galas &amp; Fêtes</td>
+                    <td data-label="Budget">350k – 700k FCFA</td>
+                    <td data-label="Statut" data-status-cell></td>
+                    <td data-label="Date">Aujourd’hui</td>
+                  </tr>
+                  <tr class="devis-row" data-status="Envoyé" data-name="NGO Espoir Togo" data-company="ONG Espoir Togo" data-email="contact@espoir-togo.org" data-phone="+228 91 23 45 67" data-service="Film Institutionnel 3 min" data-budget="Sur devis" data-date="24 mai 2026" data-message="Dans le cadre de notre projet de sensibilisation, nous recherchons une agence pour réaliser un court documentaire institutionnel de 3 minutes.">
+                    <td data-label="Client"><button type="button" class="devis-open">NGO Espoir Togo</button></td>
+                    <td data-label="Service">Film Institutionnel 3 min</td>
+                    <td data-label="Budget">Sur devis</td>
+                    <td data-label="Statut" data-status-cell></td>
+                    <td data-label="Date">Hier</td>
+                  </tr>
+                  <tr class="devis-row" data-status="Accepté" data-name="Le Belvédère" data-company="Le Belvédère Lomé" data-email="belvedere@togo.net" data-phone="+228 92 34 56 78" data-service="Pack 4 Reels Promotion" data-budget="250 000 FCFA" data-date="23 mai 2026" data-message="On veut booster nos réservations pour la terrasse cet été. On aimerait 4 Reels bien dynamiques axés sur nos cocktails.">
+                    <td data-label="Client"><button type="button" class="devis-open">Le Belvédère</button></td>
+                    <td data-label="Service">Pack 4 Reels Promotion</td>
+                    <td data-label="Budget">250 000 FCFA</td>
+                    <td data-label="Statut" data-status-cell></td>
+                    <td data-label="Date">23 mai 2026</td>
+                  </tr>
+                  <tr class="devis-row" data-status="Refusé" data-name="Kofi Mensah" data-company="Cabinet Mensah" data-email="kofi.mensah@gmail.com" data-phone="" data-service="Spot Publicitaire TV" data-budget="Plus de 700 000 FCFA" data-date="20 mai 2026" data-message="Nous souhaitons lancer une campagne publicitaire pour notre cabinet. Spot de 30 secondes pour TV nationale.">
+                    <td data-label="Client"><button type="button" class="devis-open">Kofi Mensah</button></td>
+                    <td data-label="Service">Spot Publicitaire TV</td>
+                    <td data-label="Budget">Plus de 700 000 FCFA</td>
+                    <td data-label="Statut" data-status-cell></td>
+                    <td data-label="Date">20 mai 2026</td>
+                  </tr>
+                  <tr class="devis-row" data-status="Accepté" data-name="Abla Création" data-company="Abla Mode" data-email="abla@creation.tg" data-phone="" data-service="Vidéo de Défilé" data-budget="150k - 350k FCFA" data-date="18 mai 2026" data-message="Défilé de mode prévu le 12 juin à Lomé. Besoin d’un aftermovie de 2 minutes.">
+                    <td data-label="Client"><button type="button" class="devis-open">Abla Création</button></td>
+                    <td data-label="Service">Vidéo de Défilé</td>
+                    <td data-label="Budget">150k – 350k FCFA</td>
+                    <td data-label="Statut" data-status-cell></td>
+                    <td data-label="Date">18 mai 2026</td>
+                  </tr>
+                  <tr class="devis-row" data-status="Envoyé" data-name="Ecobank Bénin" data-company="Ecobank Bénin" data-email="benin.marketing@ecobank.com" data-phone="" data-service="3 Vidéos Institutionnelles" data-budget="Sur devis" data-date="15 mai 2026" data-message="Nous souhaitons réaliser une série de 3 vidéos de témoignages clients au Bénin.">
+                    <td data-label="Client"><button type="button" class="devis-open">Ecobank Bénin</button></td>
+                    <td data-label="Service">3 Vidéos Institutionnelles</td>
+                    <td data-label="Budget">Sur devis</td>
+                    <td data-label="Statut" data-status-cell></td>
+                    <td data-label="Date">15 mai 2026</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card mt-4" data-devis-empty hidden>
+              <div class="empty-state">
+                <span class="empty-state-icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#search"></use></svg></span>
+                <p class="empty-state-title">Aucune demande ne correspond</p>
+                <p class="empty-state-text">Modifiez la recherche ou choisissez un autre statut.</p>
+                <button type="button" class="btn btn-secondary" data-devis-reset>Afficher toutes les demandes</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- DÉTAIL (panneau sur grand écran, tiroir sinon) -->
+          <div data-devis-detail-slot>
+            <section class="card xl:sticky xl:top-20" id="devis-detail" aria-labelledby="det-title" tabindex="-1">
+              <div class="card-body gap-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-small text-secondary">Détail de la demande</p>
+                    <h2 id="det-title" class="text-h3 font-bold">Hotel Sarakawa</h2>
+                  </div>
+                  <button type="button" class="btn btn-icon btn-ghost btn-sm xl:hidden" data-dialog-close aria-label="Fermer le détail">
+                    <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg>
+                  </button>
+                </div>
+
+                <dl class="grid gap-3 text-small">
+                  <div class="flex justify-between gap-4"><dt class="text-secondary">Client</dt><dd class="text-right font-medium" id="det-name"></dd></div>
+                  <div class="flex justify-between gap-4"><dt class="text-secondary">Entreprise</dt><dd class="text-right font-medium" id="det-company"></dd></div>
+                  <div class="flex justify-between gap-4"><dt class="text-secondary">E-mail</dt><dd class="min-w-0 break-all text-right font-medium" id="det-email"></dd></div>
+                  <div class="flex justify-between gap-4"><dt class="text-secondary">Téléphone</dt><dd class="text-right font-medium" id="det-phone"></dd></div>
+                  <div class="flex justify-between gap-4"><dt class="text-secondary">Service</dt><dd class="text-right font-medium" id="det-type"></dd></div>
+                  <div class="flex justify-between gap-4"><dt class="text-secondary">Budget</dt><dd class="text-right font-bold text-accent" id="det-budget"></dd></div>
+                  <div class="flex items-center justify-between gap-4"><dt class="text-secondary">Statut</dt><dd id="det-status"></dd></div>
+                </dl>
+
+                <div>
+                  <p class="label">Message du client</p>
+                  <p class="mt-2 rounded-md bg-surface-soft p-4 text-small" id="det-msg"></p>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="det-status-select">Changer le statut</label>
+                  <div class="select-wrap">
+                    <select class="select" id="det-status-select">
+                      <option value="Nouveau">Nouveau</option>
+                      <option value="Envoyé">Devis envoyé</option>
+                      <option value="Accepté">Accepté</option>
+                      <option value="Refusé">Refusé</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid gap-2">
+                  <a class="btn btn-primary" id="det-email-link" href="#contenu">
+                    <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#mail"></use></svg>
+                    <span>Répondre par e-mail</span>
+                  </a>
+                  <a class="btn btn-whatsapp" id="det-whatsapp" target="_blank" rel="noopener" href="#contenu">
+                    <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#whatsapp"></use></svg>
+                    <span>Écrire sur WhatsApp</span>
+                  </a>
+                </div>
+
+                <p class="flex items-center gap-2 text-small text-secondary" id="det-date"></p>
+              </div>
+            </section>
           </div>
-          <p class="text-[9px] text-[#444] text-center flex items-center justify-center gap-1" id="det-date">
-            <i data-lucide="clock" class="w-3 h-3"></i> Reçu le 25 mai 2026
-          </p>
         </div>
-      </div>
-
+      </main>
     </div>
   </div>
 
-  <script src="assets/admin-common.js"></script>
-  <script>
-    function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const backdrop = document.getElementById('sidebar-backdrop');
-      if (sidebar.classList.contains('-translate-x-full')) {
-        sidebar.classList.remove('-translate-x-full');
-        backdrop.classList.remove('hidden');
-      } else {
-        sidebar.classList.add('-translate-x-full');
-        backdrop.classList.add('hidden');
-      }
-    }
+  <dialog id="devis-drawer" class="drawer" aria-labelledby="det-title"></dialog>
 
-    function closeDetail() {
-      const detail = document.getElementById('detail-panel');
-      const backdrop = document.getElementById('detail-backdrop');
-      detail.classList.add('translate-x-full');
-      backdrop.classList.add('hidden');
-    }
+  <dialog id="devis-confirm" class="modal" aria-labelledby="devis-confirm-title" aria-describedby="devis-confirm-text">
+    <div class="modal-header">
+      <h2 id="devis-confirm-title" class="modal-title">Refuser cette demande ?</h2>
+    </div>
+    <p class="modal-body" id="devis-confirm-text">La demande passera au statut « Refusé ». Vous pourrez la rouvrir en changeant son statut.</p>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost" data-dialog-close value="annuler">Annuler</button>
+      <button type="button" class="btn btn-danger" data-dialog-close value="confirmer">Refuser la demande</button>
+    </div>
+  </dialog>
 
-    function filterDevis(el, status) {
-      document.querySelectorAll('.f-pill').forEach(b => {
-        b.className = 'f-pill bg-transparent border border-[#2a2a2a] text-[#666] px-4 py-1.5 rounded-full text-xs font-semibold hover:border-[#444] hover:text-[#ccc] transition-colors';
-      });
-      el.className = 'f-pill bg-brand-orange/10 border border-brand-orange text-brand-orange px-4 py-1.5 rounded-full text-xs font-semibold';
-
-      document.querySelectorAll('.devis-row').forEach(row => {
-        if (status === 'all' || row.dataset.status === status) {
-          row.style.display = '';
-        } else {
-          row.style.display = 'none';
-        }
-      });
-    }
-
-    function selectRow(el, name, company, email, phone, type, budget, msg, status, date) {
-      document.querySelectorAll('.devis-row').forEach(r => r.classList.remove('row-active'));
-      el.classList.add('row-active');
-
-      document.getElementById('det-title').innerHTML = `<i data-lucide="clipboard-list" class="w-4 h-4 text-brand-orange"></i> ${name}`;
-      document.getElementById('det-name').textContent = name;
-      document.getElementById('det-company').textContent = company || 'Non spécifié';
-      document.getElementById('det-email').textContent = email;
-      document.getElementById('det-phone').textContent = phone || 'Non spécifié';
-      document.getElementById('det-type').textContent = type;
-      document.getElementById('det-budget').textContent = budget;
-      document.getElementById('det-msg').textContent = msg;
-      document.getElementById('det-date').innerHTML = `<i data-lucide="clock" class="w-3 h-3"></i> Reçu le ${date}`;
-
-      const st = document.getElementById('det-status');
-      const configs = {
-        'Nouveau': ['bg-brand-orange/15 text-brand-orange', 'bg-brand-orange'],
-        'Envoyé': ['bg-brand-gold/15 text-brand-gold', 'bg-brand-gold'],
-        'Accepté': ['bg-brand-green/15 text-brand-green', 'bg-brand-green'],
-        'Refusé': ['bg-red-500/15 text-red-400', 'bg-red-400'],
-      };
-      const [badge, dot] = configs[status] || configs['Nouveau'];
-      st.className = `${badge} text-[10px] font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1`;
-      st.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot}"></span>${status}`;
-
-      // Open detail drawer on mobile
-      const detail = document.getElementById('detail-panel');
-      const detailBackdrop = document.getElementById('detail-backdrop');
-      detail.classList.remove('translate-x-full');
-      detailBackdrop.classList.remove('hidden');
-
-      lucide.createIcons();
-    }
-
-    lucide.createIcons();
-  </script>
+  <!-- @partial admin-scripts -->
+  <script src="../assets/js/theme.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/admin.js" defer></script>
+  <!-- @end admin-scripts -->
+  <script src="../assets/js/admin-devis.js" defer></script>
 </body>
 
 </html>

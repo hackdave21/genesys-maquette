@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Administration : listes sélectionnables (devis, témoignages, vidéos)
+   ========================================================================== */
+
+@layer components {
+  /* Ligne sélectionnable : toute la ligne est cliquable, le nom est un vrai
+     bouton pour le clavier et les lecteurs d'écran. */
+  .devis-row {
+    cursor: pointer;
+  }
+  .devis-row[aria-current="true"] {
+    background-color: var(--brand-soft-bg);
+    box-shadow: inset 3px 0 0 var(--action-primary);
+  }
+  .devis-row[aria-current="true"]:hover {
+    background-color: var(--brand-soft-bg);
+  }
+  .devis-open {
+    color: var(--fg-primary);
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .devis-open:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  @media (max-width: 767px) {
+    .table-stack .devis-row[aria-current="true"] {
+      border-color: var(--action-primary);
+      box-shadow: none;
+    }
+  }
+  /* Le détail, quand il est dans le tiroir, s'affiche sans carte */
+  .drawer > #devis-detail {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow-y: auto;
+  }
+}

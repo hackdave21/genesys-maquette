@@ -3,6 +3,7 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { start } from './server.mjs';
+import { characterization } from './devis.characterization.mjs';
 
 const server = await start(4177);
 const browser = await chromium.launch();
@@ -93,6 +94,87 @@ await test('Tableau de bord mobile : sans débordement, tableau empilé, tiroir 
   await page.click('.admin-topbar .menu-toggle');
   await page.waitForTimeout(400);
   assert.equal(await page.locator('#admin-menu [aria-current="page"]').isVisible(), true);
+}, { width: 360, height: 760 });
+
+// --- Demandes de devis ---------------------------------------------------
+for (const [name, fn] of characterization) await test(`${name} (comportement d’origine conservé)`, 'admin/devis.html', fn, { width: 1440, height: 900 });
+
+await test('Devis : compteurs calculés, pagination factice retirée', 'admin/devis.html', async (page) => {
+  const counts = await page.locator('[data-devis-filters] .chip [data-count]').allTextContents();
+  assert.deepEqual(counts, ['(6)', '(1)', '(2)', '(2)', '(1)']);
+  assert.equal(await page.textContent('[data-devis-count]'), '6 demandes');
+  assert.equal(await page.getByText(/sur 12/).count(), 0);
+});
+
+await test('Devis : recherche par client ou service, état vide', 'admin/devis.html', async (page) => {
+  await page.fill('[data-devis-search]', 'ecobank');
+  assert.deepEqual(await page.locator('tr.devis-row:visible .devis-open').allTextContents(), ['Ecobank Bénin']);
+  assert.equal(await page.textContent('[data-devis-count]'), '1 demande affichée sur 6');
+  await page.fill('[data-devis-search]', 'reels');
+  assert.deepEqual(await page.locator('tr.devis-row:visible .devis-open').allTextContents(), ['Le Belvédère']);
+  await page.fill('[data-devis-search]', 'introuvable');
+  assert.equal(await page.isVisible('[data-devis-empty]'), true);
+  await page.click('[data-devis-reset]');
+  assert.equal(await page.locator('tr.devis-row:visible').count(), 6);
+}, { width: 1440, height: 900 });
+
+await test('Devis : sélection au clavier, ligne marquée', 'admin/devis.html', async (page) => {
+  await page.focus('tr.devis-row:has-text("Le Belvédère") .devis-open');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.textContent('#det-title'), 'Le Belvédère');
+  assert.equal(await attr(page, 'tr.devis-row:has-text("Le Belvédère")', 'aria-current'), 'true');
+  assert.equal(await attr(page, 'tr.devis-row:has-text("Hotel Sarakawa")', 'aria-current'), null);
+}, { width: 1440, height: 900 });
+
+await test('Devis : e-mail prérempli, WhatsApp seulement avec un numéro', 'admin/devis.html', async (page) => {
+  await page.click('tr.devis-row:has-text("NGO Espoir Togo") .devis-open');
+  assert.ok(decodeURIComponent(await attr(page, '#det-email-link', 'href')).startsWith('mailto:contact@espoir-togo.org?subject=Votre demande de devis : Film Institutionnel 3 min&body='));
+  assert.equal(await attr(page, '#det-whatsapp', 'href'), 'https://wa.me/22891234567');
+  assert.equal(await page.isVisible('#det-whatsapp'), true);
+  await page.click('tr.devis-row:has-text("Kofi Mensah") .devis-open');
+  assert.equal(await page.isVisible('#det-whatsapp'), false);
+}, { width: 1440, height: 900 });
+
+await test('Devis : changement de statut enregistré et conservé au rechargement', 'admin/devis.html', async (page) => {
+  await page.evaluate(() => localStorage.removeItem('genesys_devis_statuts'));
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.click('tr.devis-row:has-text("Hotel Sarakawa") .devis-open');
+  await page.selectOption('#det-status-select', 'Accepté');
+  await page.waitForSelector('.toast-success');
+  assert.match(await page.textContent('tr.devis-row:has-text("Hotel Sarakawa") [data-status-cell]'), /Accepté/);
+  assert.equal(await page.locator('[data-value="Accepté"] [data-count]').textContent(), '(3)');
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.match(await page.textContent('tr.devis-row:has-text("Hotel Sarakawa") [data-status-cell]'), /Accepté/);
+  await page.evaluate(() => localStorage.removeItem('genesys_devis_statuts'));
+}, { width: 1440, height: 900 });
+
+await test('Devis : refus soumis à confirmation, annulation restaure le statut', 'admin/devis.html', async (page) => {
+  await page.evaluate(() => localStorage.removeItem('genesys_devis_statuts'));
+  await page.click('tr.devis-row:has-text("Le Belvédère") .devis-open');
+  await page.selectOption('#det-status-select', 'Refusé');
+  assert.equal(await page.locator('#devis-confirm').evaluate((d) => d.open), true);
+  await page.click('#devis-confirm [value="annuler"]');
+  // L'événement « close » d'un <dialog> est diffusé de façon asynchrone
+  await page.waitForFunction(() => document.getElementById('det-status-select').value === 'Accepté');
+  assert.equal(await page.inputValue('#det-status-select'), 'Accepté');
+  assert.match(await page.textContent('tr.devis-row:has-text("Le Belvédère") [data-status-cell]'), /Accepté/);
+  await page.selectOption('#det-status-select', 'Refusé');
+  await page.click('#devis-confirm [value="confirmer"]');
+  await page.waitForSelector('.toast-success');
+  assert.match(await page.textContent('tr.devis-row:has-text("Le Belvédère") [data-status-cell]'), /Refusé/);
+  await page.evaluate(() => localStorage.removeItem('genesys_devis_statuts'));
+}, { width: 1440, height: 900 });
+
+await test('Devis mobile : détail en tiroir, fermeture et retour', 'admin/devis.html', async (page) => {
+  assert.equal(await noOverflow(page), true);
+  assert.equal(await page.isVisible('#devis-detail'), false, 'détail masqué avant sélection');
+  await page.click('tr.devis-row:has-text("Abla Création") .devis-open');
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('#devis-drawer').evaluate((d) => d.open), true);
+  assert.equal(await page.textContent('#det-title'), 'Abla Création');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('#devis-drawer').evaluate((d) => d.open), false);
 }, { width: 360, height: 760 });
 
 await browser.close();
