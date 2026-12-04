@@ -677,3 +677,18 @@ Défauts trouvés et corrigés par les tests pendant cette phase : libellé du b
 | Tests | `qa/layout.test.mjs` (`npm run test:layout`) | 8 tests : navigation, page active, lien d'évitement, thème, menu mobile, couverture d'écran, boutons non tronqués, bas de page non masqué, cibles tactiles, admin desktop et mobile, identifiants uniques |
 
 Défauts trouvés et corrigés pendant la phase : menu mobile limité à la hauteur de l'en-tête (effet du `backdrop-filter`), bouton « Demander un devis » tronqué à 360 px, lien du logo trop petit (32 px), lien d'évitement de l'admin mal placé, barre mobile hors zone de repère.
+
+### Phase 4 — en cours
+
+| Page | Statut | Points notables |
+|---|---|---|
+| `index.html` (accueil) | ✅ migrée le 4 décembre 2026 | Hero : titre, appels à l'action, chiffres clés en ligne sobre ; showreel encadré par l'arc « découpe » (seule animation orchestrée du site, tracée une fois, instantanée en mouvement réduit). Réalisations en cartes cliquables, 4 packs avec lien vers le devis pré-rempli (`contact.html?pack=…`), méthode en 4 étapes numérotées, témoignage, bandeau final devis + WhatsApp. Styles : `src/styles/pages/home.css` |
+| `contact.html` | ✅ migrée le 4 décembre 2026 | Vrai formulaire validé (`forms.js`), budget en pastilles radio, type de projet pré-rempli par `?pack=`. **Envoi sans faux succès** (`assets/js/contact.js`) : avec `data-endpoint`, envoi JSON au serveur (chargement, succès, erreur avec données conservées) ; sans serveur, la demande rédigée est envoyée en un clic par WhatsApp ou e-mail. Coordonnées, horaires et réseaux en colonne latérale (sous le formulaire sur mobile). L'option « Pack PME Visibilité », absente des offres publiées, est remplacée par les 4 packs réels |
+| `services.html` | À faire | |
+| `portfolio.html` | À faire | |
+| `about.html` | À faire | |
+| `login.html`, `register.html` | À faire | |
+
+Outils ajoutés : `qa/content-diff.mjs` (`npm run content-diff -- page.html`) compare le texte et les liens d'une page migrée avec la référence ; `qa/pages.test.mjs` (`npm run test:pages`, 12 tests) couvre l'accueil et le parcours de devis complet. L'outil de partials conserve désormais les fins de ligne de chaque fichier (CRLF sous Windows).
+
+Contenus en attente : vraies vidéos et vignettes (le bouton lecture du hero mène pour l'instant aux réalisations ; les cartes affichent une vignette aux couleurs de la charte), adresse e-mail professionnelle, adresse du serveur de réception des devis (`data-endpoint`).
