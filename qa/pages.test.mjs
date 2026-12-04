@@ -291,6 +291,79 @@ await test('À propos mobile : chiffres alignés, montants non coupés, sans dé
   assert.deepEqual(broken, [], 'montants avec espace sécable');
 }, { width: 360, height: 760 });
 
+// --- Connexion / inscription --------------------------------------------
+await test('Connexion vide : 2 erreurs, focus sur l’e-mail, aucun message d’ouverture', 'login.html', async (page) => {
+  await page.click('form [type="submit"]');
+  assert.match(await page.textContent('[data-form-summary]'), /^2 champs sont à corriger/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'email');
+  assert.equal(await page.isVisible('[data-auth-notice]'), false);
+});
+
+await test('Connexion sans serveur : pas de faux succès, message honnête', 'login.html', async (page) => {
+  await page.fill('#email', 'kofi@entreprise.tg');
+  await page.fill('#mdp', 'motdepasse');
+  await page.click('form [type="submit"]');
+  assert.equal(await page.isVisible('[data-auth-notice]'), true);
+  assert.equal(await page.evaluate(() => document.activeElement.hasAttribute('data-auth-notice')), true);
+  assert.match(page.url(), /login.html$/, 'aucune redirection');
+});
+
+await test('Connexion avec serveur : 401 → identifiants incorrects, 200 → redirection', 'login.html', async (page) => {
+  let status = 401;
+  await page.route('**/api/login', (r) => r.fulfill({ status, body: '{}' }));
+  await page.evaluate(() => { const f = document.querySelector('form[data-auth]'); f.dataset.endpoint = '/api/login'; f.dataset.redirect = 'portfolio.html'; });
+  await page.fill('#email', 'kofi@entreprise.tg');
+  await page.fill('#mdp', 'mauvais');
+  await page.click('form [type="submit"]');
+  await page.waitForFunction(() => !document.querySelector('[data-form-summary]').hidden);
+  assert.match(await page.textContent('[data-form-summary]'), /E-mail ou mot de passe incorrect/);
+  assert.equal(await page.inputValue('#mdp'), '', 'mot de passe effacé');
+  status = 200;
+  await page.fill('#mdp', 'bon');
+  await Promise.all([page.waitForURL(/portfolio.html$/), page.click('form [type="submit"]')]);
+});
+
+await test('Inscription : confirmation différente, mot de passe trop court, conditions', 'register.html', async (page) => {
+  await page.fill('#mdp', 'court');
+  await page.fill('#mdp2', 'autre');
+  await page.click('form [type="submit"]');
+  assert.equal(await page.textContent('#mdp-error'), 'Saisissez au moins 8 caractères.');
+  assert.equal(await page.textContent('#mdp2-error'), 'Les deux mots de passe ne correspondent pas.');
+  assert.equal(await page.textContent('#cgu-error'), 'Cochez cette case pour continuer.');
+  assert.equal(await attr(page, '#mdp', 'aria-describedby'), 'mdp-hint mdp-error');
+});
+
+await test('Inscription avec serveur : 409 → compte existant, confirmation non envoyée', 'register.html', async (page) => {
+  let payload;
+  await page.route('**/api/register', async (r) => { payload = JSON.parse(r.request().postData()); await r.fulfill({ status: 409, body: '{}' }); });
+  await page.evaluate(() => { document.querySelector('form[data-auth]').dataset.endpoint = '/api/register'; });
+  await page.fill('#nom', 'Kofi Adzoa');
+  await page.fill('#email', 'kofi@entreprise.tg');
+  await page.fill('#tel', '+228 90 00 00 00');
+  await page.fill('#mdp', 'motdepasse1');
+  await page.fill('#mdp2', 'motdepasse1');
+  await page.check('input[name="cgu"]');
+  await page.click('form [type="submit"]');
+  await page.waitForFunction(() => !document.querySelector('[data-form-summary]').hidden);
+  assert.match(await page.textContent('[data-form-summary]'), /Un compte existe déjà/);
+  assert.equal(payload.password_confirm, undefined);
+  assert.equal(payload.email, 'kofi@entreprise.tg');
+});
+
+await test('Authentification desktop : panneau de marque à gauche, un seul logo visible', 'login.html', async (page) => {
+  const [aside, main] = await page.evaluate(() => [document.querySelector('.auth-aside').getBoundingClientRect().left, document.querySelector('.auth-main').getBoundingClientRect().left]);
+  assert.ok(aside < main);
+  assert.equal(await page.locator('.auth-topbar > .site-logo').evaluate((e) => getComputedStyle(e).visibility), 'hidden');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.className), 'skip-link');
+}, { width: 1440, height: 900 });
+
+await test('Authentification mobile : formulaire seul, sans débordement', 'register.html', async (page) => {
+  assert.equal(await page.isVisible('.auth-aside'), false);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  assert.deepEqual(await clippedButtons(page), [], 'boutons rognés');
+}, { width: 360, height: 760 });
+
 await browser.close();
 server.close();
 for (const [status, name, err] of results) console.log(`${status} ${name}${err ? `\n    → ${err}` : ''}`);

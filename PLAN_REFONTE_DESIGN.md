@@ -678,7 +678,7 @@ Défauts trouvés et corrigés par les tests pendant cette phase : libellé du b
 
 Défauts trouvés et corrigés pendant la phase : menu mobile limité à la hauteur de l'en-tête (effet du `backdrop-filter`), bouton « Demander un devis » tronqué à 360 px, lien du logo trop petit (32 px), lien d'évitement de l'admin mal placé, barre mobile hors zone de repère.
 
-### Phase 4 — en cours
+### Phase 4 — terminée le 4 décembre 2026
 
 | Page | Statut | Points notables |
 |---|---|---|
@@ -687,7 +687,7 @@ Défauts trouvés et corrigés pendant la phase : menu mobile limité à la haut
 | `services.html` (offres) | ✅ migrée le 4 décembre 2026 | Navigation interne par ancres (abonnements, services ponctuels, événements, FAQ). 4 abonnements et 3 packs événementiels en **carrousel défilant sur mobile** (accessible au clavier), en grille sur grand écran ; chaque offre pré-remplit le devis (options Souvenir, Prestige, Royal, audit et formation ajoutées au formulaire). Tableau des services ponctuels empilé sur mobile. FAQ en accordéon natif (`<details>`). Nouveaux composants : `src/styles/components/disclosure.css` (accordéon, carrousel, ancres) et `.badge-row` |
 | `portfolio.html` (réalisations) | ✅ migrée le 4 décembre 2026 | Chiffres clés, showreel à la une renvoyant vers les vraies vidéos Instagram et TikTok (pas de bouton lecture factice), filtres par catégorie (`assets/js/portfolio.js`) : **compteurs calculés** (l'ancien « Tous 24 » pour 6 projets est supprimé), annonce du nombre de résultats, filtre mémorisé dans l'adresse (`?categorie=reels`), état vide avec retour à tous les projets. Bouton factice « Charger plus de projets » retiré. Ligne de chiffres renommée `.stat-row` et corrigée (`<dt>` avant `<dd>`) |
 | `about.html` (à propos) | ✅ migrée le 4 décembre 2026 | **Motif de fond de la charte** (trame de symboles G ivoire, un Bleu Nuit, un orange) à côté du titre, valeurs en cartes avec icônes, cinq principes de l'ADN en liste éditoriale **sans numérotation** (ce n'est pas une séquence), clients en tuiles typographiques en attendant les logos. Noms des principes et chiffres conservés tels quels. Autography non utilisée : la police n'est pas fournie (seulement son aperçu dans la charte). Styles : `src/styles/pages/about.css` |
-| `login.html`, `register.html` | À faire | |
+| `login.html`, `register.html` | ✅ migrées le 4 décembre 2026 | Mise en page dédiée (`src/styles/pages/auth.css`, partials `auth-topbar`, `auth-aside`, `auth-scripts`) : panneau de marque à gauche sur grand écran, formulaire seul sur mobile. Champs étiquetés, mot de passe affichable, confirmation vérifiée, conditions obligatoires. **Pas de faux succès** (`assets/js/auth.js`) : sans serveur, un message indique que l'espace client n'est pas encore ouvert et propose WhatsApp ou le contact ; avec `data-endpoint`, gestion des réponses 200 (redirection), 401 (identifiants incorrects) et 409 (compte existant). « Mot de passe oublié ? » mène à WhatsApp au lieu de `#` |
 
 Outils ajoutés : `qa/content-diff.mjs` (`npm run content-diff -- page.html`) compare le texte et les liens d'une page migrée avec la référence ; `qa/pages.test.mjs` (`npm run test:pages`, 12 tests) couvre l'accueil et le parcours de devis complet. L'outil de partials conserve désormais les fins de ligne de chaque fichier (CRLF sous Windows).
 
@@ -697,5 +697,11 @@ Outils ajoutés : `qa/content-diff.mjs` (`npm run content-diff -- page.html`) co
 - le pack mis en avant diffère : Silver (« le plus choisi ») sur l'accueil, Gold (« le plus complet ») sur la page Offres.
 
 **Fichiers Gotham défectueux** : l'espace insécable (U+00A0) y est large de 25 em, ce qui étirait les montants (« 150 000 FCFA » sur 789 px). Ce caractère est exclu de Gotham par `unicode-range` et pris dans Montserrat. Des fichiers officiels corrigeraient le problème à la source ; c'est un indice supplémentaire que la copie fournie n'est pas une version sous licence. Les montants des pages migrées utilisent désormais des espaces insécables pour ne plus se couper en fin de ligne.
+
+**Correctif transverse** : la validation à la sortie d'un champ insérait un message d'erreur qui décalait le bouton d'envoi sous le pointeur ; le clic tombait à côté et le formulaire n'était pas soumis. `forms.js` suspend désormais cette validation quand on appuie sur le bouton d'envoi (test de non-régression ajouté).
+
+**Pages légales manquantes** : l'inscription demande d'accepter des conditions d'utilisation et une politique de confidentialité qui n'existent pas (les anciens liens pointaient vers `#`). Le texte est conservé sans lien, en attendant ces pages.
+
+**Nettoyage pour la phase 6** : `assets/logo.PNG`, `assets/favicon.PNG` et `assets/chatbot.png` ne sont plus utilisés par les pages publiques ; l'admin utilise encore ses propres copies dans `admin/assets/` jusqu'à la phase 5.
 
 Contenus en attente : vraies vidéos et vignettes (le bouton lecture du hero mène pour l'instant aux réalisations ; les cartes affichent une vignette aux couleurs de la charte), adresse e-mail professionnelle, adresse du serveur de réception des devis (`data-endpoint`).
