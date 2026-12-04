@@ -72,7 +72,7 @@
 
   /* Typographie */
   --font-*: initial;
-  --font-sans: "Gotham", "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Gotham", "Montserrat", "Gotham fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 
   /* Échelle modulaire 1,25, fluide entre 360 et 1280 px de large */

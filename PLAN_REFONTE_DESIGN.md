@@ -706,15 +706,59 @@ Outils ajoutés : `qa/content-diff.mjs` (`npm run content-diff -- page.html`) co
 
 Contenus en attente : vraies vidéos et vignettes (le bouton lecture du hero mène pour l'instant aux réalisations ; les cartes affichent une vignette aux couleurs de la charte), adresse e-mail professionnelle, adresse du serveur de réception des devis (`data-endpoint`).
 
-### Phase 5 — en cours
+### Phase 5 — terminée le 4 décembre 2026
 
 | Page | Statut | Points notables |
 |---|---|---|
 | `admin/login.html` | ✅ migrée le 4 décembre 2026 | Carte centrée, champs étiquetés, mot de passe affichable. **Avertissement « version de démonstration »** : la saisie complète ouvre le tableau de bord sans vérifier les identifiants (`data-demo-redirect`), comme avant, mais c'est désormais annoncé. **À remplacer par une vraie authentification avant toute mise en ligne.** Lien mort « Mot de passe oublié ? » retiré |
 | `admin/dashboard.html` | ✅ migrée le 4 décembre 2026 | 4 indicateurs, **graphique en colonnes accessible** (composant `chart.css` + `assets/js/chart.js`, règles du skill dataviz : couleur `--chart-1` validée ≥ 3:1 en clair et en sombre, une seule étiquette directe, info-bulle au survol et au clavier, tableau des valeurs, hauteurs exactes), activité récente, derniers devis. Éléments factices retirés : cloche de notifications, bouton « Tout voir », champ de recherche non relié |
 | `admin/devis.html` | ✅ migrée le 4 décembre 2026 | **Tests de caractérisation** écrits et validés sur l'ancienne page avant migration (`qa/devis.characterization.mjs` : liste, filtres, détail), toujours verts après. Filtres avec compteurs calculés, **recherche reliée** (client, entreprise, service), état vide. Lignes cliquables et nom en bouton (accessible au clavier). Détail en panneau sur grand écran, en tiroir ailleurs. **Actions réelles** à la place de boutons inertes : réponse par e-mail préremplie, WhatsApp si un numéro existe, changement de statut enregistré dans le navigateur avec confirmation avant refus (`assets/js/admin-devis.js`). Pagination factice (« 1 à 6 sur 12 ») et compteur « Tous 12 » retirés. Le bouton « Établir et envoyer le devis » est remplacé par ces actions : aucun outil de création de devis n'existe |
-| `admin/projets.html` | À faire | |
-| `admin/temoignages-*.html` | À faire | |
-| `admin/videos-*.html` | À faire | |
+| `admin/projets.html` | ✅ migrée le 4 décembre 2026 | Caractérisation validée avant migration (`qa/projets.characterization.mjs`). Kanban à 4 colonnes (Scripting, Tournage, Montage, Terminé), défilant au clavier sur mobile, et vue Liste générés **depuis une seule source de données** (`assets/js/admin-projets.js`) : la liste affiche désormais les 8 projets (l'ancienne n'en montrait que 5), échéances inconnues « Non définie ». **Défaut corrigé** : sur grand écran, l'ancienne vue Liste s'affichait par-dessus le kanban au lieu de le remplacer. Recherche reliée sur les deux vues, compteurs par colonne, choix de vue mémorisé, progression en `progressbar` accessible. Boutons inertes « Nouveau projet » et « Ajouter une carte » retirés (aucune fonction de création) |
+| `admin/temoignages-*.html` | ✅ migrées le 4 décembre 2026 | Caractérisation des deux pages validée avant migration (`qa/temoignages.characterization.mjs` : liste, filtres, recherche, bascule de statut, modification, suppression, ajout, champs obligatoires). Nouveau module **`assets/js/admin-data.js`** : mêmes données par défaut et mêmes clés que `admin-common.js` (données partagées avec les pages vidéos non migrées), initialisées au chargement comme avant. **Faille corrigée** : l'ancienne liste insérait nom et message en `innerHTML` (un témoignage contenant du code était exécuté) ; tout passe désormais par `textContent`. **Défaut corrigé** : tri des identifiants comme du texte, un nouveau témoignage n'arrivait pas en tête. Ajout validé (`forms.js`) avec notification sur la liste, modification en tiroir `<dialog>` validé, suppression confirmée avec le nom du client, bascule du statut qui garde le focus, compteurs par statut, état vide, cartes sur mobile (`assets/js/admin-temoignages.js`) |
+| `admin/videos-*.html` | ✅ migrées le 4 décembre 2026 | Caractérisation validée avant migration (`qa/videos.characterization.mjs`). **Défaut majeur corrigé : l'ajout de vidéo n'a jamais fonctionné** (le code lisait une case `#featured` absente de la page et plantait à l'enregistrement). Mêmes failles que les témoignages corrigées (`innerHTML`, tri des identifiants). Lien YouTube/Vimeo validé par `forms.js` (attribut `pattern`), aperçu dans un **cadre réservé** (son apparition décalait la case et le bouton d'envoi sous le pointeur), image de plus de 5 Mo refusée avec un message précis, **stockage plein signalé** au lieu d'un échec silencieux, lecture via `video.js` (youtube-nocookie), étoile de mise en avant au clavier avec état annoncé, modification en tiroir validé, suppression confirmée (`assets/js/admin-videos.js`) |
 
 Tests : `qa/admin.test.mjs` (`npm run test:admin`), intégré à `npm run check`. Correctifs transverses : badges à largeur naturelle dans les tableaux empilés ; `content-diff` compare les liens résolus.
+
+### Phase 6 — terminée le 4 décembre 2026
+
+**Nettoyage**
+- Supprimés : `admin/assets/` (dont `admin-common.js`, ancien logo et favicon), `assets/logo.PNG`, `assets/favicon.PNG`, `assets/chatbot.png`, `assets/vendor/lucide-1.87.0.min.js` (512 Ko). Paquet `lucide` désinstallé ; `tools/icons.mjs` ne recopie plus de script.
+- Conservées : les variantes du logo (verticale, monochrome, orange) du kit de marque, même si aucune page ne les utilise encore.
+- Ajouté : `frontend/manifest.webmanifest` (icônes 192 et 512 px), référencé par toutes les pages.
+
+**Performance** : police de secours ajustée aux mesures de Gotham (`"Gotham fallback"` : Arial à 110,7 % / 105,3 % en gras, hauteurs de ligne alignées). Le décalage de mise en page au chargement de la page Offres passe de 0,115 à 0.
+
+**Accessibilité (refonte et zoom)** : à 320 px de large, les boutons du bandeau final et le formulaire de devis débordaient, ainsi que l'en-tête des pages de connexion. Corrigé : un bouton n'est jamais plus large que son conteneur et passe à la ligne sous 400 px ; les champs (dont les listes déroulantes, qui prenaient la largeur de leur plus longue option) peuvent rétrécir ; le libellé « Retour à l'accueil » est réservé aux lecteurs d'écran sous 640 px.
+
+**Résultats de la QA finale**
+
+| Contrôle | Outil | Résultat |
+|---|---|---|
+| Lighthouse mobile (4G lente simulée), 7 pages publiques | `npm run lighthouse` | Performance 99 à 100, Accessibilité 100, Bonnes pratiques 100, SEO 100 (63 sur connexion et inscription, volontairement non indexées). LCP 1,2 s, CLS 0 |
+| axe-core WCAG 2.2 AA, 19 pages × 2 thèmes × 2 tailles | `npm run a11y` | 0 violation |
+| Contrastes des tokens (clair et sombre) | `npm run contrast` | Tous conformes |
+| Tests fonctionnels (composants, layouts, pages, admin) | `npm run test:*` | 112 tests réussis, dont 32 tests de caractérisation de l'existant |
+| Chromium et WebKit (Safari), 15 pages à 1280 et 375 px | `npm run test:final` | Sans erreur ni débordement, bascule de thème fonctionnelle |
+| Firefox | `npm run test:final` | **Non testé** : le navigateur ne démarre pas sur ce poste (« spawn UNKNOWN », exécutable vraisemblablement bloqué). À vérifier à la main |
+| Refonte à 320 et 640 px (zoom 400 % et 200 %), WCAG 1.4.10 | `npm run test:final` | Conforme après correctifs |
+| Espacement de texte augmenté, WCAG 1.4.12 | `npm run test:final` | Conforme après correctifs |
+| Contraste élevé de Windows | `npm run test:final` | Focus visible, aucune erreur |
+| Sans JavaScript | `npm run test:final` | Pages publiques lisibles et navigables |
+| Métadonnées | `npm run test:final` | lang, titres uniques, descriptions, un seul h1, manifeste |
+
+`npm run check` enchaîne désormais l'ensemble de ces contrôles, sauf Lighthouse (lancé séparément, plus long).
+
+**Hors de portée des tests automatisés, à faire par une personne**
+- Lecteurs d'écran réels (NVDA sur Windows, TalkBack sur Android) sur le parcours de devis et l'admin.
+- Firefox, et un vrai téléphone Android d'entrée de gamme sur réseau mobile.
+
+**Décisions et contenus en attente (récapitulatif)**
+1. **Licence web Gotham** à confirmer avant toute mise en ligne (fichiers exclus de git ; la copie fournie a de plus un glyphe défectueux).
+2. **`netlify.toml`** supprimé dans le commit `b75519d` : à rétablir si le site est déployé sur Netlify (dossier publié `frontend/`, redirection `/admin`).
+3. **Authentification réelle de l'admin** : la connexion actuelle est une démonstration sans vérification.
+4. **Serveur de réception** des devis et des comptes clients (`data-endpoint`), et rôle de l'espace client.
+5. **Contenus** : vraies vidéos et miniatures, logos clients, adresse e-mail professionnelle, pages légales (conditions d'utilisation, confidentialité).
+6. **Incohérences de contenu** à arbitrer (Pack Découverte, prix de la formation, pack mis en avant).
+7. **Adresse du site** : nécessaire pour rendre absolues les images de partage (`og:image`) et ajouter les liens canoniques.
+8. Les pages de référence (`styleguide*.html`, `gabarit.html`, `admin/gabarit.html`) sont publiées mais non indexées ; à retirer du déploiement si souhaité.
+

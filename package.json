@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "Site GENESYS - outillage de la refonte design",
   "scripts": {
+    "setup": "playwright install chromium webkit",
     "dev": "tailwindcss -i ./src/styles/app.css -o ./frontend/assets/css/app.css --watch=always",
     "build": "tailwindcss -i ./src/styles/app.css -o ./frontend/assets/css/app.css --minify",
     "baseline": "node qa/capture.mjs baseline",
@@ -13,18 +14,20 @@
     "a11y": "node qa/a11y.mjs",
     "test:components": "node qa/components.test.mjs",
     "lint:design": "node tools/lint-design.mjs",
-    "check": "npm run build && npm run partials -- --check && npm run contrast && npm run lint:design && npm run a11y && npm run test:components && npm run test:layout && npm run test:pages && npm run test:admin",
+    "check": "npm run build && npm run partials -- --check && npm run contrast && npm run lint:design && npm run a11y && npm run test:components && npm run test:layout && npm run test:pages && npm run test:admin && npm run test:final",
     "partials": "node tools/partials.mjs",
     "test:layout": "node qa/layout.test.mjs",
     "content-diff": "node qa/content-diff.mjs",
     "test:pages": "node qa/pages.test.mjs",
-    "test:admin": "node qa/admin.test.mjs"
+    "test:admin": "node qa/admin.test.mjs",
+    "lighthouse": "node qa/lighthouse.mjs",
+    "test:final": "node qa/final.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@fontsource/montserrat": "5.3.0",
     "@tailwindcss/cli": "4.3.5",
-    "lucide": "1.87.0",
+    "lighthouse": "13.7.0",
     "lucide-static": "1.87.0",
     "playwright": "1.65.2",
     "tailwindcss": "4.3.5"

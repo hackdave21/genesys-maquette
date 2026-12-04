@@ -14,6 +14,7 @@
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/brand/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <!-- @end head -->
   <title>Demander un devis, Genesys à Lomé</title>
   <meta name="description" content="Parlez-nous de votre projet vidéo : devis gratuit et sans engagement, réponse sous 24 h. Genesys, agence de marketing vidéo à Lomé, Togo.">
@@ -90,7 +91,7 @@
       <div class="container grid gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
 
         <!-- FORMULAIRE -->
-        <div>
+        <div class="min-w-0">
           <form id="devis-form" class="card form-stack p-6 md:p-8" data-validate novalidate aria-labelledby="titre-form">
             <div class="grid gap-1">
               <h2 id="titre-form" class="text-h3 font-bold">Demander un devis</h2>
@@ -212,7 +213,7 @@
         </div>
 
         <!-- COORDONNÉES -->
-        <aside class="grid content-start gap-6" aria-labelledby="titre-coordonnees">
+        <aside class="grid min-w-0 content-start gap-6" aria-labelledby="titre-coordonnees">
           <div class="card p-6">
             <h2 id="titre-coordonnees" class="text-h3 font-bold">Nos coordonnées</h2>
             <ul class="mt-5 grid gap-5" role="list">

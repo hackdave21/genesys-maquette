@@ -19,6 +19,7 @@
     line-height: 1.25;
     text-align: center;
     text-decoration: none;
+    max-width: 100%;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
@@ -27,6 +28,11 @@
       border-color var(--duration-fast) var(--ease-out),
       color var(--duration-fast) var(--ease-out),
       transform var(--duration-fast) var(--ease-out);
+  }
+
+  /* Zoom fort / très petit écran (≤ 400 px) : le libellé passe à la ligne plutôt que déborder (WCAG 1.4.10) */
+  @media (max-width: 400px) {
+    .btn { white-space: normal; }
   }
 
   .btn:active:not(:disabled, [aria-disabled="true"]) {
