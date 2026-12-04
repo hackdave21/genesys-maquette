@@ -1,417 +1,308 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 
 <head>
+  <!-- @partial head -->
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="assets/favicon.PNG">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tableau de bord - GENESYS Admin</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: { orange: '#FF6B2B', gold: '#C5A572', green: '#00A86B' }
-          },
-          fontFamily: {
-            jakarta: ['Plus Jakarta Sans', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <style>
-    .lucide {
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    html,
-    body {
-      height: 100%;
-    }
-
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-  </style>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t})()</script>
+  <meta name="theme-color" content="#FBF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1F33" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="../assets/fonts/gotham/Gotham-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/gotham/Gotham-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <!-- @end head -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tableau de bord, administration Genesys</title>
 </head>
 
-<body class="bg-[#070707] text-white font-jakarta antialiased h-screen flex overflow-hidden">
+<body>
+  <div class="admin-shell">
+    <!-- @partial admin-sidebar -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <aside class="admin-sidebar">
+      <a href="../admin/dashboard.html" class="admin-brand">
+        <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+        <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+        <span>Genesys<small>Administration</small></span>
+      </a>
+      <nav class="admin-nav" aria-label="Administration">
+        <div class="admin-nav-group">
+          <p class="admin-nav-label">Activité</p>
+          <a href="../admin/dashboard.html" class="admin-nav-link" data-nav="dashboard.html" aria-current="page">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#layout-dashboard"></use></svg> Tableau de bord
+          </a>
+          <a href="../admin/devis.html" class="admin-nav-link" data-nav="devis.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#clipboard-list"></use></svg> Demandes de devis
+          </a>
+          <a href="../admin/projets.html" class="admin-nav-link" data-nav="projets.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#kanban"></use></svg> Projets
+          </a>
+          <a class="admin-nav-link" role="link" aria-disabled="true">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#users"></use></svg> Clients <span class="badge">Bientôt</span>
+          </a>
+        </div>
 
-  <!-- Sidebar Backdrop -->
-  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden transition-opacity duration-300"
-    onclick="toggleSidebar()"></div>
+        <div class="admin-nav-group">
+          <p class="admin-nav-label">Contenu du site</p>
+          <button type="button" class="admin-nav-link" aria-expanded="false" aria-controls="subnav-temoignages" data-disclosure data-nav-group="temoignages-liste.html temoignages-ajouter.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#message-square-quote"></use></svg> Témoignages
+            <svg class="chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
+          </button>
+          <div id="subnav-temoignages" class="admin-subnav" hidden>
+            <a href="../admin/temoignages-liste.html" class="admin-nav-link" data-nav="temoignages-liste.html">Tous les témoignages</a>
+            <a href="../admin/temoignages-ajouter.html" class="admin-nav-link" data-nav="temoignages-ajouter.html">Ajouter un témoignage</a>
+          </div>
 
-  <!-- SIDEBAR -->
-  <aside id="sidebar"
-    class="w-56 bg-[#0d0d0d] border-r border-[#1f1f1f] flex flex-col flex-shrink-0 fixed inset-y-0 left-0 z-50 -translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out">
-    <div class="p-5 border-b border-[#1f1f1f] flex items-center justify-between">
-      <div>
-        <a href="../index.html" class="block mb-2">
-          <img src="assets/logo.PNG" alt="GENESYS" class="h-7 w-auto">
+          <button type="button" class="admin-nav-link" aria-expanded="false" aria-controls="subnav-videos" data-disclosure data-nav-group="videos-liste.html videos-ajouter.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#video"></use></svg> Vidéos
+            <svg class="chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
+          </button>
+          <div id="subnav-videos" class="admin-subnav" hidden>
+            <a href="../admin/videos-liste.html" class="admin-nav-link" data-nav="videos-liste.html">Toutes les vidéos</a>
+            <a href="../admin/videos-ajouter.html" class="admin-nav-link" data-nav="videos-ajouter.html">Ajouter une vidéo</a>
+          </div>
+        </div>
+      </nav>
+      <div class="admin-nav-footer">
+        <a class="admin-nav-link" role="link" aria-disabled="true">
+          <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#settings"></use></svg> Réglages <span class="badge">Bientôt</span>
         </a>
-        <span class="text-[10px] text-[#444] uppercase tracking-widest font-medium">Admin Panel</span>
+        <a href="../index.html" class="admin-nav-link">
+          <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#external-link"></use></svg> Voir le site
+        </a>
       </div>
-      <button onclick="toggleSidebar()" class="md:hidden text-[#888] hover:text-white p-1" title="Fermer le menu">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
+    </aside>
+    <!-- @end admin-sidebar -->
+
+    <div>
+      <!-- @partial admin-topbar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar-start">
+          <button type="button" class="btn btn-icon btn-ghost menu-toggle" data-dialog-open="admin-menu" aria-label="Ouvrir le menu">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#menu"></use></svg>
+          </button>
+          <a href="../admin/dashboard.html" class="admin-topbar-logo" aria-label="Tableau de bord">
+            <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+            <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+          </a>
+        </div>
+        <div class="admin-topbar-end">
+          <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle>
+            <svg class="dark:hidden" aria-hidden="true"><use href="../assets/icons/sprite.svg#moon"></use></svg>
+            <svg class="hidden dark:block" aria-hidden="true"><use href="../assets/icons/sprite.svg#sun"></use></svg>
+          </button>
+          <div class="admin-user">
+            <span class="avatar avatar-sm" aria-hidden="true">TA</span>
+            <span class="admin-user-name"><span class="block font-medium">Thierry Amenyah</span><span class="block text-secondary">Administrateur</span></span>
+          </div>
+          <a href="../admin/login.html" class="btn btn-icon btn-ghost" aria-label="Se déconnecter" title="Se déconnecter">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#log-out"></use></svg>
+          </a>
+        </div>
+      </header>
+
+      <dialog id="admin-menu" class="drawer drawer-start" aria-label="Menu d’administration">
+        <div class="drawer-header">
+          <a href="../admin/dashboard.html" class="admin-brand border-0 p-0">
+            <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+            <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+            <span>Genesys<small>Administration</small></span>
+          </a>
+          <button type="button" class="btn btn-icon btn-ghost btn-sm" data-dialog-close aria-label="Fermer le menu">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg>
+          </button>
+        </div>
+        <div data-admin-nav-mobile></div>
+      </dialog>
+      <!-- @end admin-topbar -->
+
+      <main id="contenu" class="admin-main">
+        <div class="admin-page-header">
+          <div>
+            <h1 class="text-h2 font-bold">Tableau de bord</h1>
+            <p class="mt-1 text-secondary">L’activité de Genesys sur le semestre en cours.</p>
+          </div>
+          <a href="devis.html" class="btn btn-primary">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#clipboard-list"></use></svg>
+            <span>Traiter les devis</span>
+          </a>
+        </div>
+
+        <!-- INDICATEURS -->
+        <section aria-labelledby="titre-indicateurs">
+          <h2 id="titre-indicateurs" class="sr-only">Indicateurs clés</h2>
+          <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" role="list">
+            <li class="card p-5">
+              <div class="stat">
+                <span class="stat-label">Chiffre d’affaires</span>
+                <span class="stat-value">3,4 M FCFA</span>
+                <span class="stat-trend is-up"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#trending-up"></use></svg> +18,2 % ce mois-ci</span>
+              </div>
+            </li>
+            <li class="card p-5">
+              <div class="stat">
+                <span class="stat-label">Demandes de devis</span>
+                <span class="stat-value">12</span>
+                <span class="stat-trend is-up"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#trending-up"></use></svg> 4 nouvelles cette semaine</span>
+              </div>
+            </li>
+            <li class="card p-5">
+              <div class="stat">
+                <span class="stat-label">Projets en cours</span>
+                <span class="stat-value">8</span>
+                <span class="stat-trend is-down"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-alert"></use></svg> 1 retard critique</span>
+              </div>
+            </li>
+            <li class="card p-5">
+              <div class="stat">
+                <span class="stat-label">Taux de conversion</span>
+                <span class="stat-value">28,4 %</span>
+                <span class="stat-trend is-up"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#trending-up"></use></svg> +2,1 points sur un mois</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <!-- GRAPHIQUE -->
+          <section class="card p-5 md:p-6" aria-labelledby="titre-ca">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="titre-ca" class="text-h3 font-bold">Chiffre d’affaires mensuel</h2>
+              <p class="text-small text-secondary">Janvier à juin 2026, en FCFA</p>
+            </div>
+
+            <figure class="chart" aria-labelledby="titre-ca">
+              <div class="chart-plot">
+                <div class="chart-grid" aria-hidden="true">
+                  <span style="--at: 0%" data-tick="0"></span>
+                  <span style="--at: 33.333%" data-tick="400K"></span>
+                  <span style="--at: 66.667%" data-tick="800K"></span>
+                  <span style="--at: 100%" data-tick="1,2M"></span>
+                </div>
+                <ol class="chart-cols" role="list" aria-label="Chiffre d’affaires par mois">
+                  <li class="chart-col" tabindex="0" style="--v: 33.333%" data-label="Janvier 2026" data-value="400 000 FCFA" aria-label="Janvier 2026 : 400 000 FCFA"><span class="chart-bar"></span></li>
+                  <li class="chart-col" tabindex="0" style="--v: 50%" data-label="Février 2026" data-value="600 000 FCFA" aria-label="Février 2026 : 600 000 FCFA"><span class="chart-bar"></span></li>
+                  <li class="chart-col" tabindex="0" style="--v: 66.667%" data-label="Mars 2026" data-value="800 000 FCFA" aria-label="Mars 2026 : 800 000 FCFA"><span class="chart-bar"></span></li>
+                  <li class="chart-col" tabindex="0" style="--v: 54.167%" data-label="Avril 2026" data-value="650 000 FCFA" aria-label="Avril 2026 : 650 000 FCFA"><span class="chart-bar"></span></li>
+                  <li class="chart-col" tabindex="0" style="--v: 79.167%" data-label="Mai 2026" data-value="950 000 FCFA" aria-label="Mai 2026 : 950 000 FCFA"><span class="chart-bar"></span></li>
+                  <li class="chart-col" tabindex="0" style="--v: 91.667%" data-label="Juin 2026" data-value="1 100 000 FCFA" aria-label="Juin 2026 : 1 100 000 FCFA, meilleur mois"><span class="chart-value" aria-hidden="true">1,1M</span><span class="chart-bar"></span></li>
+                </ol>
+              </div>
+              <div class="chart-labels" aria-hidden="true">
+                <span>Janv.</span><span>Févr.</span><span>Mars</span><span>Avr.</span><span>Mai</span><span>Juin</span>
+              </div>
+              <figcaption class="sr-only">Progression de 400 000 FCFA en janvier à 1 100 000 FCFA en juin, avec un léger recul en avril.</figcaption>
+
+              <details class="chart-table-toggle">
+                <summary>Afficher les valeurs en tableau</summary>
+                <div class="table-wrap">
+                  <table class="table">
+                    <caption class="sr-only">Chiffre d’affaires mensuel, janvier à juin 2026</caption>
+                    <thead><tr><th scope="col">Mois</th><th scope="col" class="is-numeric">Chiffre d’affaires</th></tr></thead>
+                    <tbody>
+                      <tr><td>Janvier</td><td class="is-numeric">400 000 FCFA</td></tr>
+                      <tr><td>Février</td><td class="is-numeric">600 000 FCFA</td></tr>
+                      <tr><td>Mars</td><td class="is-numeric">800 000 FCFA</td></tr>
+                      <tr><td>Avril</td><td class="is-numeric">650 000 FCFA</td></tr>
+                      <tr><td>Mai</td><td class="is-numeric">950 000 FCFA</td></tr>
+                      <tr><td>Juin</td><td class="is-numeric">1 100 000 FCFA</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </figure>
+          </section>
+
+          <!-- ACTIVITÉ -->
+          <section class="card p-5 md:p-6" aria-labelledby="titre-activite">
+            <h2 id="titre-activite" class="text-h3 font-bold">Activité récente</h2>
+            <ol class="mt-5 grid gap-5" role="list">
+              <li class="flex gap-3">
+                <svg class="mt-0.5 size-5 text-success" aria-hidden="true"><use href="../assets/icons/sprite.svg#circle-check"></use></svg>
+                <div class="text-small"><p>Projet <strong>Ecobank Spot</strong> marqué terminé</p><p class="text-secondary">Il y a 10 min</p></div>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-0.5 size-5 text-accent" aria-hidden="true"><use href="../assets/icons/sprite.svg#banknote"></use></svg>
+                <div class="text-small"><p>Paiement reçu : <strong>150 000 FCFA</strong></p><p class="text-secondary">Il y a 2 h</p></div>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-0.5 size-5 text-info" aria-hidden="true"><use href="../assets/icons/sprite.svg#kanban"></use></svg>
+                <div class="text-small"><p>Nouveau projet planifié : <strong>Le Belvédère, Reels</strong></p><p class="text-secondary">Il y a 5 h</p></div>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-0.5 size-5 text-accent" aria-hidden="true"><use href="../assets/icons/sprite.svg#clipboard-list"></use></svg>
+                <div class="text-small"><p>Devis reçu : <strong>ONG Espoir Togo</strong></p><p class="text-secondary">Hier</p></div>
+              </li>
+              <li class="flex gap-3">
+                <svg class="mt-0.5 size-5 text-success" aria-hidden="true"><use href="../assets/icons/sprite.svg#user-plus"></use></svg>
+                <div class="text-small"><p>Nouveau client : <strong>Hôtel Sarakawa</strong></p><p class="text-secondary">Avant-hier</p></div>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- DERNIERS DEVIS -->
+        <section class="mt-6" aria-labelledby="titre-devis">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="titre-devis" class="text-h3 font-bold">Dernières demandes de devis</h2>
+            <a href="devis.html" class="btn btn-secondary btn-sm">Voir tous les devis</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table table-stack">
+              <caption class="sr-only">Trois dernières demandes de devis</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Client</th>
+                  <th scope="col">Projet</th>
+                  <th scope="col">Budget</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col">Date</th>
+                  <th scope="col"><span class="sr-only">Action</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Client" class="font-medium">Hôtel Sarakawa</td>
+                  <td data-label="Projet">Couverture de galas et fêtes</td>
+                  <td data-label="Budget">350 000 à 700 000 FCFA</td>
+                  <td data-label="Statut"><span class="badge badge-info">Nouveau</span></td>
+                  <td data-label="Date">Aujourd’hui</td>
+                  <td data-label=""><a href="devis.html" class="link">Ouvrir<span class="sr-only"> la demande Hôtel Sarakawa</span></a></td>
+                </tr>
+                <tr>
+                  <td data-label="Client" class="font-medium">ONG Espoir Togo</td>
+                  <td data-label="Projet">Film institutionnel, 3 min</td>
+                  <td data-label="Budget">Sur devis</td>
+                  <td data-label="Statut"><span class="badge badge-warning">Devis envoyé</span></td>
+                  <td data-label="Date">Hier</td>
+                  <td data-label=""><a href="devis.html" class="link">Ouvrir<span class="sr-only"> la demande ONG Espoir Togo</span></a></td>
+                </tr>
+                <tr>
+                  <td data-label="Client" class="font-medium">Le Belvédère</td>
+                  <td data-label="Projet">Pack 4 Reels promotion</td>
+                  <td data-label="Budget">250 000 FCFA</td>
+                  <td data-label="Statut"><span class="badge badge-success">Accepté</span></td>
+                  <td data-label="Date">24 mai 2026</td>
+                  <td data-label=""><a href="devis.html" class="link">Ouvrir<span class="sr-only"> la demande Le Belvédère</span></a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
-
-    <nav class="flex-1 p-4 flex flex-col gap-1 overflow-y-auto hide-scrollbar">
-      <p class="text-[9px] text-[#333] uppercase tracking-widest font-bold px-3 py-2">Général</p>
-      <a href="dashboard.html"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Tableau de bord
-      </a>
-      <a href="devis.html"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="clipboard-list" class="w-4 h-4"></i> Demandes de Devis
-      </a>
-      <a href="projets.html"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="clapperboard" class="w-4 h-4"></i> Projets & Kanban
-      </a>
-      <a href="#"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="users" class="w-4 h-4"></i> Clients & Contacts
-      </a>
-
-      <p class="text-[9px] text-[#333] uppercase tracking-widest font-bold px-3 py-2 mt-3">Contenu Site</p>
-      <!-- Témoignages -->
-      <div>
-        <button onclick="toggleSubmenu('submenu-temoignages')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <i data-lucide="message-square" class="w-4 h-4"></i> Témoignages
-          </span>
-          <i data-lucide="chevron-down" id="arrow-temoignages"
-            class="w-3.5 h-3.5 transition-transform duration-200"></i>
-        </button>
-        <div id="submenu-temoignages" class="hidden flex-col gap-1 pl-9 mt-1">
-          <a href="temoignages-ajouter.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Ajouter un témoignage
-          </a>
-          <a href="temoignages-liste.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Liste témoignages
-          </a>
-        </div>
-      </div>
-
-      <!-- Vidéos -->
-      <div>
-        <button onclick="toggleSubmenu('submenu-videos')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <i data-lucide="video" class="w-4 h-4"></i> Vidéos
-          </span>
-          <i data-lucide="chevron-down" id="arrow-videos" class="w-3.5 h-3.5 transition-transform duration-200"></i>
-        </button>
-        <div id="submenu-videos" class="hidden flex-col gap-1 pl-9 mt-1">
-          <a href="videos-ajouter.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Ajouter une vidéo
-          </a>
-          <a href="videos-liste.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Liste vidéos
-          </a>
-        </div>
-      </div>
-
-
-
-      <div class="mt-auto pt-4 border-t border-[#1a1a1a]">
-        <a href="#"
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <i data-lucide="settings" class="w-4 h-4"></i> Configuration
-        </a>
-        <a href="../index.html"
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <i data-lucide="external-link" class="w-4 h-4"></i> Voir le site
-        </a>
-      </div>
-    </nav>
-  </aside>
-
-  <!-- MAIN -->
-  <div class="flex-1 flex flex-col overflow-hidden">
-    <!-- TOP BAR -->
-    <header
-      class="h-14 bg-[#0a0a0a] border-b border-[#1a1a1a] px-4 md:px-6 flex items-center justify-between flex-shrink-0">
-      <div class="flex items-center gap-3">
-        <button onclick="toggleSidebar()" class="md:hidden text-[#888] hover:text-white transition-colors p-1"
-          title="Menu">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-        <h1 class="font-jakarta text-base md:text-lg font-bold">Tableau de bord</h1>
-      </div>
-      <div class="flex items-center gap-3">
-        <button class="text-[#666] hover:text-white transition-colors"><i data-lucide="bell"
-            class="w-4 h-4"></i></button>
-        <div class="flex items-center gap-2 md:gap-4">
-          <div class="flex items-center gap-2">
-            <div
-              class="w-7 h-7 md:w-8 md:h-8 bg-brand-orange rounded-full flex items-center justify-center text-xs font-bold">
-              TA</div>
-            <span class="text-xs md:text-sm text-[#888] hidden sm:inline">Thierry Amenyah</span>
-          </div>
-          <a href="login.html" class="text-[#666] hover:text-red-400 transition-colors" title="Déconnexion">
-            <i data-lucide="log-out" class="w-4 h-4"></i>
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- CONTENT -->
-    <main class="flex-1 overflow-y-auto p-6 bg-[#070707]">
-
-      <!-- KPI GRID -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-5 hover:border-brand-orange/30 transition-colors">
-          <div class="flex justify-between items-start mb-3">
-            <div>
-              <p class="text-[10px] text-[#555] uppercase tracking-wide font-bold mb-1">Chiffre d'affaires</p>
-              <p class="font-jakarta text-2xl font-bold text-white">3.4M FCFA</p>
-            </div>
-            <div class="w-9 h-9 bg-brand-orange/10 rounded-lg flex items-center justify-center">
-              <i data-lucide="banknote" class="w-5 h-5 text-brand-orange"></i>
-            </div>
-          </div>
-          <p class="text-xs text-brand-green font-semibold flex items-center gap-1"><i data-lucide="trending-up"
-              class="w-3 h-3"></i> +18.2% ce mois</p>
-        </div>
-
-        <div class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-5 hover:border-brand-orange/30 transition-colors">
-          <div class="flex justify-between items-start mb-3">
-            <div>
-              <p class="text-[10px] text-[#555] uppercase tracking-wide font-bold mb-1">Devis Reçus</p>
-              <p class="font-jakarta text-2xl font-bold text-white">12 demandes</p>
-            </div>
-            <div class="w-9 h-9 bg-brand-gold/10 rounded-lg flex items-center justify-center">
-              <i data-lucide="clipboard-list" class="w-5 h-5 text-brand-gold"></i>
-            </div>
-          </div>
-          <p class="text-xs text-brand-green font-semibold flex items-center gap-1"><i data-lucide="trending-up"
-              class="w-3 h-3"></i> 4 nouveaux cette sem.</p>
-        </div>
-
-        <div class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-5 hover:border-brand-orange/30 transition-colors">
-          <div class="flex justify-between items-start mb-3">
-            <div>
-              <p class="text-[10px] text-[#555] uppercase tracking-wide font-bold mb-1">Projets en cours</p>
-              <p class="font-jakarta text-2xl font-bold text-white">8 actifs</p>
-            </div>
-            <div class="w-9 h-9 bg-purple-500/10 rounded-lg flex items-center justify-center">
-              <i data-lucide="clapperboard" class="w-5 h-5 text-purple-400"></i>
-            </div>
-          </div>
-          <p class="text-xs text-red-400 font-semibold flex items-center gap-1"><i data-lucide="alert-circle"
-              class="w-3 h-3"></i> 1 retard critique</p>
-        </div>
-
-        <div class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-5 hover:border-brand-orange/30 transition-colors">
-          <div class="flex justify-between items-start mb-3">
-            <div>
-              <p class="text-[10px] text-[#555] uppercase tracking-wide font-bold mb-1">Taux Conversion</p>
-              <p class="font-jakarta text-2xl font-bold text-white">28.4%</p>
-            </div>
-            <div class="w-9 h-9 bg-brand-green/10 rounded-lg flex items-center justify-center">
-              <i data-lucide="trending-up" class="w-5 h-5 text-brand-green"></i>
-            </div>
-          </div>
-          <p class="text-xs text-brand-green font-semibold flex items-center gap-1"><i data-lucide="trending-up"
-              class="w-3 h-3"></i> +2.1% vs mois préc.</p>
-        </div>
-      </div>
-
-      <!-- CHART & ACTIVITY -->
-      <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-5 mb-5">
-        <!-- CHART -->
-        <div class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-5">
-          <div class="flex justify-between items-center mb-5">
-            <h2 class="font-jakarta text-base font-bold">CA Généré par Mois (FCFA)</h2>
-            <span class="text-xs text-[#555]">Semestre 2026</span>
-          </div>
-          <div class="h-40 flex items-end gap-3 px-2">
-            <div class="flex flex-col items-center flex-1 h-full justify-end gap-1.5">
-              <span class="text-[10px] text-brand-orange font-semibold">400K</span>
-              <div class="w-full bg-gradient-to-t from-brand-orange to-orange-400 rounded-t" style="height:40%"></div>
-              <span class="text-[9px] text-[#555]">Jan</span>
-            </div>
-            <div class="flex flex-col items-center flex-1 h-full justify-end gap-1.5">
-              <span class="text-[10px] text-brand-orange font-semibold">600K</span>
-              <div class="w-full bg-gradient-to-t from-brand-orange to-orange-400 rounded-t" style="height:55%"></div>
-              <span class="text-[9px] text-[#555]">Fév</span>
-            </div>
-            <div class="flex flex-col items-center flex-1 h-full justify-end gap-1.5">
-              <span class="text-[10px] text-brand-orange font-semibold">800K</span>
-              <div class="w-full bg-gradient-to-t from-brand-orange to-orange-400 rounded-t" style="height:75%"></div>
-              <span class="text-[9px] text-[#555]">Mar</span>
-            </div>
-            <div class="flex flex-col items-center flex-1 h-full justify-end gap-1.5">
-              <span class="text-[10px] text-brand-orange font-semibold">650K</span>
-              <div class="w-full bg-gradient-to-t from-brand-orange to-orange-400 rounded-t" style="height:60%"></div>
-              <span class="text-[9px] text-[#555]">Avr</span>
-            </div>
-            <div class="flex flex-col items-center flex-1 h-full justify-end gap-1.5">
-              <span class="text-[10px] text-brand-orange font-semibold">950K</span>
-              <div class="w-full bg-gradient-to-t from-brand-orange to-orange-400 rounded-t" style="height:88%"></div>
-              <span class="text-[9px] text-[#555]">Mai</span>
-            </div>
-            <div class="flex flex-col items-center flex-1 h-full justify-end gap-1.5">
-              <span class="text-[10px] text-brand-orange font-semibold">1.1M</span>
-              <div class="w-full bg-gradient-to-t from-brand-orange to-orange-400 rounded-t" style="height:100%"></div>
-              <span class="text-[9px] text-[#555]">Juin</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- RECENT ACTIVITY -->
-        <div class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-5">
-          <div class="flex justify-between items-center mb-5">
-            <h2 class="font-jakarta text-base font-bold">Activité récente</h2>
-            <button class="text-xs text-brand-orange hover:underline">Tout voir</button>
-          </div>
-          <div class="flex flex-col gap-4">
-            <div class="flex gap-3 text-xs">
-              <i data-lucide="check-circle" class="w-4 h-4 text-brand-green flex-shrink-0 mt-0.5"></i>
-              <div>
-                <p class="text-[#999]">Projet <span class="text-white font-medium">Ecobank Spot</span> marqué Terminé
-                </p>
-                <p class="text-[#444] mt-0.5">Il y a 10 min</p>
-              </div>
-            </div>
-            <div class="flex gap-3 text-xs">
-              <i data-lucide="banknote" class="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5"></i>
-              <div>
-                <p class="text-[#999]">Paiement reçu : <span class="text-white font-medium">150 000 FCFA</span></p>
-                <p class="text-[#444] mt-0.5">Il y a 2h</p>
-              </div>
-            </div>
-            <div class="flex gap-3 text-xs">
-              <i data-lucide="clapperboard" class="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5"></i>
-              <div>
-                <p class="text-[#999]">Nouveau projet planifié : <span class="text-white font-medium">Le Belvédère
-                    Reels</span></p>
-                <p class="text-[#444] mt-0.5">Il y a 5h</p>
-              </div>
-            </div>
-            <div class="flex gap-3 text-xs">
-              <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-orange flex-shrink-0 mt-0.5"></i>
-              <div>
-                <p class="text-[#999]">Devis soumis : <span class="text-white font-medium">ONG Espoir Togo</span></p>
-                <p class="text-[#444] mt-0.5">Hier</p>
-              </div>
-            </div>
-            <div class="flex gap-3 text-xs">
-              <i data-lucide="user-plus" class="w-4 h-4 text-brand-green flex-shrink-0 mt-0.5"></i>
-              <div>
-                <p class="text-[#999]">Nouveau client : <span class="text-white font-medium">Hôtel Sarakawa</span></p>
-                <p class="text-[#444] mt-0.5">Avant-hier</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TABLE -->
-      <div class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-4 md:p-5">
-        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-5">
-          <h2 class="font-jakarta text-base font-bold">Dernières demandes de devis</h2>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="relative flex items-center flex-1 sm:flex-initial">
-              <input type="text" placeholder="Rechercher..."
-                class="w-full sm:w-auto bg-[#111] border border-[#2a2a2a] rounded-lg pl-8 pr-3 py-2 text-xs text-white placeholder:text-[#555] font-jakarta focus:border-brand-orange outline-none">
-              <i data-lucide="search" class="w-3.5 h-3.5 text-[#555] absolute left-2.5"></i>
-            </div>
-            <a href="devis.html"
-              class="bg-[#1a1a1a] border border-[#2a2a2a] text-[#888] hover:text-white px-3 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">Voir
-              tous les devis</a>
-          </div>
-        </div>
-        <div class="overflow-x-auto -mx-4 md:-mx-5 px-4 md:px-5">
-          <table class="w-full min-w-[600px] border-collapse">
-            <thead>
-              <tr class="border-b border-[#1a1a1a]">
-                <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-2.5 px-3 font-bold">Client</th>
-                <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-2.5 px-3 font-bold">Projet</th>
-                <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-2.5 px-3 font-bold">Budget</th>
-                <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-2.5 px-3 font-bold">Statut</th>
-                <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-2.5 px-3 font-bold">Date</th>
-                <th class="text-left text-[#555] text-[10px] uppercase tracking-wide py-2.5 px-3 font-bold"></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="border-b border-[#111] hover:bg-[#111]/50 transition-colors">
-                <td class="py-3 px-3 text-sm font-medium text-white">Hotel Sarakawa</td>
-                <td class="py-3 px-3 text-sm text-[#888]">Couverture Galas & Fêtes</td>
-                <td class="py-3 px-3 text-sm text-[#888]">350k - 700k FCFA</td>
-                <td class="py-3 px-3"><span
-                    class="bg-brand-orange/15 text-brand-orange text-[10px] font-bold px-2.5 py-1 rounded-full">Nouveau</span>
-                </td>
-                <td class="py-3 px-3 text-xs text-[#555]">Aujourd'hui</td>
-                <td class="py-3 px-3"><a href="devis.html" class="text-xs text-brand-orange hover:underline">Voir →</a>
-                </td>
-              </tr>
-              <tr class="border-b border-[#111] hover:bg-[#111]/50 transition-colors">
-                <td class="py-3 px-3 text-sm font-medium text-white">NGO Espoir Togo</td>
-                <td class="py-3 px-3 text-sm text-[#888]">Film Institutionnel 3 min</td>
-                <td class="py-3 px-3 text-sm text-[#888]">Sur devis</td>
-                <td class="py-3 px-3"><span
-                    class="bg-brand-gold/15 text-brand-gold text-[10px] font-bold px-2.5 py-1 rounded-full">Devis
-                    Envoyé</span></td>
-                <td class="py-3 px-3 text-xs text-[#555]">Hier</td>
-                <td class="py-3 px-3"><a href="devis.html" class="text-xs text-brand-orange hover:underline">Voir →</a>
-                </td>
-              </tr>
-              <tr class="hover:bg-[#111]/50 transition-colors">
-                <td class="py-3 px-3 text-sm font-medium text-white">Le Belvédère</td>
-                <td class="py-3 px-3 text-sm text-[#888]">Pack 4 Reels Promotion</td>
-                <td class="py-3 px-3 text-sm text-[#888]">250 000 FCFA</td>
-                <td class="py-3 px-3"><span
-                    class="bg-brand-green/15 text-brand-green text-[10px] font-bold px-2.5 py-1 rounded-full">Accepté</span>
-                </td>
-                <td class="py-3 px-3 text-xs text-[#555]">24 mai 2026</td>
-                <td class="py-3 px-3"><a href="devis.html" class="text-xs text-brand-orange hover:underline">Voir →</a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-    </main>
   </div>
 
-  <script src="assets/admin-common.js"></script>
-  <script>
-    function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const backdrop = document.getElementById('sidebar-backdrop');
-      if (sidebar.classList.contains('-translate-x-full')) {
-        sidebar.classList.remove('-translate-x-full');
-        backdrop.classList.remove('hidden');
-      } else {
-        sidebar.classList.add('-translate-x-full');
-        backdrop.classList.add('hidden');
-      }
-    }
-    lucide.createIcons();
-  </script>
+  <!-- @partial admin-scripts -->
+  <script src="../assets/js/theme.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/admin.js" defer></script>
+  <!-- @end admin-scripts -->
+  <script src="../assets/js/chart.js" defer></script>
 </body>
 
 </html>

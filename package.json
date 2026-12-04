@@ -13,11 +13,12 @@
     "a11y": "node qa/a11y.mjs",
     "test:components": "node qa/components.test.mjs",
     "lint:design": "node tools/lint-design.mjs",
-    "check": "npm run build && npm run partials -- --check && npm run contrast && npm run lint:design && npm run a11y && npm run test:components && npm run test:layout && npm run test:pages",
+    "check": "npm run build && npm run partials -- --check && npm run contrast && npm run lint:design && npm run a11y && npm run test:components && npm run test:layout && npm run test:pages && npm run test:admin",
     "partials": "node tools/partials.mjs",
     "test:layout": "node qa/layout.test.mjs",
     "content-diff": "node qa/content-diff.mjs",
-    "test:pages": "node qa/pages.test.mjs"
+    "test:pages": "node qa/pages.test.mjs",
+    "test:admin": "node qa/admin.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

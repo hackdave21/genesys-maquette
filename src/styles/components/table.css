@@ -122,6 +122,10 @@
       color: var(--fg-secondary);
       font-weight: 500;
     }
+    /* Les badges et liens gardent leur largeur naturelle dans la cellule */
+    .table-stack td > * {
+      justify-self: start;
+    }
     .table-stack td[data-label=""]::before {
       content: none;
     }

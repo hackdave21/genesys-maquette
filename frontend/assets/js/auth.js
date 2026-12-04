@@ -5,6 +5,9 @@
      « identifiants incorrects » ; autre erreur : notification, saisie conservée.
    - Sans serveur (situation actuelle) : aucun faux succès. Un message indique
      que l'espace client n'est pas encore ouvert et propose WhatsApp ou le contact.
+   - Maquette de l'admin : data-demo-redirect="dashboard.html" redirige après la
+     validation des champs, SANS vérifier les identifiants (annoncé sur la page).
+     À remplacer par une vraie authentification avant toute mise en ligne.
    ========================================================================== */
 (function () {
   'use strict';
@@ -24,6 +27,11 @@
   form.addEventListener('genesys:submit', function (e) {
     e.preventDefault();
     var endpoint = form.dataset.endpoint;
+
+    if (!endpoint && form.dataset.demoRedirect) {
+      window.location.href = form.dataset.demoRedirect;
+      return;
+    }
 
     if (!endpoint) {
       notice.hidden = false;

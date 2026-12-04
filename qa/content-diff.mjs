@@ -29,7 +29,15 @@ const segments = (t) => t.split(/\n|(?<=[.!?])\s+/).map((s) => s.trim()).filter(
 const now = norm(current.text);
 
 const missing = [...new Set(segments(baseline.text))].filter((s) => !now.includes(norm(s)));
-const linkKey = (h) => h.replace(/^(\.\.\/)+/, '').split('?')[0].replace(/\/$/, '');
+// Adresses résolues par rapport à la page : « dashboard.html » et « ../admin/dashboard.html » sont le même lien
+const linkKey = (h) => {
+  try {
+    const u = new URL(h, `http://site/${page}`);
+    return u.host === 'site' ? u.pathname : u.href.split('?')[0];
+  } catch {
+    return h;
+  }
+};
 const nowLinks = new Set(current.links.map(linkKey));
 const lostLinks = [...new Set(baseline.links.map(linkKey))].filter((h) => h && h !== '#' && !nowLinks.has(h));
 

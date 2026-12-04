@@ -106,6 +106,9 @@
   --brand-soft-fg: var(--orange-700);
   --brand-soft-bg: var(--orange-50);
 
+  /* Graphiques : série unique (validée : contraste ≥ 3:1 sur la surface) */
+  --chart-1: var(--bleu-500);
+
   /* Élévation (ombres teintées Bleu Nuit) */
   --elev-xs: 0 1px 2px rgb(11 31 51 / 0.06);
   --elev-sm: 0 2px 8px rgb(11 31 51 / 0.06), 0 1px 2px rgb(11 31 51 / 0.04);
@@ -146,6 +149,7 @@
   --highlight: var(--ambre-400);
   --on-highlight: var(--nuit-900);
   --focus-ring: var(--bleu-300);
+  --chart-1: var(--bleu-300);
 
   --success: var(--vert-400);
   --success-soft: var(--vert-950);

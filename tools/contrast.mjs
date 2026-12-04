@@ -54,6 +54,7 @@ const PAIRS = [
   ['brand-soft-fg', ['brand-soft-bg'], 4.5, 'Badge de marque'],
   ['fg-footer', ['bg-footer'], 4.5, 'Texte du pied de page'],
   ['fg-footer-muted', ['bg-footer'], 4.5, 'Texte secondaire du pied de page'],
+  ['chart-1', ['bg-surface'], 3, 'Colonnes de graphique (non textuel)'],
   ['border-strong', BG, 3, 'Bordure des champs (non textuel)'],
   ['focus-ring', BG, 3, 'Anneau de focus (non textuel)'],
 ];

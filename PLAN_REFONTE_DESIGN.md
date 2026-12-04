@@ -705,3 +705,16 @@ Outils ajoutés : `qa/content-diff.mjs` (`npm run content-diff -- page.html`) co
 **Nettoyage pour la phase 6** : `assets/logo.PNG`, `assets/favicon.PNG` et `assets/chatbot.png` ne sont plus utilisés par les pages publiques ; l'admin utilise encore ses propres copies dans `admin/assets/` jusqu'à la phase 5.
 
 Contenus en attente : vraies vidéos et vignettes (le bouton lecture du hero mène pour l'instant aux réalisations ; les cartes affichent une vignette aux couleurs de la charte), adresse e-mail professionnelle, adresse du serveur de réception des devis (`data-endpoint`).
+
+### Phase 5 — en cours
+
+| Page | Statut | Points notables |
+|---|---|---|
+| `admin/login.html` | ✅ migrée le 4 décembre 2026 | Carte centrée, champs étiquetés, mot de passe affichable. **Avertissement « version de démonstration »** : la saisie complète ouvre le tableau de bord sans vérifier les identifiants (`data-demo-redirect`), comme avant, mais c'est désormais annoncé. **À remplacer par une vraie authentification avant toute mise en ligne.** Lien mort « Mot de passe oublié ? » retiré |
+| `admin/dashboard.html` | ✅ migrée le 4 décembre 2026 | 4 indicateurs, **graphique en colonnes accessible** (composant `chart.css` + `assets/js/chart.js`, règles du skill dataviz : couleur `--chart-1` validée ≥ 3:1 en clair et en sombre, une seule étiquette directe, info-bulle au survol et au clavier, tableau des valeurs, hauteurs exactes), activité récente, derniers devis. Éléments factices retirés : cloche de notifications, bouton « Tout voir », champ de recherche non relié |
+| `admin/devis.html` | À faire | |
+| `admin/projets.html` | À faire | |
+| `admin/temoignages-*.html` | À faire | |
+| `admin/videos-*.html` | À faire | |
+
+Tests : `qa/admin.test.mjs` (`npm run test:admin`), intégré à `npm run check`. Correctifs transverses : badges à largeur naturelle dans les tableaux empilés ; `content-diff` compare les liens résolus.
