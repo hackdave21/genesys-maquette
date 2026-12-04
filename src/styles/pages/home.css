@@ -52,6 +52,7 @@
   .stat-row > div {
     display: flex;
     flex-direction: column-reverse;
+    justify-content: flex-end;     /* valeurs alignées en haut, même si un intitulé passe sur 2 lignes */
   }
   .stat-row dd {
     color: var(--fg-primary);

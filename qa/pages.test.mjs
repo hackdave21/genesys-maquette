@@ -197,6 +197,13 @@ await test('Offres desktop : grilles sans défilement horizontal', 'services.htm
   const scrollable = await page.locator('.scroller').evaluateAll((els) => els.map((e) => e.scrollWidth > e.clientWidth + 1));
   assert.deepEqual(scrollable, [false, false]);
   assert.equal(await page.isVisible('.scroller-hint'), false);
+  assert.equal(await page.locator('#ponctuels .table-wrap').evaluate((e) => e.scrollWidth <= e.clientWidth + 1), true, 'tableau qui déborde');
+  // Espace insécable : largeur normale (les fichiers Gotham fournis ont un glyphe U+00A0 de 25 em)
+  const w = await page.evaluate(() => {
+    const el = document.createElement('span'); el.textContent = '150 000 FCFA'; el.style.cssText = 'font-size:16px;white-space:nowrap';
+    document.body.append(el); const width = el.getBoundingClientRect().width; el.remove(); return width;
+  });
+  assert.ok(w < 160, `« 150 000 FCFA » mesure ${Math.round(w)} px`);
 }, { width: 1440, height: 900 });
 
 await test('Offres : FAQ au clavier et ancres sous l’en-tête collant', 'services.html', async (page) => {
@@ -263,6 +270,25 @@ await test('Réalisations mobile : sans débordement, filtres utilisables', 'por
   assert.deepEqual(await clippedButtons(page), [], 'boutons rognés');
   await page.click('[data-value="event"]');
   assert.deepEqual(await visibleProjects(page), ['Mariage de Kokou et Afi']);
+}, { width: 360, height: 760 });
+
+// --- À propos ------------------------------------------------------------
+await test('À propos : un seul h1, hiérarchie continue, motif décoratif masqué', 'about.html', async (page) => {
+  const levels = await page.evaluate(() => [...document.querySelectorAll('main h1, main h2, main h3')].map((h) => +h.tagName[1]));
+  assert.equal(levels.filter((l) => l === 1).length, 1);
+  levels.forEach((l, i) => i && assert.ok(l - levels[i - 1] <= 1, `saut h${levels[i - 1]} → h${l}`));
+  assert.equal(await attr(page, '.brand-motif', 'aria-hidden'), 'true');
+  assert.equal(await page.locator('.principle').count(), 5);
+  assert.equal(await page.locator('.client-grid > li').count(), 10);
+});
+
+await test('À propos mobile : chiffres alignés, montants non coupés, sans débordement', 'about.html', async (page) => {
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  assert.deepEqual(await clippedButtons(page), [], 'boutons rognés');
+  const tops = await page.locator('.stat-row dd').evaluateAll((dds) => dds.map((d) => Math.round(d.getBoundingClientRect().top)));
+  assert.equal(new Set(tops).size, 1, `valeurs désalignées : ${tops.join(', ')}`);
+  const broken = await page.evaluate(() => [...document.querySelectorAll('main p')].filter((p) => /d d{3}/.test(p.textContent)).map((p) => p.textContent.slice(0, 60)));
+  assert.deepEqual(broken, [], 'montants avec espace sécable');
 }, { width: 360, height: 760 });
 
 await browser.close();
