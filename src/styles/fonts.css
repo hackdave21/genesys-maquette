@@ -4,8 +4,8 @@
      en WOFF2 depuis police-gotham/ (métriques hhea à zéro réparées : reprise
      des valeurs Windows). Le caractère € n'y existe pas : il est pris dans
      Montserrat automatiquement.
-     ⚠️ Licence web Hoefler & Co à confirmer : les fichiers sont exclus de git
-     (voir .gitignore). Sans eux, le navigateur passe automatiquement à Montserrat.
+     Licence web confirmée par Genesys le 4 décembre 2026 : fichiers versionnés
+     et publiés. Montserrat reste en repli si un fichier ne se charge pas.
    - Montserrat : repli libre (SIL OFL 1.1, voir fonts/montserrat/OFL.txt),
      auto-hébergé, sous-ensemble latin (couvre tout le français).
    ========================================================================== */

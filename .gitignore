@@ -3,5 +3,3 @@ qa/current/
 # Captures regenerables depuis la branche main (npm run baseline)
 qa/baseline/screens/
 
-# Polices Gotham : licence web Hoefler & Co a confirmer avant de les versionner/publier
-frontend/assets/fonts/gotham/

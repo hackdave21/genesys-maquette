@@ -753,7 +753,7 @@ Tests : `qa/admin.test.mjs` (`npm run test:admin`), intégré à `npm run check`
 - Firefox, et un vrai téléphone Android d'entrée de gamme sur réseau mobile.
 
 **Décisions et contenus en attente (récapitulatif)**
-1. **Licence web Gotham** à confirmer avant toute mise en ligne (fichiers exclus de git ; la copie fournie a de plus un glyphe défectueux).
+1. ~~Licence web Gotham~~ : confirmée le 4 décembre 2026, polices versionnées (nouveaux fichiers sans le glyphe défectueux).
 2. **`netlify.toml`** supprimé dans le commit `b75519d` : à rétablir si le site est déployé sur Netlify (dossier publié `frontend/`, redirection `/admin`).
 3. **Authentification réelle de l'admin** : la connexion actuelle est une démonstration sans vérification.
 4. **Serveur de réception** des devis et des comptes clients (`data-endpoint`), et rôle de l'espace client.
@@ -770,4 +770,4 @@ Nouveaux fichiers fournis dans `police-gotham/` (HTF Gotham 001.000, TTF/OTF de 
 - **caractère € absent** de cette version : il est pris automatiquement dans Montserrat (page Offres, données de l'admin) ;
 - police de secours recalculée (hauteurs 81,9 / 14,7 % et 88,5 / 16,4 % en gras) : CLS toujours à 0, Lighthouse 100 partout.
 
-Le dossier ne contient toujours **aucun fichier de licence** : les fichiers restent exclus de git. Sans eux, le site déployé s'affiche en Montserrat.
+**Licence web confirmée par Genesys le 4 décembre 2026** : les 4 fichiers WOFF2 sont désormais versionnés et publiés (exclusion retirée du `.gitignore`).
