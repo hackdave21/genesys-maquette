@@ -14,6 +14,8 @@ const results = [];
 
 async function test(name, path, fn, viewport = { width: 1280, height: 860 }) {
   const ctx = await browser.newContext({ viewport, colorScheme: 'light' });
+  // Hôtes externes (miniatures, lecteurs vidéo) simulés : les tests ne dépendent pas d'Internet
+  await ctx.route(/unsplash.com|youtube(-nocookie)?.com|vimeo.com/, (r) => r.fulfill({ status: 200, body: '' }));
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));

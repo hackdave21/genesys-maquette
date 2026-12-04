@@ -1,0 +1,15 @@
+{
+  "name": "Genesys, la créativité qui convertit",
+  "short_name": "Genesys",
+  "description": "Agence de marketing vidéo créatif à Lomé, Togo.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "display": "browser",
+  "background_color": "#FBF8F4",
+  "theme_color": "#0B1F33",
+  "icons": [
+    { "src": "assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/brand/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

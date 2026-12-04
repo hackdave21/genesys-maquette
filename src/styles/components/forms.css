@@ -18,6 +18,7 @@
 
   .field {
     display: grid;
+    min-width: 0;
     gap: 0.5rem;
     align-content: start;
   }
@@ -67,6 +68,8 @@
   .textarea {
     display: block;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     min-height: 3rem;               /* 48 px */
     padding: 0.75rem 1rem;
     border: 1.5px solid var(--border-strong);

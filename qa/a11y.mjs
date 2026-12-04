@@ -16,6 +16,8 @@ for (const page of pages) {
     for (const [vp, width, height] of [['mobile', 360, 780], ['desktop', 1440, 900]]) {
       const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce' });
       await ctx.addInitScript((t) => localStorage.setItem('theme', t), theme);
+      // Hôtes externes (miniatures, lecteurs vidéo) simulés : les tests ne dépendent pas d'Internet
+      await ctx.route(/unsplash.com|youtube(-nocookie)?.com|vimeo.com/, (r) => r.fulfill({ status: 200, body: '' }));
       const tab = await ctx.newPage();
       await tab.goto(`${server.url}/${page}`, { waitUntil: 'networkidle' });
       const { violations } = await new AxeBuilder({ page: tab })

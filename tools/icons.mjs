@@ -1,14 +1,13 @@
 // Recense les icônes Lucide utilisées dans frontend/ et génère :
 //  - frontend/assets/icons/sprite.svg : sprite limité aux icônes utilisées (<use href="sprite.svg#nom">)
-//  - frontend/assets/vendor/lucide-<version>.min.js : script figé (remplace unpkg.com/lucide@latest)
 // Usage : npm run icons
-import { readFile, writeFile, readdir, mkdir, copyFile } from 'node:fs/promises';
+import { readFile, writeFile, readdir, mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { existsSync } from 'node:fs';
 
 const root = resolve('frontend');
 const iconsDir = resolve('node_modules/lucide-static/icons');
-const version = JSON.parse(await readFile(resolve('node_modules/lucide/package.json'), 'utf8')).version;
+const version = JSON.parse(await readFile(resolve('node_modules/lucide-static/package.json'), 'utf8')).version;
 
 async function walk(dir) {
   const out = [];
@@ -50,12 +49,10 @@ for (const name of [...used.keys()].sort()) {
 }
 
 await mkdir(join(root, 'assets/icons'), { recursive: true });
-await mkdir(join(root, 'assets/vendor'), { recursive: true });
 await writeFile(
   join(root, 'assets/icons/sprite.svg'),
   `<svg xmlns="http://www.w3.org/2000/svg">\n<!-- Lucide ${version} (ISC) — généré par tools/icons.mjs. Style des traits : src/styles/base.css -->\n${symbols.join('\n')}\n</svg>\n`,
 );
-await copyFile(resolve('node_modules/lucide/dist/umd/lucide.min.js'), join(root, `assets/vendor/lucide-${version}.min.js`));
 
 console.log(`Lucide ${version} : ${symbols.length} icônes dans le sprite`);
 if (missing.size) console.log(`⚠ Introuvables dans cette version : ${[...missing].join(', ')}`);

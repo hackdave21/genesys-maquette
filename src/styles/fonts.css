@@ -80,3 +80,27 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* --- Police de secours ajustée aux mesures de Gotham --------------------
+   Affichée le temps que Gotham se charge : Arial redimensionnée pour occuper la
+   même place, afin que le passage à Gotham ne décale pas la page (CLS).
+   Valeurs calculées à partir des fichiers (largeur moyenne, hauteurs de ligne). */
+@font-face {
+  font-family: "Gotham fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  font-weight: 400 500;
+  size-adjust: 110.7%;
+  ascent-override: 86.7%;
+  descent-override: 21.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Gotham fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold");
+  font-weight: 700;
+  size-adjust: 105.3%;
+  ascent-override: 91.1%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
