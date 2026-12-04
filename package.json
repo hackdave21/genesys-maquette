@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "Site GENESYS - outillage de la refonte design",
   "scripts": {
+    "setup": "playwright install chromium webkit",
     "dev": "tailwindcss -i ./src/styles/app.css -o ./frontend/assets/css/app.css --watch=always",
     "build": "tailwindcss -i ./src/styles/app.css -o ./frontend/assets/css/app.css --minify",
     "baseline": "node qa/capture.mjs baseline",
