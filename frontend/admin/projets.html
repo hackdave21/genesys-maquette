@@ -1,624 +1,189 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 
 <head>
+  <!-- @partial head -->
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="assets/favicon.PNG">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projets & Kanban - GENESYS Admin</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: { orange: '#FF6B2B', gold: '#C5A572', green: '#00A86B' }
-          },
-          fontFamily: {
-            jakarta: ['Plus Jakarta Sans', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <style>
-    .lucide {
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    html,
-    body {
-      height: 100%;
-    }
-
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-  </style>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t})()</script>
+  <meta name="theme-color" content="#FBF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1F33" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="../assets/fonts/gotham/Gotham-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/gotham/Gotham-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <!-- @end head -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Projets, administration Genesys</title>
 </head>
 
-<body class="bg-[#070707] text-white font-jakarta antialiased h-screen flex overflow-hidden">
+<body>
+  <div class="admin-shell">
+    <!-- @partial admin-sidebar -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <aside class="admin-sidebar">
+      <a href="../admin/dashboard.html" class="admin-brand">
+        <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+        <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+        <span>Genesys<small>Administration</small></span>
+      </a>
+      <nav class="admin-nav" aria-label="Administration">
+        <div class="admin-nav-group">
+          <p class="admin-nav-label">Activité</p>
+          <a href="../admin/dashboard.html" class="admin-nav-link" data-nav="dashboard.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#layout-dashboard"></use></svg> Tableau de bord
+          </a>
+          <a href="../admin/devis.html" class="admin-nav-link" data-nav="devis.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#clipboard-list"></use></svg> Demandes de devis
+          </a>
+          <a href="../admin/projets.html" class="admin-nav-link" data-nav="projets.html" aria-current="page">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#kanban"></use></svg> Projets
+          </a>
+          <a class="admin-nav-link" role="link" aria-disabled="true">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#users"></use></svg> Clients <span class="badge">Bientôt</span>
+          </a>
+        </div>
 
-  <!-- Sidebar Backdrop -->
-  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden transition-opacity duration-300"
-    onclick="toggleSidebar()"></div>
+        <div class="admin-nav-group">
+          <p class="admin-nav-label">Contenu du site</p>
+          <button type="button" class="admin-nav-link" aria-expanded="false" aria-controls="subnav-temoignages" data-disclosure data-nav-group="temoignages-liste.html temoignages-ajouter.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#message-square-quote"></use></svg> Témoignages
+            <svg class="chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
+          </button>
+          <div id="subnav-temoignages" class="admin-subnav" hidden>
+            <a href="../admin/temoignages-liste.html" class="admin-nav-link" data-nav="temoignages-liste.html">Tous les témoignages</a>
+            <a href="../admin/temoignages-ajouter.html" class="admin-nav-link" data-nav="temoignages-ajouter.html">Ajouter un témoignage</a>
+          </div>
 
-  <!-- SIDEBAR -->
-  <aside id="sidebar"
-    class="w-56 bg-[#0d0d0d] border-r border-[#1f1f1f] flex flex-col flex-shrink-0 fixed inset-y-0 left-0 z-50 -translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out">
-    <div class="p-5 border-b border-[#1f1f1f] flex items-center justify-between">
-      <div>
-        <a href="../index.html" class="block mb-2">
-          <img src="assets/logo.PNG" alt="GENESYS" class="h-7 w-auto">
+          <button type="button" class="admin-nav-link" aria-expanded="false" aria-controls="subnav-videos" data-disclosure data-nav-group="videos-liste.html videos-ajouter.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#video"></use></svg> Vidéos
+            <svg class="chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
+          </button>
+          <div id="subnav-videos" class="admin-subnav" hidden>
+            <a href="../admin/videos-liste.html" class="admin-nav-link" data-nav="videos-liste.html">Toutes les vidéos</a>
+            <a href="../admin/videos-ajouter.html" class="admin-nav-link" data-nav="videos-ajouter.html">Ajouter une vidéo</a>
+          </div>
+        </div>
+      </nav>
+      <div class="admin-nav-footer">
+        <a class="admin-nav-link" role="link" aria-disabled="true">
+          <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#settings"></use></svg> Réglages <span class="badge">Bientôt</span>
         </a>
-        <span class="text-[10px] text-[#444] uppercase tracking-widest font-medium">Admin Panel</span>
+        <a href="../index.html" class="admin-nav-link">
+          <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#external-link"></use></svg> Voir le site
+        </a>
       </div>
-      <button onclick="toggleSidebar()" class="md:hidden text-[#888] hover:text-white p-1" title="Fermer le menu">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
+    </aside>
+    <!-- @end admin-sidebar -->
+
+    <div>
+      <!-- @partial admin-topbar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar-start">
+          <button type="button" class="btn btn-icon btn-ghost menu-toggle" data-dialog-open="admin-menu" aria-label="Ouvrir le menu">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#menu"></use></svg>
+          </button>
+          <a href="../admin/dashboard.html" class="admin-topbar-logo" aria-label="Tableau de bord">
+            <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+            <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+          </a>
+        </div>
+        <div class="admin-topbar-end">
+          <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle>
+            <svg class="dark:hidden" aria-hidden="true"><use href="../assets/icons/sprite.svg#moon"></use></svg>
+            <svg class="hidden dark:block" aria-hidden="true"><use href="../assets/icons/sprite.svg#sun"></use></svg>
+          </button>
+          <div class="admin-user">
+            <span class="avatar avatar-sm" aria-hidden="true">TA</span>
+            <span class="admin-user-name"><span class="block font-medium">Thierry Amenyah</span><span class="block text-secondary">Administrateur</span></span>
+          </div>
+          <a href="../admin/login.html" class="btn btn-icon btn-ghost" aria-label="Se déconnecter" title="Se déconnecter">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#log-out"></use></svg>
+          </a>
+        </div>
+      </header>
+
+      <dialog id="admin-menu" class="drawer drawer-start" aria-label="Menu d’administration">
+        <div class="drawer-header">
+          <a href="../admin/dashboard.html" class="admin-brand border-0 p-0">
+            <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+            <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+            <span>Genesys<small>Administration</small></span>
+          </a>
+          <button type="button" class="btn btn-icon btn-ghost btn-sm" data-dialog-close aria-label="Fermer le menu">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg>
+          </button>
+        </div>
+        <div data-admin-nav-mobile></div>
+      </dialog>
+      <!-- @end admin-topbar -->
+
+      <main id="contenu" class="admin-main">
+        <div class="admin-page-header">
+          <div>
+            <h1 class="text-h2 font-bold">Projets</h1>
+            <p class="mt-1 text-secondary" aria-live="polite" data-projets-count>8 projets</p>
+          </div>
+          <div class="flex w-full flex-wrap items-center gap-3 sm:w-auto">
+            <div class="segmented" role="group" aria-label="Affichage">
+              <button type="button" id="btn-kanban" aria-pressed="true" data-view="kanban">
+                <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#kanban"></use></svg> Kanban
+              </button>
+              <button type="button" id="btn-list" aria-pressed="false" data-view="list">
+                <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#list"></use></svg> Liste
+              </button>
+            </div>
+            <div class="input-icon w-full sm:w-60">
+              <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#search"></use></svg>
+              <label class="sr-only" for="projets-recherche">Rechercher un projet</label>
+              <input class="input" id="projets-recherche" type="search" placeholder="Projet, type…" data-projets-search>
+            </div>
+          </div>
+        </div>
+
+        <!-- KANBAN -->
+        <div id="kanban-view" class="kanban" role="region" aria-label="Projets par étape, faire défiler horizontalement" tabindex="0"></div>
+
+        <!-- LISTE -->
+        <div id="list-view" hidden>
+          <div class="table-wrap">
+            <table class="table table-stack">
+              <caption class="sr-only">Tous les projets</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Projet</th>
+                  <th scope="col">Étape</th>
+                  <th scope="col">Progression</th>
+                  <th scope="col">Équipe</th>
+                  <th scope="col">Priorité</th>
+                  <th scope="col">Échéance</th>
+                </tr>
+              </thead>
+              <tbody data-projets-rows></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card mt-4" data-projets-empty hidden>
+          <div class="empty-state">
+            <span class="empty-state-icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#search"></use></svg></span>
+            <p class="empty-state-title">Aucun projet ne correspond</p>
+            <p class="empty-state-text">Vérifiez l’orthographe ou effacez la recherche.</p>
+            <button type="button" class="btn btn-secondary" data-projets-reset>Effacer la recherche</button>
+          </div>
+        </div>
+      </main>
     </div>
-    <nav class="flex-1 p-4 flex flex-col gap-1 overflow-y-auto hide-scrollbar">
-      <p class="text-[9px] text-[#333] uppercase tracking-widest font-bold px-3 py-2">Général</p>
-      <a href="dashboard.html"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Tableau de bord
-      </a>
-      <a href="devis.html"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="clipboard-list" class="w-4 h-4"></i> Demandes de Devis
-      </a>
-      <a href="projets.html"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="clapperboard" class="w-4 h-4"></i> Projets & Kanban
-      </a>
-      <a href="#"
-        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-        <i data-lucide="users" class="w-4 h-4"></i> Clients & Contacts
-      </a>
-
-      <p class="text-[9px] text-[#333] uppercase tracking-widest font-bold px-3 py-2 mt-3">Contenu Site</p>
-      <!-- Témoignages -->
-      <div>
-        <button onclick="toggleSubmenu('submenu-temoignages')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <i data-lucide="message-square" class="w-4 h-4"></i> Témoignages
-          </span>
-          <i data-lucide="chevron-down" id="arrow-temoignages"
-            class="w-3.5 h-3.5 transition-transform duration-200"></i>
-        </button>
-        <div id="submenu-temoignages" class="hidden flex-col gap-1 pl-9 mt-1">
-          <a href="temoignages-ajouter.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Ajouter un témoignage
-          </a>
-          <a href="temoignages-liste.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Liste témoignages
-          </a>
-        </div>
-      </div>
-
-      <!-- Vidéos -->
-      <div>
-        <button onclick="toggleSubmenu('submenu-videos')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <span class="flex items-center gap-3">
-            <i data-lucide="video" class="w-4 h-4"></i> Vidéos
-          </span>
-          <i data-lucide="chevron-down" id="arrow-videos" class="w-3.5 h-3.5 transition-transform duration-200"></i>
-        </button>
-        <div id="submenu-videos" class="hidden flex-col gap-1 pl-9 mt-1">
-          <a href="videos-ajouter.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Ajouter une vidéo
-          </a>
-          <a href="videos-liste.html"
-            class="flex items-center gap-2 py-1.5 text-xs text-[#888] hover:text-white transition-colors">
-            Liste vidéos
-          </a>
-        </div>
-      </div>
-
-
-
-      <div class="mt-auto pt-4 border-t border-[#1a1a1a]">
-        <a href="#"
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <i data-lucide="settings" class="w-4 h-4"></i> Configuration
-        </a>
-        <a href="../index.html"
-          class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#888] hover:bg-[#141414] hover:text-white font-medium transition-colors">
-          <i data-lucide="external-link" class="w-4 h-4"></i> Voir le site
-        </a>
-      </div>
-    </nav>
-  </aside>
-
-  <!-- MAIN -->
-  <div class="flex-1 flex flex-col overflow-hidden">
-    <header
-      class="h-auto min-h-14 bg-[#0a0a0a] border-b border-[#1a1a1a] px-4 md:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 flex-shrink-0">
-      <div class="flex items-center justify-between md:justify-start gap-3 w-full md:w-auto">
-        <div class="flex items-center gap-3">
-          <button onclick="toggleSidebar()" class="md:hidden text-[#888] hover:text-white transition-colors p-1"
-            title="Menu">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
-          <h1 class="font-jakarta text-base md:text-lg font-bold">Projets & Suivi</h1>
-        </div>
-        <div class="flex items-center gap-2 md:hidden">
-          <div class="w-7 h-7 bg-brand-orange rounded-full flex items-center justify-center text-xs font-bold">TA</div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
-        <div class="bg-[#111] border border-[#1f1f1f] rounded-lg p-0.5 flex flex-1 sm:flex-initial justify-center">
-          <button id="btn-kanban" onclick="switchView('kanban')"
-            class="flex-1 sm:flex-initial px-3 py-1.5 rounded text-xs font-semibold flex items-center justify-center gap-1.5 bg-brand-orange/10 text-brand-orange transition-colors">
-            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Kanban
-          </button>
-          <button id="btn-list" onclick="switchView('list')"
-            class="flex-1 sm:flex-initial px-3 py-1.5 rounded text-xs font-semibold flex items-center justify-center gap-1.5 text-[#666] hover:text-white transition-colors">
-            <i data-lucide="list" class="w-3.5 h-3.5"></i> Liste
-          </button>
-        </div>
-        <div class="relative flex items-center flex-1 sm:flex-initial">
-          <input type="text" placeholder="Rechercher..."
-            class="w-full sm:w-auto bg-[#0d0d0d] border border-[#2a2a2a] rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-[#555] font-jakarta focus:border-brand-orange outline-none">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-[#555] absolute left-2.5"></i>
-        </div>
-        <button
-          class="bg-brand-orange text-white text-xs font-bold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 hover:bg-orange-600 transition-colors">
-          <i data-lucide="plus" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Nouveau Projet</span>
-        </button>
-        <div class="hidden md:flex items-center gap-2">
-          <div class="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center text-xs font-bold">TA</div>
-        </div>
-      </div>
-    </header>
-
-    <!-- CONTENT -->
-    <main class="flex-1 overflow-auto p-5 bg-[#070707]">
-
-      <!-- KANBAN VIEW -->
-      <div id="kanban-view"
-        class="flex md:grid md:grid-cols-4 gap-4 h-full min-h-0 overflow-x-auto pb-4 md:pb-0 snap-x snap-mandatory">
-
-        <!-- SCRIPTING -->
-        <div
-          class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-4 flex flex-col gap-3 overflow-y-auto w-[85vw] max-w-[320px] md:w-auto md:max-w-none flex-shrink-0 snap-center">
-          <div class="flex justify-between items-center border-b border-[#1a1a1a] pb-3">
-            <span class="font-jakarta text-sm font-bold flex items-center gap-2">
-              <i data-lucide="file-text" class="w-4 h-4 text-[#666]"></i> Scripting
-            </span>
-            <span class="bg-[#1a1a1a] text-[#666] text-[9px] font-bold px-2 py-0.5 rounded-full">2</span>
-          </div>
-
-          <div
-            class="bg-[#111] border border-[#1f1f1f] rounded-lg p-4 cursor-pointer hover:border-brand-orange/30 transition-colors">
-            <span
-              class="bg-brand-orange/12 text-brand-orange text-[10px] font-bold px-2 py-0.5 rounded inline-block mb-3">Spot
-              pub</span>
-            <p class="text-sm font-semibold text-white mb-3">Spot Ecobank Togo</p>
-            <div class="text-xs text-[#555] mb-1 flex justify-between"><span>Progression</span><span
-                class="text-[#888] font-bold">20%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 mb-3 overflow-hidden">
-              <div class="bg-brand-orange h-full rounded-full" style="width:20%"></div>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] text-red-400 font-semibold flex items-center gap-1"><span
-                  class="w-1.5 h-1.5 rounded-full bg-red-400"></span>Urgent</span>
-              <div class="flex">
-                <div class="w-5 h-5 rounded-full bg-brand-orange flex items-center justify-center text-[8px] font-bold">
-                  TA</div>
-                <div class="w-5 h-5 rounded-full bg-[#555] flex items-center justify-center text-[8px] font-bold -ml-1">
-                  AK</div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="bg-[#111] border border-[#1f1f1f] rounded-lg p-4 cursor-pointer hover:border-brand-orange/30 transition-colors">
-            <span
-              class="bg-brand-green/12 text-brand-green text-[10px] font-bold px-2 py-0.5 rounded inline-block mb-3">Reels</span>
-            <p class="text-sm font-semibold text-white mb-3">Reels Le Belvédère</p>
-            <div class="text-xs text-[#555] mb-1 flex justify-between"><span>Progression</span><span
-                class="text-[#888] font-bold">10%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 mb-3 overflow-hidden">
-              <div class="bg-brand-orange h-full rounded-full" style="width:10%"></div>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] text-yellow-500 font-semibold flex items-center gap-1"><span
-                  class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>Moyen</span>
-              <div class="flex">
-                <div class="w-5 h-5 rounded-full bg-brand-orange flex items-center justify-center text-[8px] font-bold">
-                  TA</div>
-              </div>
-            </div>
-          </div>
-
-          <button
-            class="border border-dashed border-[#2a2a2a] rounded-lg py-3 text-xs text-[#444] hover:border-[#444] hover:text-[#666] transition-colors flex items-center justify-center gap-1">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Ajouter une carte
-          </button>
-        </div>
-
-        <!-- TOURNAGE -->
-        <div
-          class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-4 flex flex-col gap-3 overflow-y-auto w-[85vw] max-w-[320px] md:w-auto md:max-w-none flex-shrink-0 snap-center">
-          <div class="flex justify-between items-center border-b border-[#1a1a1a] pb-3">
-            <span class="font-jakarta text-sm font-bold flex items-center gap-2">
-              <i data-lucide="zap" class="w-4 h-4 text-brand-gold"></i> Tournage
-            </span>
-            <span class="bg-[#1a1a1a] text-[#666] text-[9px] font-bold px-2 py-0.5 rounded-full">2</span>
-          </div>
-
-          <div
-            class="bg-[#111] border border-[#1f1f1f] rounded-lg p-4 cursor-pointer hover:border-brand-orange/30 transition-colors">
-            <span
-              class="bg-purple-500/12 text-purple-400 text-[10px] font-bold px-2 py-0.5 rounded inline-block mb-3">Événement</span>
-            <p class="text-sm font-semibold text-white mb-3">Mariage Kokou & Afi</p>
-            <div class="text-xs text-[#555] mb-1 flex justify-between"><span>Progression</span><span
-                class="text-[#888] font-bold">50%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 mb-3 overflow-hidden">
-              <div class="bg-brand-orange h-full rounded-full" style="width:50%"></div>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] text-red-400 font-semibold flex items-center gap-1"><span
-                  class="w-1.5 h-1.5 rounded-full bg-red-400"></span>Urgent</span>
-              <div class="flex">
-                <div class="w-5 h-5 rounded-full bg-[#444] flex items-center justify-center text-[8px] font-bold">KD
-                </div>
-                <div class="w-5 h-5 rounded-full bg-[#555] flex items-center justify-center text-[8px] font-bold -ml-1">
-                  EY</div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="bg-[#111] border border-[#1f1f1f] rounded-lg p-4 cursor-pointer hover:border-brand-orange/30 transition-colors">
-            <span
-              class="bg-brand-orange/12 text-brand-orange text-[10px] font-bold px-2 py-0.5 rounded inline-block mb-3">Spot
-              pub</span>
-            <p class="text-sm font-semibold text-white mb-3">Spot Hôtel Sarakawa</p>
-            <div class="text-xs text-[#555] mb-1 flex justify-between"><span>Progression</span><span
-                class="text-[#888] font-bold">40%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 mb-3 overflow-hidden">
-              <div class="bg-brand-orange h-full rounded-full" style="width:40%"></div>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] text-blue-400 font-semibold flex items-center gap-1"><span
-                  class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Bas</span>
-              <div class="flex">
-                <div class="w-5 h-5 rounded-full bg-brand-orange flex items-center justify-center text-[8px] font-bold">
-                  TA</div>
-                <div class="w-5 h-5 rounded-full bg-[#444] flex items-center justify-center text-[8px] font-bold -ml-1">
-                  KD</div>
-              </div>
-            </div>
-          </div>
-
-          <button
-            class="border border-dashed border-[#2a2a2a] rounded-lg py-3 text-xs text-[#444] hover:border-[#444] hover:text-[#666] transition-colors flex items-center justify-center gap-1">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Ajouter une carte
-          </button>
-        </div>
-
-        <!-- MONTAGE -->
-        <div
-          class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-4 flex flex-col gap-3 overflow-y-auto w-[85vw] max-w-[320px] md:w-auto md:max-w-none flex-shrink-0 snap-center">
-          <div class="flex justify-between items-center border-b border-[#1a1a1a] pb-3">
-            <span class="font-jakarta text-sm font-bold flex items-center gap-2">
-              <i data-lucide="clapperboard" class="w-4 h-4 text-purple-400"></i> Montage
-            </span>
-            <span class="bg-[#1a1a1a] text-[#666] text-[9px] font-bold px-2 py-0.5 rounded-full">2</span>
-          </div>
-
-          <div
-            class="bg-[#111] border border-[#1f1f1f] rounded-lg p-4 cursor-pointer hover:border-brand-orange/30 transition-colors">
-            <span
-              class="bg-brand-gold/12 text-brand-gold text-[10px] font-bold px-2 py-0.5 rounded inline-block mb-3">Motion
-              Design</span>
-            <p class="text-sm font-semibold text-white mb-3">Motion GIZ Togo</p>
-            <div class="text-xs text-[#555] mb-1 flex justify-between"><span>Progression</span><span
-                class="text-[#888] font-bold">80%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 mb-3 overflow-hidden">
-              <div class="bg-brand-orange h-full rounded-full" style="width:80%"></div>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] text-red-400 font-semibold flex items-center gap-1"><span
-                  class="w-1.5 h-1.5 rounded-full bg-red-400"></span>Urgent</span>
-              <div class="flex">
-                <div class="w-5 h-5 rounded-full bg-[#555] flex items-center justify-center text-[8px] font-bold">AK
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="bg-[#111] border border-[#1f1f1f] rounded-lg p-4 cursor-pointer hover:border-brand-orange/30 transition-colors">
-            <span
-              class="bg-brand-orange/12 text-brand-orange text-[10px] font-bold px-2 py-0.5 rounded inline-block mb-3">Spot
-              pub</span>
-            <p class="text-sm font-semibold text-white mb-3">Aftermovie Togo Fashion</p>
-            <div class="text-xs text-[#555] mb-1 flex justify-between"><span>Progression</span><span
-                class="text-[#888] font-bold">70%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 mb-3 overflow-hidden">
-              <div class="bg-brand-orange h-full rounded-full" style="width:70%"></div>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] text-yellow-500 font-semibold flex items-center gap-1"><span
-                  class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>Moyen</span>
-              <div class="flex">
-                <div class="w-5 h-5 rounded-full bg-[#555] flex items-center justify-center text-[8px] font-bold">AK
-                </div>
-                <div class="w-5 h-5 rounded-full bg-[#555] flex items-center justify-center text-[8px] font-bold -ml-1">
-                  EY</div>
-              </div>
-            </div>
-          </div>
-
-          <button
-            class="border border-dashed border-[#2a2a2a] rounded-lg py-3 text-xs text-[#444] hover:border-[#444] hover:text-[#666] transition-colors flex items-center justify-center gap-1">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Ajouter une carte
-          </button>
-        </div>
-
-        <!-- TERMINÉ -->
-        <div
-          class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-4 flex flex-col gap-3 overflow-y-auto w-[85vw] max-w-[320px] md:w-auto md:max-w-none flex-shrink-0 snap-center">
-          <div class="flex justify-between items-center border-b border-[#1a1a1a] pb-3">
-            <span class="font-jakarta text-sm font-bold flex items-center gap-2">
-              <i data-lucide="check" class="w-4 h-4 text-brand-green"></i> Terminé
-            </span>
-            <span class="bg-[#1a1a1a] text-[#666] text-[9px] font-bold px-2 py-0.5 rounded-full">2</span>
-          </div>
-
-          <div
-            class="bg-[#111] border border-[#1f1f1f] rounded-lg p-4 cursor-pointer hover:border-brand-green/30 transition-colors opacity-75 hover:opacity-100">
-            <span
-              class="bg-brand-green/12 text-brand-green text-[10px] font-bold px-2 py-0.5 rounded inline-block mb-3">Reels</span>
-            <p class="text-sm font-semibold text-white mb-3">Reels Teranga Burger</p>
-            <div class="text-xs text-[#555] mb-1 flex justify-between"><span>Progression</span><span
-                class="text-brand-green font-bold">100%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 mb-3 overflow-hidden">
-              <div class="bg-brand-green h-full rounded-full" style="width:100%"></div>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] text-brand-green font-semibold flex items-center gap-1"><span
-                  class="w-1.5 h-1.5 rounded-full bg-brand-green"></span>Livré</span>
-              <div class="flex">
-                <div class="w-5 h-5 rounded-full bg-brand-orange flex items-center justify-center text-[8px] font-bold">
-                  TA</div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="bg-[#111] border border-[#1f1f1f] rounded-lg p-4 cursor-pointer hover:border-brand-green/30 transition-colors opacity-75 hover:opacity-100">
-            <span
-              class="bg-brand-orange/12 text-brand-orange text-[10px] font-bold px-2 py-0.5 rounded inline-block mb-3">Spot
-              pub</span>
-            <p class="text-sm font-semibold text-white mb-3">Spot Moov Africa</p>
-            <div class="text-xs text-[#555] mb-1 flex justify-between"><span>Progression</span><span
-                class="text-brand-green font-bold">100%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 mb-3 overflow-hidden">
-              <div class="bg-brand-green h-full rounded-full" style="width:100%"></div>
-            </div>
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] text-brand-green font-semibold flex items-center gap-1"><span
-                  class="w-1.5 h-1.5 rounded-full bg-brand-green"></span>Livré</span>
-              <div class="flex">
-                <div class="w-5 h-5 rounded-full bg-brand-orange flex items-center justify-center text-[8px] font-bold">
-                  TA</div>
-                <div class="w-5 h-5 rounded-full bg-[#555] flex items-center justify-center text-[8px] font-bold -ml-1">
-                  AK</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- LIST VIEW (hidden) -->
-      <div id="list-view" class="hidden flex-col gap-3 overflow-x-auto -mx-5 px-5 pb-4">
-        <div
-          class="grid grid-cols-[2.5fr_1.5fr_1fr_1fr_1fr] min-w-[700px] text-[10px] uppercase text-[#555] font-bold tracking-wide px-4">
-          <span>Projet</span><span>Progression</span><span>Équipe</span><span>Priorité</span><span>Deadline</span>
-        </div>
-
-        <div
-          class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-4 grid grid-cols-[2.5fr_1.5fr_1fr_1fr_1fr] min-w-[700px] items-center gap-4 hover:border-brand-orange/30 transition-colors cursor-pointer">
-          <div class="flex items-center gap-3">
-            <div
-              class="w-8 h-8 bg-brand-green/10 border border-brand-green/20 rounded-lg flex items-center justify-center">
-              <i data-lucide="smartphone" class="w-4 h-4 text-brand-green"></i></div>
-            <div>
-              <p class="text-sm font-semibold text-white">Reels Teranga Burger</p>
-              <p class="text-xs text-[#555]">Reels / TikTok</p>
-            </div>
-          </div>
-          <div class="pr-4">
-            <div class="text-xs text-[#555] flex justify-between mb-1"><span>Livré</span><span
-                class="text-brand-green font-bold">100%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 overflow-hidden">
-              <div class="bg-brand-green h-full rounded-full" style="width:100%"></div>
-            </div>
-          </div>
-          <div class="flex">
-            <div class="w-6 h-6 rounded-full bg-brand-orange flex items-center justify-center text-[8px] font-bold">TA
-            </div>
-          </div>
-          <span class="text-brand-green text-xs font-semibold flex items-center gap-1"><span
-              class="w-1.5 h-1.5 rounded-full bg-brand-green"></span>Livré</span>
-          <span class="text-xs text-[#888]">28 Mai 2026</span>
-        </div>
-
-        <div
-          class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-4 grid grid-cols-[2.5fr_1.5fr_1fr_1fr_1fr] min-w-[700px] items-center gap-4 hover:border-brand-orange/30 transition-colors cursor-pointer">
-          <div class="flex items-center gap-3">
-            <div
-              class="w-8 h-8 bg-brand-orange/10 border border-brand-orange/20 rounded-lg flex items-center justify-center">
-              <i data-lucide="clapperboard" class="w-4 h-4 text-brand-orange"></i></div>
-            <div>
-              <p class="text-sm font-semibold text-white">Spot Ecobank Togo</p>
-              <p class="text-xs text-[#555]">Spot publicitaire</p>
-            </div>
-          </div>
-          <div class="pr-4">
-            <div class="text-xs text-[#555] flex justify-between mb-1"><span>Scripting</span><span
-                class="text-[#888] font-bold">20%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 overflow-hidden">
-              <div class="bg-brand-orange h-full rounded-full" style="width:20%"></div>
-            </div>
-          </div>
-          <div class="flex">
-            <div class="w-6 h-6 rounded-full bg-brand-orange flex items-center justify-center text-[8px] font-bold">TA
-            </div>
-            <div class="w-6 h-6 rounded-full bg-[#555] flex items-center justify-center text-[8px] font-bold -ml-1">AK
-            </div>
-          </div>
-          <span class="text-red-400 text-xs font-semibold flex items-center gap-1"><span
-              class="w-1.5 h-1.5 rounded-full bg-red-400"></span>Urgent</span>
-          <span class="text-xs text-[#888]">10 Juin 2026</span>
-        </div>
-
-        <div
-          class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-4 grid grid-cols-[2.5fr_1.5fr_1fr_1fr_1fr] min-w-[700px] items-center gap-4 hover:border-brand-orange/30 transition-colors cursor-pointer">
-          <div class="flex items-center gap-3">
-            <div
-              class="w-8 h-8 bg-purple-500/10 border border-purple-500/20 rounded-lg flex items-center justify-center">
-              <i data-lucide="gem" class="w-4 h-4 text-purple-400"></i></div>
-            <div>
-              <p class="text-sm font-semibold text-white">Mariage Kokou & Afi</p>
-              <p class="text-xs text-[#555]">Événement</p>
-            </div>
-          </div>
-          <div class="pr-4">
-            <div class="text-xs text-[#555] flex justify-between mb-1"><span>Tournage</span><span
-                class="text-[#888] font-bold">50%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 overflow-hidden">
-              <div class="bg-brand-orange h-full rounded-full" style="width:50%"></div>
-            </div>
-          </div>
-          <div class="flex">
-            <div class="w-6 h-6 rounded-full bg-[#444] flex items-center justify-center text-[8px] font-bold">KD</div>
-            <div class="w-6 h-6 rounded-full bg-[#555] flex items-center justify-center text-[8px] font-bold -ml-1">EY
-            </div>
-          </div>
-          <span class="text-red-400 text-xs font-semibold flex items-center gap-1"><span
-              class="w-1.5 h-1.5 rounded-full bg-red-400"></span>Urgent</span>
-          <span class="text-xs text-[#888]">15 Juin 2026</span>
-        </div>
-
-        <div
-          class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-4 grid grid-cols-[2.5fr_1.5fr_1fr_1fr_1fr] min-w-[700px] items-center gap-4 hover:border-brand-orange/30 transition-colors cursor-pointer">
-          <div class="flex items-center gap-3">
-            <div
-              class="w-8 h-8 bg-brand-gold/10 border border-brand-gold/20 rounded-lg flex items-center justify-center">
-              <i data-lucide="sparkles" class="w-4 h-4 text-brand-gold"></i></div>
-            <div>
-              <p class="text-sm font-semibold text-white">Motion GIZ Togo</p>
-              <p class="text-xs text-[#555]">Motion Design</p>
-            </div>
-          </div>
-          <div class="pr-4">
-            <div class="text-xs text-[#555] flex justify-between mb-1"><span>Montage</span><span
-                class="text-[#888] font-bold">80%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 overflow-hidden">
-              <div class="bg-brand-orange h-full rounded-full" style="width:80%"></div>
-            </div>
-          </div>
-          <div class="flex">
-            <div class="w-6 h-6 rounded-full bg-[#555] flex items-center justify-center text-[8px] font-bold">AK</div>
-          </div>
-          <span class="text-red-400 text-xs font-semibold flex items-center gap-1"><span
-              class="w-1.5 h-1.5 rounded-full bg-red-400"></span>Urgent</span>
-          <span class="text-xs text-[#888]">12 Juin 2026</span>
-        </div>
-
-        <div
-          class="bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl p-4 grid grid-cols-[2.5fr_1.5fr_1fr_1fr_1fr] min-w-[700px] items-center gap-4 hover:border-brand-orange/30 transition-colors cursor-pointer">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 bg-blue-500/10 border border-blue-500/20 rounded-lg flex items-center justify-center"><i
-                data-lucide="hotel" class="w-4 h-4 text-blue-400"></i></div>
-            <div>
-              <p class="text-sm font-semibold text-white">Spot Hôtel Sarakawa</p>
-              <p class="text-xs text-[#555]">Spot publicitaire</p>
-            </div>
-          </div>
-          <div class="pr-4">
-            <div class="text-xs text-[#555] flex justify-between mb-1"><span>Tournage</span><span
-                class="text-[#888] font-bold">40%</span></div>
-            <div class="bg-[#1a1a1a] rounded-full h-1 overflow-hidden">
-              <div class="bg-brand-orange h-full rounded-full" style="width:40%"></div>
-            </div>
-          </div>
-          <div class="flex">
-            <div class="w-6 h-6 rounded-full bg-brand-orange flex items-center justify-center text-[8px] font-bold">TA
-            </div>
-            <div class="w-6 h-6 rounded-full bg-[#444] flex items-center justify-center text-[8px] font-bold -ml-1">KD
-            </div>
-          </div>
-          <span class="text-blue-400 text-xs font-semibold flex items-center gap-1"><span
-              class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Bas</span>
-          <span class="text-xs text-[#888]">28 Juin 2026</span>
-        </div>
-
-      </div>
-
-    </main>
   </div>
 
-  <script src="assets/admin-common.js"></script>
-  <script>
-    function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const backdrop = document.getElementById('sidebar-backdrop');
-      if (sidebar.classList.contains('-translate-x-full')) {
-        sidebar.classList.remove('-translate-x-full');
-        backdrop.classList.remove('hidden');
-      } else {
-        sidebar.classList.add('-translate-x-full');
-        backdrop.classList.add('hidden');
-      }
-    }
-
-    function switchView(view) {
-      const kanban = document.getElementById('kanban-view');
-      const list = document.getElementById('list-view');
-      const btnK = document.getElementById('btn-kanban');
-      const btnL = document.getElementById('btn-list');
-
-      if (view === 'kanban') {
-        kanban.classList.remove('hidden');
-        list.classList.add('hidden');
-        list.classList.remove('flex');
-        btnK.className = 'px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1.5 bg-brand-orange/10 text-brand-orange transition-colors';
-        btnL.className = 'px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1.5 text-[#666] hover:text-white transition-colors';
-      } else {
-        kanban.classList.add('hidden');
-        list.classList.remove('hidden');
-        list.classList.add('flex');
-        btnL.className = 'px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1.5 bg-brand-orange/10 text-brand-orange transition-colors';
-        btnK.className = 'px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1.5 text-[#666] hover:text-white transition-colors';
-      }
-    }
-
-    lucide.createIcons();
-  </script>
+  <!-- @partial admin-scripts -->
+  <script src="../assets/js/theme.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/admin.js" defer></script>
+  <!-- @end admin-scripts -->
+  <script src="../assets/js/admin-projets.js" defer></script>
 </body>
 
 </html>

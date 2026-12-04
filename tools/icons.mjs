@@ -30,6 +30,8 @@ for (const file of await walk(root)) {
   for (const m of src.matchAll(/data-lucide=["']([a-z0-9-]+)["']/g)) used.set(m[1], (used.get(m[1]) ?? 0) + 1);
   // 1 bis) références au sprite : <use href="assets/icons/sprite.svg#nom">
   for (const m of src.matchAll(/sprite\.svg#([a-z0-9-]+)/g)) used.set(m[1], (used.get(m[1]) ?? 0) + 1);
+  // 1 ter) appels icon('nom') dans les scripts qui génèrent du HTML
+  for (const m of src.matchAll(/\bicon\(\s*['"]([a-z0-9-]+)['"]/g)) used.set(m[1], (used.get(m[1]) ?? 0) + 1);
   // 2) noms passés dynamiquement en JS (ex. icon = 'check-circle', setAttribute('data-lucide', 'x'))
   for (const m of src.matchAll(/(?:icon\s*[:=]\s*|data-lucide['"]?\s*,\s*)['"]([a-z0-9-]+)['"]/g)) used.set(m[1], (used.get(m[1]) ?? 0) + 1);
 }

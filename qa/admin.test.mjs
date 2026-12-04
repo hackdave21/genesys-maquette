@@ -4,6 +4,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { start } from './server.mjs';
 import { characterization } from './devis.characterization.mjs';
+import { characterization as projetsCharacterization } from './projets.characterization.mjs';
 
 const server = await start(4177);
 const browser = await chromium.launch();
@@ -175,6 +176,72 @@ await test('Devis mobile : détail en tiroir, fermeture et retour', 'admin/devis
   await page.keyboard.press('Escape');
   await page.waitForTimeout(400);
   assert.equal(await page.locator('#devis-drawer').evaluate((d) => d.open), false);
+}, { width: 360, height: 760 });
+
+// --- Projets -----------------------------------------------------------------
+for (const [name, fn] of projetsCharacterization) await test(`${name} (comportement d’origine conservé)`, 'admin/projets.html', fn, { width: 1440, height: 900 });
+
+await test('Projets : une seule vue visible à la fois (défaut de l’ancienne page corrigé)', 'admin/projets.html', async (page) => {
+  await page.evaluate(() => localStorage.removeItem('genesys_projets_vue'));
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.click('#btn-list');
+  assert.equal(await page.isVisible('#kanban-view'), false);
+  assert.equal(await page.isVisible('#list-view'), true);
+  assert.equal(await attr(page, '#btn-list', 'aria-pressed'), 'true');
+  assert.equal(await attr(page, '#btn-kanban', 'aria-pressed'), 'false');
+  await page.click('#btn-kanban');
+}, { width: 1440, height: 900 });
+
+await test('Projets : la liste contient les 8 projets du kanban, échéances inconnues signalées', 'admin/projets.html', async (page) => {
+  await page.click('#btn-list');
+  const names = await page.locator('#list-view .project-name').allTextContents();
+  const cards = await page.locator('#kanban-view .kanban-card-title').allTextContents();
+  assert.deepEqual(names, cards);
+  assert.equal(names.length, 8);
+  assert.match(await page.locator('#list-view tr:has-text("Reels Le Belvédère")').textContent(), /Non définie/);
+  await page.click('#btn-kanban');
+}, { width: 1440, height: 900 });
+
+await test('Projets : choix de vue conservé au rechargement', 'admin/projets.html', async (page) => {
+  await page.click('#btn-list');
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.equal(await page.isVisible('#list-view'), true);
+  await page.click('#btn-kanban');
+  await page.evaluate(() => localStorage.removeItem('genesys_projets_vue'));
+}, { width: 1440, height: 900 });
+
+await test('Projets : recherche sur les deux vues, compteurs de colonnes, état vide', 'admin/projets.html', async (page) => {
+  await page.fill('[data-projets-search]', 'reels');
+  assert.deepEqual(await page.locator('#kanban-view .kanban-card:visible .kanban-card-title').allTextContents(), ['Reels Le Belvédère', 'Reels Teranga Burger']);
+  assert.equal(await page.textContent('[data-projets-count]'), '2 projets affichés sur 8');
+  assert.equal(await page.locator('#col-tournage .badge').textContent(), '0');
+  assert.equal(await page.isVisible('.kanban-col:has(#col-tournage) .kanban-empty'), true);
+  await page.click('#btn-list');
+  assert.equal(await page.locator('#list-view tbody tr:visible').count(), 2);
+  await page.fill('[data-projets-search]', 'zzz');
+  assert.equal(await page.isVisible('[data-projets-empty]'), true);
+  await page.click('[data-projets-reset]');
+  assert.equal(await page.locator('#list-view tbody tr:visible').count(), 8);
+  await page.click('#btn-kanban');
+  await page.evaluate(() => localStorage.removeItem('genesys_projets_vue'));
+}, { width: 1440, height: 900 });
+
+await test('Projets : progression et équipe accessibles, aucun bouton factice', 'admin/projets.html', async (page) => {
+  const card = page.locator('.kanban-card:has-text("Motion GIZ Togo")');
+  assert.equal(await card.locator('[role="progressbar"]').getAttribute('aria-valuenow'), '80');
+  assert.equal(await card.locator('.avatar-stack').getAttribute('aria-label'), 'Équipe : AK');
+  assert.equal(await page.getByText(/Nouveau projet|Ajouter une carte/).count(), 0);
+}, { width: 1440, height: 900 });
+
+await test('Projets mobile : kanban défilant au clavier, sans débordement de page', 'admin/projets.html', async (page) => {
+  assert.equal(await noOverflow(page), true);
+  const board = page.locator('#kanban-view');
+  assert.ok(await board.evaluate((e) => e.scrollWidth > e.clientWidth), 'kanban non défilant');
+  assert.equal(await board.getAttribute('tabindex'), '0');
+  await board.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(400);
+  assert.ok(await board.evaluate((e) => e.scrollLeft > 0), 'défilement au clavier');
 }, { width: 360, height: 760 });
 
 await browser.close();
