@@ -175,6 +175,7 @@
     font-variant-numeric: tabular-nums;
   }
   .card-pack .pack-price small {
+    white-space: nowrap;            /* « / mois » ne se coupe jamais en deux */
     color: var(--fg-secondary);
     font-size: var(--text-small);
     font-weight: 400;

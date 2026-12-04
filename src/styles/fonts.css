@@ -1,15 +1,14 @@
 /* ==========================================================================
    Polices
-   - Gotham : police de marque (charte GENESYS).
+   - Gotham : police de marque (charte GENESYS), HTF Gotham 001.000, convertie
+     en WOFF2 depuis police-gotham/ (métriques hhea à zéro réparées : reprise
+     des valeurs Windows). Le caractère € n'y existe pas : il est pris dans
+     Montserrat automatiquement.
      ⚠️ Licence web Hoefler & Co à confirmer : les fichiers sont exclus de git
      (voir .gitignore). Sans eux, le navigateur passe automatiquement à Montserrat.
    - Montserrat : repli libre (SIL OFL 1.1, voir fonts/montserrat/OFL.txt),
      auto-hébergé, sous-ensemble latin (couvre tout le français).
    ========================================================================== */
-
-/* Les fichiers Gotham fournis ont une espace insécable (U+00A0) large de 25 em.
-   Ce caractère est exclu de Gotham (unicode-range) : il est pris dans Montserrat,
-   de largeur équivalente. À retirer avec des fichiers Gotham officiels corrects. */
 
 /* --- Gotham ------------------------------------------------------------- */
 @font-face {
@@ -18,7 +17,6 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-009F, U+00A1-FFFF; /* U+00A0 exclu : glyphe défectueux (25 em) dans ces fichiers */
 }
 
 @font-face {
@@ -27,7 +25,6 @@
   font-weight: 400;
   font-style: italic;
   font-display: swap;
-  unicode-range: U+0000-009F, U+00A1-FFFF; /* U+00A0 exclu : glyphe défectueux (25 em) dans ces fichiers */
 }
 
 @font-face {
@@ -36,7 +33,6 @@
   font-weight: 500;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-009F, U+00A1-FFFF; /* U+00A0 exclu : glyphe défectueux (25 em) dans ces fichiers */
 }
 
 @font-face {
@@ -45,7 +41,6 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-009F, U+00A1-FFFF; /* U+00A0 exclu : glyphe défectueux (25 em) dans ces fichiers */
 }
 
 /* --- Montserrat (repli) ------------------------------------------------- */
@@ -90,8 +85,8 @@
   src: local("Arial"), local("Helvetica"), local("Liberation Sans");
   font-weight: 400 500;
   size-adjust: 110.7%;
-  ascent-override: 86.7%;
-  descent-override: 21.7%;
+  ascent-override: 81.9%;
+  descent-override: 14.7%;
   line-gap-override: 0%;
 }
 
@@ -100,7 +95,7 @@
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold");
   font-weight: 700;
   size-adjust: 105.3%;
-  ascent-override: 91.1%;
-  descent-override: 22.8%;
+  ascent-override: 88.5%;
+  descent-override: 16.4%;
   line-gap-override: 0%;
 }

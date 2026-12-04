@@ -762,3 +762,12 @@ Tests : `qa/admin.test.mjs` (`npm run test:admin`), intégré à `npm run check`
 7. **Adresse du site** : nécessaire pour rendre absolues les images de partage (`og:image`) et ajouter les liens canoniques.
 8. Les pages de référence (`styleguide*.html`, `gabarit.html`, `admin/gabarit.html`) sont publiées mais non indexées ; à retirer du déploiement si souhaité.
 
+### Mise à jour de la police Gotham — 4 décembre 2026
+
+Nouveaux fichiers fournis dans `police-gotham/` (HTF Gotham 001.000, TTF/OTF de bureau), convertis en WOFF2 pour les 4 graisses utilisées (71 Ko au lieu de 129 Ko) :
+- **espace insécable correcte** (0,3 em) : le contournement `unicode-range` des anciens fichiers est retiré ;
+- **métriques verticales réparées** : la table `hhea` des TTF valait zéro (lue par macOS et iOS, le texte y aurait été mal placé) ; reprise des valeurs Windows, comme le fait l'OTF de la même famille ;
+- **caractère € absent** de cette version : il est pris automatiquement dans Montserrat (page Offres, données de l'admin) ;
+- police de secours recalculée (hauteurs 81,9 / 14,7 % et 88,5 / 16,4 % en gras) : CLS toujours à 0, Lighthouse 100 partout.
+
+Le dossier ne contient toujours **aucun fichier de licence** : les fichiers restent exclus de git. Sans eux, le site déployé s'affiche en Montserrat.
