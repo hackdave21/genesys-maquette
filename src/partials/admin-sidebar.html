@@ -1,0 +1,54 @@
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<aside class="admin-sidebar">
+  <a href="{{root}}admin/dashboard.html" class="admin-brand">
+    <img src="{{root}}assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+    <img src="{{root}}assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+    <span>Genesys<small>Administration</small></span>
+  </a>
+  <nav class="admin-nav" aria-label="Administration">
+    <div class="admin-nav-group">
+      <p class="admin-nav-label">Activité</p>
+      <a href="{{root}}admin/dashboard.html" class="admin-nav-link" data-nav="dashboard.html">
+        <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#layout-dashboard"></use></svg> Tableau de bord
+      </a>
+      <a href="{{root}}admin/devis.html" class="admin-nav-link" data-nav="devis.html">
+        <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#clipboard-list"></use></svg> Demandes de devis
+      </a>
+      <a href="{{root}}admin/projets.html" class="admin-nav-link" data-nav="projets.html">
+        <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#kanban"></use></svg> Projets
+      </a>
+      <a class="admin-nav-link" role="link" aria-disabled="true">
+        <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#users"></use></svg> Clients <span class="badge">Bientôt</span>
+      </a>
+    </div>
+
+    <div class="admin-nav-group">
+      <p class="admin-nav-label">Contenu du site</p>
+      <button type="button" class="admin-nav-link" aria-expanded="false" aria-controls="subnav-temoignages" data-disclosure data-nav-group="temoignages-liste.html temoignages-ajouter.html">
+        <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#message-square-quote"></use></svg> Témoignages
+        <svg class="chevron" aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#chevron-down"></use></svg>
+      </button>
+      <div id="subnav-temoignages" class="admin-subnav" hidden>
+        <a href="{{root}}admin/temoignages-liste.html" class="admin-nav-link" data-nav="temoignages-liste.html">Tous les témoignages</a>
+        <a href="{{root}}admin/temoignages-ajouter.html" class="admin-nav-link" data-nav="temoignages-ajouter.html">Ajouter un témoignage</a>
+      </div>
+
+      <button type="button" class="admin-nav-link" aria-expanded="false" aria-controls="subnav-videos" data-disclosure data-nav-group="videos-liste.html videos-ajouter.html">
+        <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#video"></use></svg> Vidéos
+        <svg class="chevron" aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#chevron-down"></use></svg>
+      </button>
+      <div id="subnav-videos" class="admin-subnav" hidden>
+        <a href="{{root}}admin/videos-liste.html" class="admin-nav-link" data-nav="videos-liste.html">Toutes les vidéos</a>
+        <a href="{{root}}admin/videos-ajouter.html" class="admin-nav-link" data-nav="videos-ajouter.html">Ajouter une vidéo</a>
+      </div>
+    </div>
+  </nav>
+  <div class="admin-nav-footer">
+    <a class="admin-nav-link" role="link" aria-disabled="true">
+      <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#settings"></use></svg> Réglages <span class="badge">Bientôt</span>
+    </a>
+    <a href="{{root}}index.html" class="admin-nav-link">
+      <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#external-link"></use></svg> Voir le site
+    </a>
+  </div>
+</aside>

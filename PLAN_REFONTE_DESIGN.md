@@ -661,3 +661,19 @@ Le Netlify actuel publie `frontend/` sans commande de build : le CSS compilé do
 | Contrôles automatisés | `qa/a11y.mjs`, `qa/components.test.mjs`, `tools/lint-design.mjs`, `qa/server.mjs` | `npm run check` = build + contrastes + lint design + axe-core (WCAG 2.2 AA, 2 thèmes × 2 tailles) + 14 tests d'interaction et de clavier |
 
 Défauts trouvés et corrigés par les tests pendant cette phase : libellé du bouton en chargement masqué aux lecteurs d'écran, touche Échap inopérante quand le focus était dans l'iframe vidéo, notifications masquées et rendues inertes par une modale ouverte, champs étirés dans le tiroir, icônes du sprite non stylées via `<use>`.
+
+### Phase 3 — terminée le 4 décembre 2026
+
+| Livrable | Emplacement | Notes |
+|---|---|---|
+| Blocs communs à source unique | `src/partials/*.html` + `tools/partials.mjs` (`npm run partials`) | `head`, `site-header`, `site-footer`, `mobile-cta`, `site-scripts`, `admin-sidebar`, `admin-topbar`, `admin-scripts`. Insérés entre `<!-- @partial nom -->` et `<!-- @end nom -->` ; lien actif (`aria-current`) et sous-menu ouvert calculés par page ; `--check` intégré à `npm run check` |
+| Styles de layout | `src/styles/components/layout.css` | Conteneur, sections, en-tête collant, menu mobile plein écran, barre WhatsApp mobile, pied de page sombre (symbole en filigrane), structure admin |
+| En-tête public | partial `site-header` | Réalisations, Offres, À propos, Contact ; **Connexion en lien secondaire** (« Espace client » dans le menu mobile) ; bascule de thème ; « Demander un devis » ; page active soulignée par l'arc « découpe » |
+| Menu mobile | partial `site-header` + `frontend/assets/js/site.js` | Focus sur le premier lien, Échap, fermeture au clic et au passage en grand écran, page figée derrière |
+| Barre de contact mobile | partial `mobile-cta` | WhatsApp + devis, **remplace le chatbot factice** (décision du 4 décembre 2026) ; masquée sur grand écran et menu ouvert ; place réservée en bas de page |
+| Pied de page | partial `site-footer` | Liens réseaux sans paramètres de suivi, téléphone cliquable, icônes Instagram/TikTok/WhatsApp maison (`src/icons/`) |
+| Administration | partials `admin-sidebar`, `admin-topbar` + `frontend/assets/js/admin.js` | Barre latérale groupée, sous-menus accessibles, « Clients » et « Réglages » désactivés avec mention « Bientôt » (plus de `href="#"`), tiroir de navigation sur mobile |
+| Gabarits | `frontend/gabarit.html`, `frontend/admin/gabarit.html` | Squelettes à recopier pour les phases 4 et 5 (non indexés) |
+| Tests | `qa/layout.test.mjs` (`npm run test:layout`) | 8 tests : navigation, page active, lien d'évitement, thème, menu mobile, couverture d'écran, boutons non tronqués, bas de page non masqué, cibles tactiles, admin desktop et mobile, identifiants uniques |
+
+Défauts trouvés et corrigés pendant la phase : menu mobile limité à la hauteur de l'en-tête (effet du `backdrop-filter`), bouton « Demander un devis » tronqué à 360 px, lien du logo trop petit (32 px), lien d'évitement de l'admin mal placé, barre mobile hors zone de repère.

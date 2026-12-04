@@ -37,12 +37,17 @@
   }
 
   function syncUi(theme) {
-    var meta = document.querySelector('meta[name="theme-color"]');
+    // Le <head> déclare une couleur par préférence système ; une fois le thème connu,
+    // une seule balise sans condition suffit (sinon un choix manuel serait ignoré).
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    var meta = metas[0];
+    for (var i = 1; i < metas.length; i++) metas[i].remove();
     if (!meta) {
       meta = document.createElement('meta');
       meta.name = 'theme-color';
       document.head.appendChild(meta);
     }
+    meta.removeAttribute('media');
     meta.content = THEME_COLORS[theme];
 
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {

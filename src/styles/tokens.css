@@ -19,6 +19,7 @@
   --graphite-950: #111315;  /* Noir graphite */
 
   /* Dérivées */
+  --nuit-950: #07182A;
   --nuit-800: #10263D;
   --nuit-750: #0E2338;
   --nuit-700: #1A3350;
@@ -74,6 +75,12 @@
   --fg-link: var(--bleu-600);
   --fg-accent: var(--orange-700); /* prix, chiffres clés */
 
+  /* Pied de page : sombre dans les deux thèmes */
+  --bg-footer: var(--nuit-900);
+  --fg-footer: var(--creme-100);
+  --fg-footer-muted: var(--slate-300);
+  --border-footer: var(--nuit-700);
+
   /* Bordures */
   --border-default: var(--ivoire-200); /* décoratives (cartes, séparateurs) */
   --border-strong: var(--slate-500);   /* champs : ≥ 3:1 */
@@ -126,6 +133,8 @@
   --fg-inverse: var(--nuit-900);
   --fg-link: var(--bleu-300);
   --fg-accent: var(--orange-500);
+
+  --bg-footer: var(--nuit-950);
 
   --border-default: var(--nuit-700);
   --border-strong: var(--nuit-600);

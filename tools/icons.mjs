@@ -34,10 +34,14 @@ for (const file of await walk(root)) {
   for (const m of src.matchAll(/(?:icon\s*[:=]\s*|data-lucide['"]?\s*,\s*)['"]([a-z0-9-]+)['"]/g)) used.set(m[1], (used.get(m[1]) ?? 0) + 1);
 }
 
+// Icônes maison (réseaux sociaux absents de Lucide) : src/icons/*.svg
+const customDir = resolve('src/icons');
+const custom = new Set(existsSync(customDir) ? (await readdir(customDir)).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4)) : []);
+
 const symbols = [];
 for (const name of [...used.keys()].sort()) {
-  const file = join(iconsDir, `${name}.svg`);
-  if (!available.has(name) || !existsSync(file)) { missing.add(name); continue; }
+  const file = custom.has(name) ? join(customDir, `${name}.svg`) : join(iconsDir, `${name}.svg`);
+  if (!custom.has(name) && (!available.has(name) || !existsSync(file))) { missing.add(name); continue; }
   const svg = await readFile(file, 'utf8');
   const inner = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<!--[\s\S]*?-->/g, '').trim();
   symbols.push(`<symbol id="${name}" viewBox="0 0 24 24">${inner.replace(/\s*\n\s*/g, '')}</symbol>`);

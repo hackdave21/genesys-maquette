@@ -13,7 +13,9 @@
     "a11y": "node qa/a11y.mjs",
     "test:components": "node qa/components.test.mjs",
     "lint:design": "node tools/lint-design.mjs",
-    "check": "npm run build && npm run contrast && npm run lint:design && npm run a11y && npm run test:components"
+    "check": "npm run build && npm run partials -- --check && npm run contrast && npm run lint:design && npm run a11y && npm run test:components && npm run test:layout",
+    "partials": "node tools/partials.mjs",
+    "test:layout": "node qa/layout.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -1,0 +1,38 @@
+<header class="admin-topbar">
+  <div class="admin-topbar-start">
+    <button type="button" class="btn btn-icon btn-ghost menu-toggle" data-dialog-open="admin-menu" aria-label="Ouvrir le menu">
+      <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#menu"></use></svg>
+    </button>
+    <a href="{{root}}admin/dashboard.html" class="admin-topbar-logo" aria-label="Tableau de bord">
+      <img src="{{root}}assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+      <img src="{{root}}assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+    </a>
+  </div>
+  <div class="admin-topbar-end">
+    <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle>
+      <svg class="dark:hidden" aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#moon"></use></svg>
+      <svg class="hidden dark:block" aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#sun"></use></svg>
+    </button>
+    <div class="admin-user">
+      <span class="avatar avatar-sm" aria-hidden="true">TA</span>
+      <span class="admin-user-name"><span class="block font-medium">Thierry Amenyah</span><span class="block text-secondary">Administrateur</span></span>
+    </div>
+    <a href="{{root}}admin/login.html" class="btn btn-icon btn-ghost" aria-label="Se déconnecter" title="Se déconnecter">
+      <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#log-out"></use></svg>
+    </a>
+  </div>
+</header>
+
+<dialog id="admin-menu" class="drawer drawer-start" aria-label="Menu d’administration">
+  <div class="drawer-header">
+    <a href="{{root}}admin/dashboard.html" class="admin-brand border-0 p-0">
+      <img src="{{root}}assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+      <img src="{{root}}assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+      <span>Genesys<small>Administration</small></span>
+    </a>
+    <button type="button" class="btn btn-icon btn-ghost btn-sm" data-dialog-close aria-label="Fermer le menu">
+      <svg aria-hidden="true"><use href="{{root}}assets/icons/sprite.svg#x"></use></svg>
+    </button>
+  </div>
+  <div data-admin-nav-mobile></div>
+</dialog>
