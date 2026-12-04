@@ -26,6 +26,21 @@ async function test(name, path, fn, viewport = { width: 1280, height: 860 }, opt
 }
 
 const attr = (page, sel, a) => page.locator(sel).first().getAttribute(a);
+const clippedButtons = (page) => page.evaluate(() => [...document.querySelectorAll('main .btn')].filter((b) => {
+  if (!b.offsetParent) return false;
+  const r = b.getBoundingClientRect();
+  if (b.scrollWidth > b.clientWidth + 1) return true;
+  // Dans un carrousel, les cartes hors écran restent atteignables par défilement
+  if (!b.closest('.scroller') && (r.right > innerWidth + 1 || r.left < -1)) return true;
+  for (let p = b.parentElement; p && p !== document.body; p = p.parentElement) {
+    const cs = getComputedStyle(p);
+    if (cs.overflowX !== 'visible' && cs.overflowX !== 'auto' && cs.overflowX !== 'scroll') {
+      const pr = p.getBoundingClientRect();
+      if (r.right > pr.right + 1 || r.left < pr.left - 1) return true;
+    }
+  }
+  return false;
+}).map((b) => b.textContent.trim()));
 
 async function fillValid(page) {
   await page.fill('#nom', 'Kofi Adzoa');
@@ -59,6 +74,7 @@ await test('Accueil : arc du hero tracé une seule fois, instantané en mouvemen
 
 await test('Accueil mobile : titre et appels à l’action avant la vidéo, sans débordement', 'index.html', async (page) => {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  assert.deepEqual(await clippedButtons(page), [], 'boutons rognés');
   const [cta, media] = await page.evaluate(() => [
     document.querySelector('.hero-actions').getBoundingClientRect().top,
     document.querySelector('.hero-media').getBoundingClientRect().top,
@@ -132,6 +148,7 @@ await test('Contact avec serveur : erreur 500 → message, données conservées'
 
 await test('Contact mobile : formulaire avant les coordonnées, sans débordement', 'contact.html', async (page) => {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  assert.deepEqual(await clippedButtons(page), [], 'boutons rognés');
   const [form, aside] = await page.evaluate(() => [
     document.getElementById('devis-form').getBoundingClientRect().top,
     document.querySelector('main aside').getBoundingClientRect().top,
@@ -159,6 +176,7 @@ await test('Offres : un seul h1, hiérarchie continue, prix tous affichés', 'se
 
 await test('Offres mobile : carrousels défilants, focusables, sans débordement de page', 'services.html', async (page) => {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  assert.deepEqual(await clippedButtons(page), [], 'boutons rognés');
   const scrollers = await page.locator('.scroller').evaluateAll((els) => els.map((e) => ({
     scrollable: e.scrollWidth > e.clientWidth, tabindex: e.getAttribute('tabindex'), label: e.getAttribute('aria-label'),
   })));
@@ -196,6 +214,56 @@ await test('Offres : FAQ au clavier et ancres sous l’en-tête collant', 'servi
   ]);
   assert.ok(titleTop >= headerBottom, `titre masqué par l’en-tête (${titleTop} < ${headerBottom})`);
 });
+
+// --- Réalisations --------------------------------------------------------
+const visibleProjects = (page) => page.locator('[data-portfolio-grid] > li:not([hidden]) .card-title').allTextContents();
+
+await test('Réalisations : compteurs calculés d’après les projets', 'portfolio.html', async (page) => {
+  const counts = await page.locator('[data-portfolio-filters] .chip').evaluateAll((cs) => cs.map((c) => [c.dataset.value, c.querySelector('[data-count]').textContent]));
+  assert.deepEqual(counts, [['all', '(6)'], ['spot', '(2)'], ['reels', '(1)'], ['corporate', '(1)'], ['event', '(1)'], ['motion', '(1)']]);
+  assert.equal(await page.textContent('[data-portfolio-count]'), '6 réalisations');
+});
+
+await test('Réalisations : filtre, annonce, adresse partageable', 'portfolio.html', async (page) => {
+  await page.click('[data-value="spot"]');
+  assert.deepEqual(await visibleProjects(page), ['Ecobank Togo', 'Moov Africa Togo']);
+  assert.equal(await page.textContent('[data-portfolio-count]'), '2 réalisations dans cette catégorie');
+  assert.equal(await attr(page, '[data-portfolio-count]', 'aria-live'), 'polite');
+  assert.equal(await attr(page, '[data-value="spot"]', 'aria-pressed'), 'true');
+  assert.equal(new URL(page.url()).searchParams.get('categorie'), 'spot');
+  await page.click('[data-value="all"]');
+  assert.equal((await visibleProjects(page)).length, 6);
+  assert.equal(new URL(page.url()).searchParams.has('categorie'), false);
+});
+
+await test('Réalisations : filtre lu depuis l’adresse, valeur inconnue ignorée', 'portfolio.html?categorie=reels', async (page) => {
+  assert.deepEqual(await visibleProjects(page), ['Le Belvédère']);
+  assert.equal(await attr(page, '[data-value="reels"]', 'aria-pressed'), 'true');
+  await page.goto(`${server.url}/portfolio.html?categorie=inconnue`, { waitUntil: 'networkidle' });
+  assert.equal((await visibleProjects(page)).length, 6);
+});
+
+await test('Réalisations : état vide et retour à tous les projets', 'portfolio.html', async (page) => {
+  await page.evaluate(() => { document.querySelector('[data-category="motion"]').dataset.category = 'archive'; });
+  await page.click('[data-value="motion"]');
+  assert.equal(await page.isVisible('[data-portfolio-empty]'), true);
+  assert.equal(await page.textContent('[data-portfolio-count]'), 'Aucune réalisation dans cette catégorie');
+  await page.click('[data-portfolio-reset]');
+  assert.equal(await page.isVisible('[data-portfolio-empty]'), false);
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.value), 'all');
+});
+
+await test('Réalisations : aucun bouton factice (lecture sans vidéo, « charger plus »)', 'portfolio.html', async (page) => {
+  assert.equal(await page.locator('.play-button:not([href]):not([data-video])').count(), 0);
+  assert.equal(await page.getByText('Charger plus').count(), 0);
+});
+
+await test('Réalisations mobile : sans débordement, filtres utilisables', 'portfolio.html', async (page) => {
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  assert.deepEqual(await clippedButtons(page), [], 'boutons rognés');
+  await page.click('[data-value="event"]');
+  assert.deepEqual(await visibleProjects(page), ['Mariage de Kokou et Afi']);
+}, { width: 360, height: 760 });
 
 await browser.close();
 server.close();
