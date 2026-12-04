@@ -12,5 +12,119 @@
 @source "./**/*.css";
 
 @import "./fonts.css";
+@import "./tokens.css";
 
-/* Phase 1 : tokens.css, base.css, puis composants */
+/* Variante dark: pilotée par l'attribut data-theme (cf. assets/js/theme.js) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* --------------------------------------------------------------------------
+   Thème Tailwind : seules les valeurs du design system sont disponibles.
+   Les palettes, tailles et rayons par défaut sont désactivés volontairement
+   pour empêcher les valeurs hors charte.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  /* Couleurs */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #FFFFFF;
+
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-surface-soft: var(--bg-surface-soft);
+  --color-brand-soft: var(--bg-brand-soft);
+  --color-inverse: var(--bg-inverse);
+
+  --color-primary: var(--fg-primary);
+  --color-secondary: var(--fg-secondary);
+  --color-on-inverse: var(--fg-inverse);
+  --color-link: var(--fg-link);
+  --color-accent: var(--fg-accent);
+
+  --color-default: var(--border-default);
+  --color-strong: var(--border-strong);
+
+  --color-action: var(--action-primary);
+  --color-action-hover: var(--action-primary-hover);
+  --color-on-action: var(--on-action-primary);
+  --color-action-secondary: var(--action-secondary);
+  --color-highlight: var(--highlight);
+  --color-on-highlight: var(--on-highlight);
+  --color-focus: var(--focus-ring);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-brand-soft-fg: var(--brand-soft-fg);
+  --color-brand-soft-bg: var(--brand-soft-bg);
+
+  /* Couleurs de marque brutes, réservées aux illustrations et graphiques */
+  --color-nuit: var(--nuit-900);
+  --color-bleu: var(--bleu-500);
+  --color-orange: var(--orange-500);
+  --color-ambre: var(--ambre-400);
+  --color-ivoire: var(--ivoire-300);
+
+  /* Typographie */
+  --font-*: initial;
+  --font-sans: "Gotham", "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Échelle modulaire 1,25, fluide entre 360 et 1280 px de large */
+  --text-*: initial;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+  --text-h3: clamp(1.25rem, 1.128rem + 0.543vw, 1.5625rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.005em;
+  --text-h2: clamp(1.625rem, 1.307rem + 1.413vw, 2.4375rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h1: clamp(2rem, 1.584rem + 1.848vw, 3.0625rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.015em;
+  --text-display: clamp(2.5rem, 1.986rem + 2.283vw, 3.8125rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Rayons : hiérarchie inspirée de la rondeur du logo */
+  --radius-*: initial;
+  --radius-sm: 0.5rem;   /* 8 px : badges, tags */
+  --radius-md: 0.75rem;  /* 12 px : champs, boutons */
+  --radius-lg: 1.25rem;  /* 20 px : cartes */
+  --radius-xl: 1.75rem;  /* 28 px : médias, modales */
+
+  /* Ombres (voir --elev-* dans tokens.css) */
+  --shadow-*: initial;
+  --shadow-xs: var(--elev-xs);
+  --shadow-sm: var(--elev-sm);
+  --shadow-md: var(--elev-md);
+  --shadow-lg: var(--elev-lg);
+
+  /* Motion */
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --default-transition-duration: var(--duration-base);
+  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@import "./base.css";
+
+/* Phase 2 : composants (boutons, champs, cartes…) */

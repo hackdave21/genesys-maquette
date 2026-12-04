@@ -206,13 +206,14 @@ Les tokens sont déclarés en **variables CSS** (thème clair et sombre) et expo
 | `--bleu-300` | `#5B9BFF` | Dérivée : liens et focus en sombre |
 | `--orange-500` | `#F47A21` | Charte : Orange Tech |
 | `--orange-600` | `#E06A12` | Dérivée : survol du bouton |
-| `--orange-700` | `#B8520E` | Dérivée : **texte** orange sur fond clair |
+| `--orange-700` | `#A84A0C` | Dérivée : **texte** orange sur fond clair (ajusté en phase 1 : `#B8520E` échouait sur Ivoire-100) |
 | `--ambre-400` | `#FFB547` | Charte : Orange Ambre |
 | `--ivoire-300` | `#EDD9C5` | Charte : Ivoire Sable |
 | `--ivoire-100` | `#F7EFE6` | Dérivée : surface douce |
 | `--ivoire-50` | `#FBF8F4` | Dérivée : fond de page clair |
 | `--graphite-950` | `#111315` | Charte : Noir graphite |
-| `--success` / `--danger` / `--warning` | à fixer (vert ≈ `#1E8E5A`, rouge ≈ `#D23C3C`, ambre = `--ambre-400`) | Hors charte, **contrastes à valider en phase 1** |
+| `--success` / `--danger` / `--warning` | clair : `#1A7A4C` / `#B42318` / `#8A5A00` ; sombre : `#4CC38A` / `#FF7A70` / `#FFB547` | Hors charte, validés en phase 1 |
+| `--border-strong` (champs) | clair : `#7D8896` ; sombre : `#64809F` | Dérivée, ≥ 3:1 sur tous les fonds |
 
 #### Rôles sémantiques
 
@@ -240,7 +241,7 @@ Les tokens sont déclarés en **variables CSS** (thème clair et sombre) et expo
 | Nuit `#0B1F33` sur Ivoire-50 | 15,5:1 | AAA |
 | Nuit sur Orange Tech (bouton principal) | **6,08:1** | AA (AAA en grand) |
 | Blanc sur Orange Tech | 2,74:1 | ❌ **à proscrire** |
-| Orange-700 `#B8520E` sur blanc / Ivoire-50 | 4,94 / 4,59:1 | AA |
+| Orange-700 `#A84A0C` sur blanc / Ivoire-50 / Ivoire-100 | 5,75 / 5,43 / 5,05:1 | AA |
 | Orange Tech sur Nuit (sombre) | 6,08:1 | AA |
 | Bleu-600 `#0F5BD1` sur Ivoire-50 | 5,68:1 | AA |
 | Bleu Électrique sur blanc | 4,59:1 | AA (juste) ; utiliser `bleu-600` pour le texte |
@@ -633,3 +634,15 @@ Ces points n'empêchent pas de démarrer les phases 0 à 3, mais doivent être t
 | Icônes | `frontend/assets/icons/sprite.svg` (12 Ko, 61 icônes) + `frontend/assets/vendor/lucide-1.87.0.min.js` (521 Ko, transitoire) | `npm run icons` régénère le sprite d'après les icônes réellement utilisées |
 
 Le Netlify actuel publie `frontend/` sans commande de build : le CSS compilé doit donc être commité. Aucune page HTML n'a été modifiée.
+
+### Phase 1 — terminée le 4 décembre 2026
+
+| Livrable | Emplacement | Notes |
+|---|---|---|
+| Tokens (primitives + rôles clair/sombre) | `src/styles/tokens.css` | Les pages n'utilisent que les rôles. Valeur exacte de chaque rôle : voir `styleguide.html` |
+| Thème Tailwind | `src/styles/app.css` (`@theme inline`) | Palettes, tailles, rayons et ombres par défaut **désactivés** : seules les valeurs de la charte existent (`bg-page`, `text-secondary`, `text-h2`, `rounded-lg`, `shadow-md`…). Variante `dark:` pilotée par `data-theme` |
+| Polices | `src/styles/fonts.css`, `frontend/assets/fonts/montserrat/` | Gotham (local) + repli Montserrat auto-hébergé (OFL, 4 fichiers, 75 Ko), testé avec Gotham bloqué |
+| Styles de base | `src/styles/base.css` | Focus visible global, mouvement réduit, sélection, placeholder, lien d'évitement `.skip-link` |
+| Thème clair/sombre | `frontend/assets/js/theme.js` | Script en ligne anti-flash (à copier dans le `<head>`), bascule `[data-theme-toggle]` accessible, suit le système sans choix explicite, met à jour `theme-color`. Clé `theme` conservée |
+| Contrôle des contrastes | `tools/contrast.mjs` (`npm run contrast`) | 80 vérifications WCAG 2.2 AA (40 par thème), toutes conformes ; code de sortie 1 en cas d'échec |
+| Styleguide | `frontend/styleguide.html` (non indexée, hors navigation) | Palette, rôles, combinaisons, échelle typographique, rayons, ombres, mouvement, focus, logos |

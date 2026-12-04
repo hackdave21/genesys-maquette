@@ -1,7 +1,13 @@
-/* Gotham — police de marque (charte GENESYS)
-   ⚠️ Vérifier la licence webfont avant la mise en production.
-   Repli : Montserrat puis police système. */
+/* ==========================================================================
+   Polices
+   - Gotham : police de marque (charte GENESYS).
+     ⚠️ Licence web Hoefler & Co à confirmer : les fichiers sont exclus de git
+     (voir .gitignore). Sans eux, le navigateur passe automatiquement à Montserrat.
+   - Montserrat : repli libre (SIL OFL 1.1, voir fonts/montserrat/OFL.txt),
+     auto-hébergé, sous-ensemble latin (couvre tout le français).
+   ========================================================================== */
 
+/* --- Gotham ------------------------------------------------------------- */
 @font-face {
   font-family: "Gotham";
   src: url("../fonts/gotham/Gotham-Book.woff2") format("woff2");
@@ -29,6 +35,39 @@
 @font-face {
   font-family: "Gotham";
   src: url("../fonts/gotham/Gotham-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Montserrat (repli) ------------------------------------------------- */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat/montserrat-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat/montserrat-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat/montserrat-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat/montserrat-latin-700-normal.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;

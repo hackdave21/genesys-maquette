@@ -1,0 +1,153 @@
+/* ==========================================================================
+   GENESYS — Design tokens
+   1. Primitives : couleurs de la charte + dérivées (ne pas utiliser dans les pages)
+   2. Rôles sémantiques : thème clair (défaut) et sombre ([data-theme="dark"])
+   Les pages n'utilisent QUE les rôles, via les utilitaires Tailwind
+   (bg-page, text-secondary, border-default…) déclarés dans app.css.
+   Contrastes vérifiés par `npm run contrast` (tools/contrast.mjs).
+   ========================================================================== */
+
+:root {
+  /* --- 1. Primitives ---------------------------------------------------- */
+
+  /* Charte */
+  --nuit-900: #0B1F33;      /* Bleu Nuit Tech */
+  --bleu-500: #146EF5;      /* Bleu Électrique */
+  --orange-500: #F47A21;    /* Orange Tech */
+  --ambre-400: #FFB547;     /* Orange Ambre */
+  --ivoire-300: #EDD9C5;    /* Ivoire Sable */
+  --graphite-950: #111315;  /* Noir graphite */
+
+  /* Dérivées */
+  --nuit-800: #10263D;
+  --nuit-750: #0E2338;
+  --nuit-700: #1A3350;
+  --nuit-600: #64809F;
+  --slate-600: #5B6B7D;
+  --slate-500: #7D8896;
+  --slate-300: #9AA8B8;
+  --bleu-600: #0F5BD1;
+  --bleu-300: #5B9BFF;
+  --bleu-50: #E8F0FE;
+  --bleu-950: #132F55;
+  --orange-400: #FF8A3D;
+  --orange-600: #E06A12;
+  --orange-700: #A84A0C;
+  --orange-50: #FDEEE2;
+  --orange-950: #3A2516;
+  --ivoire-200: #E7DED3;
+  --ivoire-100: #F7EFE6;
+  --ivoire-50: #FBF8F4;
+  --creme-100: #F5EEE6;
+
+  /* Sémantiques (hors charte, harmonisées) */
+  --vert-700: #1A7A4C;
+  --vert-50: #E6F4EC;
+  --vert-400: #4CC38A;
+  --vert-950: #123A2E;
+  --rouge-700: #B42318;
+  --rouge-50: #FDECEA;
+  --rouge-400: #FF7A70;
+  --rouge-950: #3D1F25;
+  --ocre-700: #8A5A00;
+  --ocre-50: #FFF3DC;
+  --ocre-950: #3A2F1C;
+
+  /* --- 2. Rôles : thème clair (défaut) ---------------------------------- */
+  color-scheme: light;
+
+  /* Fonds */
+  --bg-page: var(--ivoire-50);
+  --bg-surface: #FFFFFF;          /* cartes, champs, menus */
+  --bg-surface-soft: var(--ivoire-100); /* sections alternées */
+  --bg-brand-soft: var(--ivoire-300);   /* encarts de marque, motif */
+  --bg-inverse: var(--nuit-900);  /* bandeau CTA, footer contrasté */
+
+  /* Textes */
+  --fg-primary: var(--nuit-900);
+  --fg-secondary: var(--slate-600);
+  --fg-inverse: var(--creme-100);
+  --fg-link: var(--bleu-600);
+  --fg-accent: var(--orange-700); /* prix, chiffres clés */
+
+  /* Bordures */
+  --border-default: var(--ivoire-200); /* décoratives (cartes, séparateurs) */
+  --border-strong: var(--slate-500);   /* champs : ≥ 3:1 */
+
+  /* Actions */
+  --action-primary: var(--orange-500);
+  --action-primary-hover: var(--orange-600);
+  --on-action-primary: var(--nuit-900); /* jamais de blanc sur l'orange (2,74:1) */
+  --action-secondary: var(--nuit-900);
+  --highlight: var(--ambre-400);
+  --on-highlight: var(--nuit-900);
+  --focus-ring: var(--bleu-500);
+
+  /* États */
+  --success: var(--vert-700);
+  --success-soft: var(--vert-50);
+  --danger: var(--rouge-700);
+  --danger-soft: var(--rouge-50);
+  --warning: var(--ocre-700);
+  --warning-soft: var(--ocre-50);
+  --info: var(--bleu-600);
+  --info-soft: var(--bleu-50);
+  --brand-soft-fg: var(--orange-700);
+  --brand-soft-bg: var(--orange-50);
+
+  /* Élévation (ombres teintées Bleu Nuit) */
+  --elev-xs: 0 1px 2px rgb(11 31 51 / 0.06);
+  --elev-sm: 0 2px 8px rgb(11 31 51 / 0.06), 0 1px 2px rgb(11 31 51 / 0.04);
+  --elev-md: 0 8px 24px rgb(11 31 51 / 0.08);
+  --elev-lg: 0 20px 48px rgb(11 31 51 / 0.12);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+}
+
+/* --- Thème sombre : bâti sur Bleu Nuit Tech, jamais sur du noir ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: var(--nuit-900);
+  --bg-surface: var(--nuit-800);
+  --bg-surface-soft: var(--nuit-750);
+  --bg-brand-soft: var(--nuit-700);
+  --bg-inverse: var(--ivoire-300);
+
+  --fg-primary: var(--creme-100);
+  --fg-secondary: var(--slate-300);
+  --fg-inverse: var(--nuit-900);
+  --fg-link: var(--bleu-300);
+  --fg-accent: var(--orange-500);
+
+  --border-default: var(--nuit-700);
+  --border-strong: var(--nuit-600);
+
+  --action-primary: var(--orange-500);
+  --action-primary-hover: var(--orange-400);
+  --on-action-primary: var(--nuit-900);
+  --action-secondary: var(--creme-100);
+  --highlight: var(--ambre-400);
+  --on-highlight: var(--nuit-900);
+  --focus-ring: var(--bleu-300);
+
+  --success: var(--vert-400);
+  --success-soft: var(--vert-950);
+  --danger: var(--rouge-400);
+  --danger-soft: var(--rouge-950);
+  --warning: var(--ambre-400);
+  --warning-soft: var(--ocre-950);
+  --info: var(--bleu-300);
+  --info-soft: var(--bleu-950);
+  --brand-soft-fg: var(--orange-500);
+  --brand-soft-bg: var(--orange-950);
+
+  /* En sombre, l'élévation passe surtout par la surface et la bordure */
+  --elev-xs: 0 1px 2px rgb(0 0 0 / 0.25);
+  --elev-sm: 0 2px 8px rgb(0 0 0 / 0.25);
+  --elev-md: 0 8px 24px rgb(0 0 0 / 0.3);
+  --elev-lg: 0 20px 48px rgb(0 0 0 / 0.4);
+}

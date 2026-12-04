@@ -8,9 +8,11 @@
     "build": "tailwindcss -i ./src/styles/app.css -o ./frontend/assets/css/app.css --minify",
     "baseline": "node qa/capture.mjs baseline",
     "capture": "node qa/capture.mjs current",
-    "icons": "node tools/icons.mjs"
+    "icons": "node tools/icons.mjs",
+    "contrast": "node tools/contrast.mjs"
   },
   "devDependencies": {
+    "@fontsource/montserrat": "5.3.0",
     "@tailwindcss/cli": "4.3.5",
     "lucide": "1.87.0",
     "lucide-static": "1.87.0",
