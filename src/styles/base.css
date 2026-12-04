@@ -39,6 +39,20 @@
     outline: none;
   }
 
+  /* Icônes du sprite (<svg><use href="assets/icons/sprite.svg#nom"></svg>) :
+     les attributs du sprite ne traversent pas <use>, on fixe donc le style ici.
+     Taille par défaut 1,25 rem ; les composants peuvent la remplacer (fill compris). */
+  svg:has(> use) {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   ::selection {
     background-color: var(--ambre-400);
     color: var(--nuit-900);

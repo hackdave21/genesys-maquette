@@ -28,6 +28,8 @@ for (const file of await walk(root)) {
   const src = await readFile(file, 'utf8');
   // 1) attributs data-lucide="nom"
   for (const m of src.matchAll(/data-lucide=["']([a-z0-9-]+)["']/g)) used.set(m[1], (used.get(m[1]) ?? 0) + 1);
+  // 1 bis) références au sprite : <use href="assets/icons/sprite.svg#nom">
+  for (const m of src.matchAll(/sprite\.svg#([a-z0-9-]+)/g)) used.set(m[1], (used.get(m[1]) ?? 0) + 1);
   // 2) noms passés dynamiquement en JS (ex. icon = 'check-circle', setAttribute('data-lucide', 'x'))
   for (const m of src.matchAll(/(?:icon\s*[:=]\s*|data-lucide['"]?\s*,\s*)['"]([a-z0-9-]+)['"]/g)) used.set(m[1], (used.get(m[1]) ?? 0) + 1);
 }
@@ -45,7 +47,7 @@ await mkdir(join(root, 'assets/icons'), { recursive: true });
 await mkdir(join(root, 'assets/vendor'), { recursive: true });
 await writeFile(
   join(root, 'assets/icons/sprite.svg'),
-  `<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n<!-- Lucide ${version} (ISC) — généré par tools/icons.mjs -->\n${symbols.join('\n')}\n</svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg">\n<!-- Lucide ${version} (ISC) — généré par tools/icons.mjs. Style des traits : src/styles/base.css -->\n${symbols.join('\n')}\n</svg>\n`,
 );
 await copyFile(resolve('node_modules/lucide/dist/umd/lucide.min.js'), join(root, `assets/vendor/lucide-${version}.min.js`));
 

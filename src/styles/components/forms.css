@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Formulaires
+   Structure d'un champ :
+   <div class="field">
+     <label class="label" for="email">E-mail <span class="label-hint">obligatoire</span></label>
+     <input class="input" id="email" type="email" required aria-describedby="email-hint">
+     <p class="field-hint" id="email-hint">Nous vous répondons sous 24 h.</p>
+   </div>
+   Les messages d'erreur sont ajoutés par assets/js/forms.js.
+   ========================================================================== */
+
+@layer components {
+  .form-stack {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .label {
+    color: var(--fg-primary);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .label-hint {
+    margin-left: 0.25rem;
+    color: var(--fg-secondary);
+    font-weight: 400;
+  }
+
+  .field-hint {
+    color: var(--fg-secondary);
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  .field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.375rem;
+    color: var(--danger);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .field-error::before {
+    content: "";
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.125rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .field-error[hidden] { display: none; }
+
+  /* --- Champs ----------------------------------------------------------- */
+  .input,
+  .select,
+  .textarea {
+    display: block;
+    width: 100%;
+    min-height: 3rem;               /* 48 px */
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    color: var(--fg-primary);
+    font: inherit;
+    font-size: var(--text-body);    /* 16 px : évite le zoom auto sur iOS */
+    line-height: 1.5;
+    box-shadow: var(--elev-xs);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  .input:hover,
+  .select:hover,
+  .textarea:hover {
+    border-color: var(--fg-secondary);
+  }
+
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    border-color: var(--focus-ring);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 0;
+  }
+
+  .input[aria-invalid="true"],
+  .select[aria-invalid="true"],
+  .textarea[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+  .input[aria-invalid="true"]:focus,
+  .select[aria-invalid="true"]:focus,
+  .textarea[aria-invalid="true"]:focus {
+    outline-color: var(--danger);
+  }
+
+  .input:disabled,
+  .select:disabled,
+  .textarea:disabled {
+    background-color: var(--bg-surface-soft);
+    color: var(--fg-secondary);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .textarea {
+    min-height: 8rem;
+    resize: vertical;
+  }
+
+  /* Select : chevron dessiné en CSS (couleur du thème) */
+  .select-wrap {
+    position: relative;
+  }
+  .select {
+    appearance: none;
+    padding-right: 2.75rem;
+    cursor: pointer;
+  }
+  .select-wrap::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    translate: 0 -50%;
+    background-color: var(--fg-secondary);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  /* Champ avec bouton intégré (afficher le mot de passe, recherche…) */
+  .input-group {
+    position: relative;
+  }
+  .input-group > .input {
+    padding-right: 3.25rem;
+  }
+  .input-group > .input-action {
+    position: absolute;
+    top: 50%;
+    right: 0.25rem;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    color: var(--fg-secondary);
+    cursor: pointer;
+  }
+  .input-group > .input-action:hover {
+    color: var(--fg-primary);
+    background-color: var(--bg-surface-soft);
+  }
+  .input-group > .input-action > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* Icône en tête de champ (recherche) */
+  .input-icon {
+    position: relative;
+  }
+  .input-icon > svg {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    translate: 0 -50%;
+    color: var(--fg-secondary);
+    pointer-events: none;
+  }
+  .input-icon > .input {
+    padding-left: 2.75rem;
+  }
+
+  /* Cases à cocher et boutons radio natifs */
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding-block: 0.625rem;
+    cursor: pointer;
+  }
+  .check > input {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    accent-color: var(--fg-link);
+    cursor: pointer;
+  }
+
+  /* Groupe de choix (radiogroup / fieldset) */
+  .choice-group {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .choice-group > legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+  }
+  .choice-group .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Résumé d'erreurs (en tête de formulaire, après une soumission) */
+  .form-summary {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--danger);
+    border-radius: var(--radius-md);
+    background-color: var(--danger-soft);
+    color: var(--fg-primary);
+  }
+  .form-summary[hidden] { display: none; }
+}

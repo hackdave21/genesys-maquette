@@ -127,4 +127,10 @@
 
 @import "./base.css";
 
-/* Phase 2 : composants (boutons, champs, cartes…) */
+/* Composants (phase 2) */
+@import "./components/buttons.css";
+@import "./components/forms.css";
+@import "./components/cards.css";
+@import "./components/overlays.css";
+@import "./components/feedback.css";
+@import "./components/table.css";

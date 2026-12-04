@@ -646,3 +646,18 @@ Le Netlify actuel publie `frontend/` sans commande de build : le CSS compilé do
 | Thème clair/sombre | `frontend/assets/js/theme.js` | Script en ligne anti-flash (à copier dans le `<head>`), bascule `[data-theme-toggle]` accessible, suit le système sans choix explicite, met à jour `theme-color`. Clé `theme` conservée |
 | Contrôle des contrastes | `tools/contrast.mjs` (`npm run contrast`) | 80 vérifications WCAG 2.2 AA (40 par thème), toutes conformes ; code de sortie 1 en cas d'échec |
 | Styleguide | `frontend/styleguide.html` (non indexée, hors navigation) | Palette, rôles, combinaisons, échelle typographique, rayons, ombres, mouvement, focus, logos |
+
+### Phase 2 — terminée le 4 décembre 2026
+
+| Livrable | Emplacement | Notes |
+|---|---|---|
+| Boutons, liens, badges, pastilles, onglets | `src/styles/components/buttons.css` | Variantes primaire, secondaire, fantôme, inversée, WhatsApp (texte Bleu Nuit : 8,4:1), danger ; tailles sm/md/lg ; état chargement (`aria-busy`) ; onglets avec l'arc « découpe » (décoratif, l'état actif est aussi porté par la graisse) |
+| Formulaires | `src/styles/components/forms.css` + `frontend/assets/js/forms.js` | Champs 48 px, select, groupe de choix en pastilles radio, mot de passe affichable, recherche ; validation à la sortie du champ, résumé d'erreurs, focus sur la 1re erreur, événement `genesys:submit` |
+| Cartes et médias | `src/styles/components/cards.css` + `frontend/assets/js/video.js` | Carte cliquable par son titre (pas de `div onclick`), bouton lecture toujours visible, offre, témoignage, statistique, avatar ; vidéo en modale chargée au clic (youtube-nocookie) |
+| Modale, tiroir, notifications | `src/styles/components/overlays.css` + `frontend/assets/js/ui.js` | `<dialog>` natif ; notifications en popover, insérées dans la modale ouverte pour rester visibles, cliquables et annoncées |
+| Retours d'état | `src/styles/components/feedback.css` | Alertes, états vides, skeletons, spinner |
+| Tableau et pagination | `src/styles/components/table.css` | Lignes empilées en cartes sous 768 px (`data-label`) |
+| Styleguide des composants | `frontend/styleguide-composants.html` | Tous les composants et leurs états, en contenu réel |
+| Contrôles automatisés | `qa/a11y.mjs`, `qa/components.test.mjs`, `tools/lint-design.mjs`, `qa/server.mjs` | `npm run check` = build + contrastes + lint design + axe-core (WCAG 2.2 AA, 2 thèmes × 2 tailles) + 14 tests d'interaction et de clavier |
+
+Défauts trouvés et corrigés par les tests pendant cette phase : libellé du bouton en chargement masqué aux lecteurs d'écran, touche Échap inopérante quand le focus était dans l'iframe vidéo, notifications masquées et rendues inertes par une modale ouverte, champs étirés dans le tiroir, icônes du sprite non stylées via `<use>`.

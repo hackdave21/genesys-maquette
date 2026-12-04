@@ -9,9 +9,14 @@
     "baseline": "node qa/capture.mjs baseline",
     "capture": "node qa/capture.mjs current",
     "icons": "node tools/icons.mjs",
-    "contrast": "node tools/contrast.mjs"
+    "contrast": "node tools/contrast.mjs",
+    "a11y": "node qa/a11y.mjs",
+    "test:components": "node qa/components.test.mjs",
+    "lint:design": "node tools/lint-design.mjs",
+    "check": "npm run build && npm run contrast && npm run lint:design && npm run a11y && npm run test:components"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@fontsource/montserrat": "5.3.0",
     "@tailwindcss/cli": "4.3.5",
     "lucide": "1.87.0",

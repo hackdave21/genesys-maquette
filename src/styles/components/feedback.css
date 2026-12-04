@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Retours d'état : alertes, états vides, chargement (skeleton, spinner)
+   ========================================================================== */
+
+@layer components {
+  /* --- Alerte en ligne -------------------------------------------------- */
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    background-color: var(--alert-bg, var(--info-soft));
+    color: var(--fg-primary);
+  }
+  .alert > svg {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    color: var(--alert-fg, var(--info));
+  }
+  .alert-title {
+    font-weight: 700;
+  }
+  .alert-text {
+    color: var(--fg-primary);
+    font-size: var(--text-small);
+  }
+  .alert-success { --alert-bg: var(--success-soft); --alert-fg: var(--success); }
+  .alert-error { --alert-bg: var(--danger-soft); --alert-fg: var(--danger); }
+  .alert-warning { --alert-bg: var(--warning-soft); --alert-fg: var(--warning); }
+  .alert-info { --alert-bg: var(--info-soft); --alert-fg: var(--info); }
+
+  /* --- État vide / erreur de page -------------------------------------- */
+  .empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    max-width: 28rem;
+    margin-inline: auto;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  .empty-state-icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--bg-brand-soft);
+    color: var(--fg-primary);
+  }
+  .empty-state-icon > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .empty-state-title {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .empty-state-text {
+    color: var(--fg-secondary);
+  }
+  .empty-state .btn {
+    margin-top: 0.75rem;
+  }
+
+  /* --- Chargement ------------------------------------------------------- */
+  .skeleton {
+    display: block;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface-soft);
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: genesys-shimmer 1.4s ease-in-out infinite;
+  }
+  [data-theme="dark"] .skeleton {
+    background-color: var(--nuit-700);
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+  }
+  .skeleton-text {
+    height: 0.875rem;
+  }
+  .skeleton-title {
+    height: 1.5rem;
+    width: 60%;
+  }
+  .skeleton-media {
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2.5px solid var(--border-default);
+    border-top-color: var(--action-primary);
+    border-radius: 9999px;
+    animation: genesys-spin 0.8s linear infinite;
+  }
+
+  @keyframes genesys-shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
+}

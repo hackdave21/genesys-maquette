@@ -53,6 +53,10 @@
   --ocre-50: #FFF3DC;
   --ocre-950: #3A2F1C;
 
+  /* Marques tierces */
+  --whatsapp: #25D366;
+  --whatsapp-hover: #1EBE5A;
+
   /* --- 2. Rôles : thème clair (défaut) ---------------------------------- */
   color-scheme: light;
 
