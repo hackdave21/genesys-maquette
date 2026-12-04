@@ -1,0 +1,21 @@
+{
+  "page": "admin/temoignages-ajouter.html",
+  "theme": "light",
+  "title": "Ajouter un Témoignage - GENESYS Admin",
+  "links": [
+    "../index.html",
+    "dashboard.html",
+    "devis.html",
+    "projets.html",
+    "#",
+    "temoignages-ajouter.html",
+    "temoignages-liste.html",
+    "videos-ajouter.html",
+    "videos-liste.html",
+    "#",
+    "../index.html",
+    "login.html",
+    "temoignages-liste.html"
+  ],
+  "text": "ADMIN PANEL\nGÉNÉRAL\nTableau de bord\nDemandes de Devis\nProjets & Kanban\nClients & Contacts\nCONTENU SITE\nTémoignages\nAjouter un témoignage\nListe témoignages\nVidéos\nConfiguration\nVoir le site\nAjouter un Témoignage\nTA\nThierry Amenyah\nNouveau Témoignage\nRemplissez le formulaire ci-dessous pour ajouter un avis client qui sera publié ou conservé en brouillon.\nNOM DU CLIENT *\nENTREPRISE & FONCTION\nMESSAGE *\nSTATUT DE PUBLICATION\nPublié (visible sur le site)\nBrouillon (invisible)\n* Champs obligatoires\nAnnuler\nEnregistrer"
+}

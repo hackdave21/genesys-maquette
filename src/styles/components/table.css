@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Tableau responsive et pagination
+   Sous 768 px, chaque ligne devient une carte : chaque <td> doit porter
+   data-label="Nom de la colonne".
+   <div class="table-wrap"><table class="table table-stack">…</table></div>
+   ========================================================================== */
+
+@layer components {
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .table caption {
+    padding: 1rem 1.25rem;
+    color: var(--fg-primary);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .table th {
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--border-default);
+    background-color: var(--bg-surface-soft);
+    color: var(--fg-secondary);
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .table td {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--border-default);
+    color: var(--fg-primary);
+    vertical-align: middle;
+  }
+
+  .table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .table tbody tr {
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+  .table tbody tr:hover {
+    background-color: var(--bg-surface-soft);
+  }
+
+  .table .is-numeric {
+    text-align: right;
+  }
+
+  /* Tri : <th aria-sort="ascending"><button class="table-sort">Date</button></th> */
+  .table-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .table-sort:hover {
+    color: var(--fg-primary);
+  }
+  .table-sort::after {
+    content: "↕";
+    font-size: 0.75em;
+    opacity: 0.6;
+  }
+  th[aria-sort="ascending"] .table-sort::after { content: "↑"; opacity: 1; }
+  th[aria-sort="descending"] .table-sort::after { content: "↓"; opacity: 1; }
+
+  /* Version empilée sur mobile */
+  @media (max-width: 767px) {
+    .table-wrap:has(.table-stack) {
+      border: 0;
+      background-color: transparent;
+      overflow: visible;
+    }
+    .table-stack thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .table-stack,
+    .table-stack tbody,
+    .table-stack tr,
+    .table-stack td {
+      display: block;
+    }
+    .table-stack tbody {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .table-stack tr {
+      padding: 0.5rem 0;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-surface);
+    }
+    .table-stack td {
+      display: grid;
+      grid-template-columns: minmax(6.5rem, 35%) 1fr;
+      gap: 0.75rem;
+      padding: 0.5rem 1rem;
+      border-bottom: 0;
+      text-align: left !important;
+    }
+    .table-stack td::before {
+      content: attr(data-label);
+      color: var(--fg-secondary);
+      font-weight: 500;
+    }
+    /* Les badges et liens gardent leur largeur naturelle dans la cellule */
+    .table-stack td > * {
+      justify-self: start;
+    }
+    .table-stack td[data-label=""]::before {
+      content: none;
+    }
+  }
+
+  /* --- Pagination -------------------------------------------------------
+     Lien désactivé : <a class="pagination-link" role="link" aria-disabled="true" aria-label="Page précédente"> (sans href) */
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: var(--text-small);
+  }
+  .pagination-info {
+    color: var(--fg-secondary);
+  }
+  .pagination-list {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .pagination-link {
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.5rem;
+    border-radius: var(--radius-md);
+    color: var(--fg-primary);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .pagination-link:hover {
+    background-color: var(--bg-surface-soft);
+  }
+  .pagination-link[aria-current="page"] {
+    background-color: var(--action-secondary);
+    color: var(--bg-page);
+  }
+  .pagination-link[aria-disabled="true"] {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}

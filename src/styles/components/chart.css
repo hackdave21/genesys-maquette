@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Graphique en colonnes (série unique), règles du skill dataviz :
+   colonnes ≤ 24 px, extrémité arrondie 4 px et base carrée, une seule étiquette
+   directe, grille discrète, info-bulle au survol ET au clavier, tableau des
+   valeurs accessible sans survol. Couleur : --chart-1 (contraste ≥ 3:1).
+   Markup : voir admin/dashboard.html ; script : assets/js/chart.js
+   ========================================================================== */
+
+@layer components {
+  .chart {
+    position: relative;
+  }
+  .chart-plot {
+    position: relative;
+    height: 13rem;
+    margin-left: 3rem;            /* place des graduations */
+    margin-top: 1.5rem;
+  }
+  /* Graduations horizontales (grille discrète) */
+  .chart-grid {
+    position: absolute;
+    inset: 0;
+  }
+  .chart-grid > span {
+    position: absolute;
+    right: 0;
+    left: 0;
+    bottom: var(--at);
+    border-top: 1px solid var(--border-default);
+  }
+  .chart-grid > span::before {
+    content: attr(data-tick);
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    top: 0;
+    translate: 0 -50%;
+    color: var(--fg-secondary);
+    font-size: var(--text-caption);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .chart-grid > span:first-child {
+    border-top-color: var(--border-strong);   /* ligne de base */
+  }
+
+  .chart-cols {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 100%;
+  }
+  .chart-col {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+    border-radius: var(--radius-sm);
+    cursor: default;
+    outline-offset: 2px;
+  }
+  .chart-col > .chart-bar {
+    width: min(24px, 60%);
+    height: var(--v);
+    border-radius: 4px 4px 0 0;
+    flex-shrink: 0;                 /* la hauteur doit rester proportionnelle à la valeur */
+    background-color: var(--chart-1);
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+  .chart-col:hover > .chart-bar,
+  .chart-col:focus-visible > .chart-bar {
+    opacity: 0.8;
+  }
+  .chart-col:hover,
+  .chart-col:focus-visible {
+    background-color: var(--bg-surface-soft);
+  }
+  /* Étiquette directe, uniquement sur la colonne clé */
+  /* Hors du flux : l'étiquette ne doit pas écraser la barre (hauteur exacte) */
+  .chart-value {
+    position: absolute;
+    bottom: calc(var(--v) + 0.375rem);
+    color: var(--fg-primary);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .chart-labels {
+    display: flex;
+    gap: 2px;
+    margin-left: 3rem;
+    margin-top: 0.5rem;
+  }
+  .chart-labels > span {
+    flex: 1;
+    color: var(--fg-secondary);
+    font-size: var(--text-caption);
+    text-align: center;
+  }
+
+  .chart-tooltip {
+    position: absolute;
+    z-index: 5;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    box-shadow: var(--elev-md);
+    pointer-events: none;
+    white-space: nowrap;
+    translate: -50% calc(-100% - 0.5rem);
+  }
+  .chart-tooltip[hidden] { display: none; }
+  .chart-tooltip strong {
+    display: block;
+    color: var(--fg-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-tooltip span {
+    color: var(--fg-secondary);
+    font-size: var(--text-caption);
+  }
+
+  .chart-table-toggle {
+    margin-top: 1rem;
+  }
+  .chart-table-toggle > summary {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--fg-link);
+    font-size: var(--text-small);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .chart-table-toggle .table { margin-top: 0.5rem; }
+}

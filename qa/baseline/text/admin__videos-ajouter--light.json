@@ -1,0 +1,21 @@
+{
+  "page": "admin/videos-ajouter.html",
+  "theme": "light",
+  "title": "Ajouter une Vidéo - GENESYS Admin",
+  "links": [
+    "../index.html",
+    "dashboard.html",
+    "devis.html",
+    "projets.html",
+    "#",
+    "temoignages-ajouter.html",
+    "temoignages-liste.html",
+    "videos-ajouter.html",
+    "videos-liste.html",
+    "#",
+    "../index.html",
+    "login.html",
+    "videos-liste.html"
+  ],
+  "text": "ADMIN PANEL\nGÉNÉRAL\nTableau de bord\nDemandes de Devis\nProjets & Kanban\nClients & Contacts\nCONTENU SITE\nTémoignages\nVidéos\nAjouter une vidéo\nListe vidéos\nConfiguration\nVoir le site\nAjouter une Vidéo\nTA\nThierry Amenyah\nNouvelle Vidéo Portfolio\nAjoutez une vidéo pour alimenter le portfolio public de GENESYS. Indiquez une URL YouTube ou Vimeo.\nTITRE DE LA VIDÉO *\nCATÉGORIE *\nPublicité / Spot\nÉvénementiel\nReels / TikTok\nCorporate / Institutionnel\nDESCRIPTION / CLIENT\nLIEN DE LA VIDÉO (YOUTUBE / VIMEO) *\nVérifier le lien\nVISIBILITÉ\nPublic (visible sur le portfolio)\nArchivé (masqué)\nMINIATURE DE LA VIDÉO\nSélectionnez une image :\nFormats acceptés: JPG, PNG, GIF, WebP (max 5 MB)\n* Champs obligatoires\nAnnuler\nEnregistrer"
+}

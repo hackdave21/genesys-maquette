@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Connexion / inscription : panneau de marque (grand écran) + formulaire
+   ========================================================================== */
+
+@layer components {
+  .auth-shell {
+    display: grid;
+    min-height: 100dvh;
+  }
+  @media (min-width: 1024px) {
+    .auth-shell { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+  }
+
+  /* Panneau de marque, masqué sur mobile */
+  .auth-aside {
+    position: relative;
+    display: none;
+    overflow: hidden;
+    padding: 3rem;
+    background-color: var(--nuit-900);
+    color: var(--creme-100);
+  }
+  @media (min-width: 1024px) {
+    .auth-aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+  }
+  /* Placé après le formulaire dans le HTML (lien d'évitement en premier), affiché à gauche */
+  @media (min-width: 1024px) {
+    .auth-aside { order: -1; }
+    .auth-topbar > .site-logo { visibility: hidden; }
+  }
+
+  [data-theme="dark"] .auth-aside {
+    background-color: var(--nuit-950);
+    border-right: 1px solid var(--border-default);
+  }
+
+  .auth-aside::after {
+    content: "";
+    position: absolute;
+    right: -8rem;
+    bottom: -6rem;
+    width: 30rem;
+    height: 30rem;
+    background: url("../brand/symbol-light.svg") no-repeat center / contain;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+  .auth-aside-title {
+    position: relative;
+    max-width: 18ch;
+    font-size: var(--text-h1);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .auth-aside-list {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+    color: var(--slate-300);
+  }
+  .auth-aside-list li {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .auth-aside-list svg {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+    color: var(--orange-500);
+  }
+  .auth-aside :focus-visible { outline-color: var(--bleu-300); }
+
+  /* Colonne du formulaire */
+  .auth-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .auth-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .auth-topbar { padding: 1.25rem 2rem; }
+  }
+  .auth-content {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1.25rem 3rem;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 28rem;
+  }
+  .auth-footer {
+    padding: 1.5rem 1.25rem;
+    color: var(--fg-secondary);
+    font-size: var(--text-small);
+    text-align: center;
+  }
+}

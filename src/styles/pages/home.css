@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Accueil : hero (arc « découpe » autour du showreel), chiffres clés, étapes
+   ========================================================================== */
+
+@layer components {
+  /* --- Hero ------------------------------------------------------------- */
+  .hero {
+    padding-block: 3rem 4rem;
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-block: 5.5rem 6.5rem; }
+  }
+  .hero-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+  .hero-title {
+    max-width: 16ch;
+  }
+  .hero-lead {
+    max-width: 46ch;
+    margin-top: 1.5rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 479px) {
+    .hero-actions > .btn { flex: 1 1 100%; }
+  }
+
+  /* Chiffres clés : une ligne sobre, pas des cartes */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 30rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-default);
+  }
+  /* <dt> (intitulé) précède <dd> (valeur) dans le HTML ; le chiffre est affiché au-dessus */
+  .stat-row > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;     /* valeurs alignées en haut, même si un intitulé passe sur 2 lignes */
+  }
+  .stat-row dd {
+    color: var(--fg-primary);
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-row dt {
+    margin-top: 0.25rem;
+    color: var(--fg-secondary);
+    font-size: var(--text-small);
+  }
+
+  /* Média du hero + arc orbital (signature tirée de la « découpe » du logo) */
+  .hero-frame {
+    position: relative;
+    isolation: isolate;
+    padding: 1rem 1.25rem 1.5rem 0.5rem;
+  }
+  .hero-frame .media {
+    box-shadow: var(--elev-lg);
+  }
+  .hero-arc {
+    position: absolute;
+    inset: -0.5rem -0.75rem -0.25rem -1.5rem;
+    z-index: -1;
+    width: calc(100% + 2.25rem);
+    height: calc(100% + 0.75rem);
+    overflow: visible;
+    pointer-events: none;
+  }
+  .hero-arc path {
+    fill: none;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .hero-arc .arc-main {
+    stroke: var(--orange-500);
+    stroke-width: 6;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: genesys-arc-draw 1.4s var(--ease-out) 0.25s both;
+  }
+  .hero-arc .arc-soft {
+    stroke: var(--ivoire-300);
+    stroke-width: 14;
+    opacity: 0.9;
+  }
+  [data-theme="dark"] .hero-arc .arc-soft {
+    stroke: var(--nuit-700);
+  }
+  @keyframes genesys-arc-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  .hero-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-top: 0.5rem;
+    padding-left: 0.5rem;
+    color: var(--fg-secondary);
+    font-size: var(--text-small);
+  }
+
+  /* --- Vignettes de remplacement (en attendant les vraies vidéos) ------ */
+  .media-placeholder {
+    background-color: var(--nuit-900);
+  }
+  .media-placeholder::before {
+    content: "";
+    position: absolute;
+    inset: 12% 0;
+    background: url("../brand/symbol-light.svg") no-repeat center / contain;
+    opacity: 0.12;
+  }
+  .media-placeholder[data-tone="orange"] { background-color: var(--orange-500); }
+  .media-placeholder[data-tone="orange"]::before { opacity: 0.22; }
+  .media-placeholder[data-tone="ivoire"] { background-color: var(--ivoire-300); }
+  .media-placeholder[data-tone="ivoire"]::before {
+    background-image: url("../brand/symbol.svg");
+    opacity: 0.12;
+  }
+
+  /* --- Méthode en 4 étapes (vraie séquence : numérotation justifiée) --- */
+  .steps {
+    display: grid;
+    gap: 2rem;
+    counter-reset: step;
+  }
+  @media (min-width: 768px) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+  .step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    counter-increment: step;
+  }
+  .step::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.5rem;
+    border: 2px solid var(--orange-500);
+    border-radius: 9999px;
+    background-color: var(--bg-page);
+    color: var(--fg-primary);
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+  /* Fil reliant les étapes sur grand écran */
+  @media (min-width: 1024px) {
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 1.5rem;
+      left: 3.75rem;
+      right: -0.75rem;
+      border-top: 2px dashed var(--border-default);
+    }
+  }
+  .step-title {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .step-text {
+    color: var(--fg-secondary);
+  }
+
+  /* Témoignage mis en avant */
+  .quote-featured blockquote {
+    max-width: 62ch;
+    font-size: var(--text-lead);
+    line-height: 1.65;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "page": "admin/videos-liste.html",
+  "theme": "light",
+  "title": "Liste des Vidéos - GENESYS Admin",
+  "links": [
+    "../index.html",
+    "dashboard.html",
+    "devis.html",
+    "projets.html",
+    "#",
+    "temoignages-ajouter.html",
+    "temoignages-liste.html",
+    "videos-ajouter.html",
+    "videos-liste.html",
+    "#",
+    "../index.html",
+    "login.html",
+    "videos-ajouter.html"
+  ],
+  "text": "ADMIN PANEL\nGÉNÉRAL\nTableau de bord\nDemandes de Devis\nProjets & Kanban\nClients & Contacts\nCONTENU SITE\nTémoignages\nVidéos\nAjouter une vidéo\nListe vidéos\nConfiguration\nVoir le site\nGestion des Vidéos\nTA\nThierry Amenyah\nTous 4\nPublicité\nÉvénement\nReels\nCorporate\nAjouter\nCorporate\nFilm Institutionnel - Port de Lomé\nPrésentation corporate des infrastructures modernes du Port Autonome de Lomé et son rôle de hub logistique régional.\nArchivé\nReels\nReels Teranga Burger - Promo Été\nSérie de vidéos courtes et rythmées pour Instagram et TikTok présentant les nouveaux burgers de la saison.\nVisible\nÉvénement\nAftermovie Togo Fashion Week 2026\nRésumé cinématique des meilleurs moments de la Togo Fashion Week, mettant en avant les créateurs locaux et l'ambiance des défilés.\nVisible\nPublicité\nEcobank Togo - Spot Digital\nVidéo promotionnelle pour le lancement de la nouvelle application mobile d'Ecobank Togo. Focus sur la rapidité et la sécurité des transactions.\nVisible\nModifier la Vidéo\nMettez à jour les détails du portfolio\nTITRE DE LA VIDÉO *\nCATÉGORIE *\nPublicité\nÉvénement\nReels\nCorporate\nVISIBILITÉ\nPublic\nArchivé\nDESCRIPTION\nURL YOUTUBE / VIMEO *\nLIEN DE LA MINIATURE (IMAGE)\nMettre en avant sur la page d'accueil\nAnnuler\nEnregistrer"
+}

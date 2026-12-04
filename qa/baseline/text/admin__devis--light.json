@@ -1,0 +1,20 @@
+{
+  "page": "admin/devis.html",
+  "theme": "light",
+  "title": "Gestion des Devis - GENESYS Admin",
+  "links": [
+    "../index.html",
+    "dashboard.html",
+    "devis.html",
+    "projets.html",
+    "#",
+    "temoignages-ajouter.html",
+    "temoignages-liste.html",
+    "videos-ajouter.html",
+    "videos-liste.html",
+    "#",
+    "../index.html",
+    "login.html"
+  ],
+  "text": "ADMIN PANEL\nGÉNÉRAL\nTableau de bord\nDemandes de Devis\nProjets & Kanban\nClients & Contacts\nCONTENU SITE\nTémoignages\nVidéos\nConfiguration\nVoir le site\nDemandes de Devis\nTA\nThierry Amenyah\nTous 12\nNouveau\nDevis Envoyé\nAccepté\nRefusé\nCLIENT\tSERVICE DEMANDÉ\tBUDGET\tSTATUT\tDATE\nHotel Sarakawa\tCouverture Galas & Fêtes\t350k – 700k FCFA\nNouveau\tAujourd'hui\nNGO Espoir Togo\tFilm Institutionnel 3 min\tSur devis\nDevis Envoyé\tHier\nLe Belvédère\tPack 4 Reels Promotion\t250 000 FCFA\nAccepté\t23 mai 2026\nKofi Mensah\tSpot Publicitaire TV\t> 700 000 FCFA\nRefusé\t20 mai 2026\nAbla Création\tVidéo de Défilé\t150k – 350k FCFA\nAccepté\t18 mai 2026\nEcobank Bénin\t3 Vidéos Institutionnelles\tSur devis\nDevis Envoyé\t15 mai 2026\nAffichage de 1 à 6 sur 12 demandes\nPrécédent\n1\n2\nSuivant\nDÉTAILS DE LA DEMANDE\nHotel Sarakawa\nClient\nHotel Sarakawa\nEntreprise\nHôtel Sarakawa Lomé\nEmail\ncontact@sarakawa.tg\nTéléphone\n+228 90 12 34 56\nService\nCouverture Galas\nBudget\n350k - 700k FCFA\nStatut\nNouveau\nMessage client\nBonjour, nous aurions besoin d'une couverture vidéo complète pour notre gala de fin d'année en décembre 2026.\nÉtablir et envoyer le devis\nRefuser\nContacter\nReçu le 25 mai 2026"
+}

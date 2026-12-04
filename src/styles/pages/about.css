@@ -1,0 +1,130 @@
+/* ==========================================================================
+   À propos : motif de fond de la charte, valeurs, principes, clients
+   ========================================================================== */
+
+@layer components {
+  /* --- Motif de la charte : trame de symboles G -----------------------
+     Reprend la planche « Motif de fond » : symboles ivoire, un Bleu Nuit,
+     un orange. Décoratif (aria-hidden). */
+  .brand-motif {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(0.5rem, 2vw, 1rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius-xl);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    overflow: hidden;
+  }
+  .brand-motif > span {
+    aspect-ratio: 1;
+    background: url("../brand/symbol-light.svg") no-repeat center / contain;
+    filter: drop-shadow(0 0 0.5px var(--ivoire-300));
+  }
+  /* Rangées décalées, comme sur la planche */
+  .brand-motif > span:nth-child(12n + 7),
+  .brand-motif > span:nth-child(12n + 8),
+  .brand-motif > span:nth-child(12n + 9),
+  .brand-motif > span:nth-child(12n + 10),
+  .brand-motif > span:nth-child(12n + 11),
+  .brand-motif > span:nth-child(12n + 12) {
+    translate: 50% 0;
+  }
+  .brand-motif > .is-nuit { background-image: url("../brand/symbol.svg"); filter: none; }
+  .brand-motif > .is-orange { background-image: url("../brand/symbol-orange.svg"); filter: none; }
+  [data-theme="dark"] .brand-motif > span:not(.is-nuit, .is-orange) { opacity: 0.14; filter: none; }
+  [data-theme="dark"] .brand-motif > .is-nuit { background-image: url("../brand/symbol-light.svg"); }
+
+  /* --- Valeurs ---------------------------------------------------------- */
+  .values {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .value {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+  .value-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-md);
+    background-color: var(--brand-soft-bg);
+    color: var(--brand-soft-fg);
+  }
+  .value-icon > svg { width: 1.5rem; height: 1.5rem; }
+
+  /* --- Principes : liste éditoriale, sans numérotation (pas une séquence) */
+  .principles {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--border-default);
+  }
+  .principle {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--border-default);
+  }
+  @media (min-width: 768px) {
+    .principle {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 2rem;
+      padding-block: 2.25rem;
+    }
+  }
+  .principle-title {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .principle-text {
+    max-width: 62ch;
+    color: var(--fg-secondary);
+  }
+  .principle-text q {
+    color: var(--fg-primary);
+    font-style: italic;
+    quotes: "« " " »";
+  }
+
+  /* --- Clients (en attendant les logos) -------------------------------- */
+  .client-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  @media (min-width: 640px) {
+    .client-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .client-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  .client {
+    display: grid;
+    place-items: center;
+    min-height: 5rem;
+    padding: 1rem;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    color: var(--fg-primary);
+    font-weight: 700;
+    text-align: center;
+  }
+  .client.is-more {
+    border-style: dashed;
+    background-color: transparent;
+    color: var(--fg-secondary);
+    font-weight: 500;
+  }
+}

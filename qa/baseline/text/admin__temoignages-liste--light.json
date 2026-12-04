@@ -1,0 +1,21 @@
+{
+  "page": "admin/temoignages-liste.html",
+  "theme": "light",
+  "title": "Liste des Témoignages - GENESYS Admin",
+  "links": [
+    "../index.html",
+    "dashboard.html",
+    "devis.html",
+    "projets.html",
+    "#",
+    "temoignages-ajouter.html",
+    "temoignages-liste.html",
+    "videos-ajouter.html",
+    "videos-liste.html",
+    "#",
+    "../index.html",
+    "login.html",
+    "temoignages-ajouter.html"
+  ],
+  "text": "ADMIN PANEL\nGÉNÉRAL\nTableau de bord\nDemandes de Devis\nProjets & Kanban\nClients & Contacts\nCONTENU SITE\nTémoignages\nAjouter un témoignage\nListe témoignages\nVidéos\nConfiguration\nVoir le site\nGestion des Témoignages\nTA\nThierry Amenyah\nTous 3\nPubliés\nBrouillons\nNouveau\nCLIENT\tTÉMOIGNAGE\tSTATUT\tACTIONS\nKoffi Mensah\nGérant - Le Belvédère Lomé\n\t\"Un service impeccable pour la promotion de notre restaurant. Les vidéos de cocktails attirent beaucoup de nouveaux clients chaque week-end sur notre terrasse.\"\tBrouillon\nAmina Bello\nFondatrice - Bella Mode\n\t\"Grâce aux Reels réguliers produits par GENESYS, notre taux d'engagement sur Instagram a augmenté de 150% en seulement deux mois. Nos ventes en ligne ont suivi la même courbe !\"\tPublié\nJean-Pierre Lawson\nDirecteur Commercial - Togo Telecom\n\t\"La production vidéo réalisée par GENESYS pour notre campagne institutionnelle a dépassé toutes nos attentes. Une équipe professionnelle, à l'écoute et extrêmement réactive. Nous recommandons sans hésitation !\"\tPublié\nModifier le Témoignage\nMettez à jour les informations du client\nNOM DU CLIENT *\nENTREPRISE & FONCTION\nTÉMOIGNAGE *\nSTATUT\nPublié\nBrouillon\nAnnuler\nMettre à jour"
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <!-- @partial head -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t})()</script>
+  <meta name="theme-color" content="#FBF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1F33" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="../assets/fonts/gotham/Gotham-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/gotham/Gotham-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/brand/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <!-- @end head -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gabarit admin — Genesys</title>
+</head>
+
+<!-- Gabarit de référence pour migrer une page d'administration (phase 5).
+     Copier ce fichier, retirer data-nav-page, remplir <main>, puis lancer `npm run partials`. -->
+<body data-nav-page="videos-liste.html">
+  <div class="admin-shell">
+    <!-- @partial admin-sidebar -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <aside class="admin-sidebar">
+      <a href="../admin/dashboard.html" class="admin-brand">
+        <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+        <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+        <span>Genesys<small>Administration</small></span>
+      </a>
+      <nav class="admin-nav" aria-label="Administration">
+        <div class="admin-nav-group">
+          <p class="admin-nav-label">Activité</p>
+          <a href="../admin/dashboard.html" class="admin-nav-link" data-nav="dashboard.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#layout-dashboard"></use></svg> Tableau de bord
+          </a>
+          <a href="../admin/devis.html" class="admin-nav-link" data-nav="devis.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#clipboard-list"></use></svg> Demandes de devis
+          </a>
+          <a href="../admin/projets.html" class="admin-nav-link" data-nav="projets.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#kanban"></use></svg> Projets
+          </a>
+          <a class="admin-nav-link" role="link" aria-disabled="true">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#users"></use></svg> Clients <span class="badge">Bientôt</span>
+          </a>
+        </div>
+
+        <div class="admin-nav-group">
+          <p class="admin-nav-label">Contenu du site</p>
+          <button type="button" class="admin-nav-link" aria-expanded="false" aria-controls="subnav-temoignages" data-disclosure data-nav-group="temoignages-liste.html temoignages-ajouter.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#message-square-quote"></use></svg> Témoignages
+            <svg class="chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
+          </button>
+          <div id="subnav-temoignages" class="admin-subnav" hidden>
+            <a href="../admin/temoignages-liste.html" class="admin-nav-link" data-nav="temoignages-liste.html">Tous les témoignages</a>
+            <a href="../admin/temoignages-ajouter.html" class="admin-nav-link" data-nav="temoignages-ajouter.html">Ajouter un témoignage</a>
+          </div>
+
+          <button type="button" class="admin-nav-link" aria-expanded="true" aria-controls="subnav-videos" data-disclosure data-nav-group="videos-liste.html videos-ajouter.html">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#video"></use></svg> Vidéos
+            <svg class="chevron" aria-hidden="true"><use href="../assets/icons/sprite.svg#chevron-down"></use></svg>
+          </button>
+          <div id="subnav-videos" class="admin-subnav">
+            <a href="../admin/videos-liste.html" class="admin-nav-link" data-nav="videos-liste.html" aria-current="page">Toutes les vidéos</a>
+            <a href="../admin/videos-ajouter.html" class="admin-nav-link" data-nav="videos-ajouter.html">Ajouter une vidéo</a>
+          </div>
+        </div>
+      </nav>
+      <div class="admin-nav-footer">
+        <a class="admin-nav-link" role="link" aria-disabled="true">
+          <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#settings"></use></svg> Réglages <span class="badge">Bientôt</span>
+        </a>
+        <a href="../index.html" class="admin-nav-link">
+          <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#external-link"></use></svg> Voir le site
+        </a>
+      </div>
+    </aside>
+    <!-- @end admin-sidebar -->
+
+    <div>
+      <!-- @partial admin-topbar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar-start">
+          <button type="button" class="btn btn-icon btn-ghost menu-toggle" data-dialog-open="admin-menu" aria-label="Ouvrir le menu">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#menu"></use></svg>
+          </button>
+          <a href="../admin/dashboard.html" class="admin-topbar-logo" aria-label="Tableau de bord">
+            <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+            <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+          </a>
+        </div>
+        <div class="admin-topbar-end">
+          <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle>
+            <svg class="dark:hidden" aria-hidden="true"><use href="../assets/icons/sprite.svg#moon"></use></svg>
+            <svg class="hidden dark:block" aria-hidden="true"><use href="../assets/icons/sprite.svg#sun"></use></svg>
+          </button>
+          <div class="admin-user">
+            <span class="avatar avatar-sm" aria-hidden="true">TA</span>
+            <span class="admin-user-name"><span class="block font-medium">Thierry Amenyah</span><span class="block text-secondary">Administrateur</span></span>
+          </div>
+          <a href="../admin/login.html" class="btn btn-icon btn-ghost" aria-label="Se déconnecter" title="Se déconnecter">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#log-out"></use></svg>
+          </a>
+        </div>
+      </header>
+
+      <dialog id="admin-menu" class="drawer drawer-start" aria-label="Menu d’administration">
+        <div class="drawer-header">
+          <a href="../admin/dashboard.html" class="admin-brand border-0 p-0">
+            <img src="../assets/brand/symbol.svg" alt="" width="32" height="32" class="dark:hidden">
+            <img src="../assets/brand/symbol-light.svg" alt="" width="32" height="32" class="hidden dark:block">
+            <span>Genesys<small>Administration</small></span>
+          </a>
+          <button type="button" class="btn btn-icon btn-ghost btn-sm" data-dialog-close aria-label="Fermer le menu">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#x"></use></svg>
+          </button>
+        </div>
+        <div data-admin-nav-mobile></div>
+      </dialog>
+      <!-- @end admin-topbar -->
+
+      <main id="contenu" class="admin-main">
+        <div class="admin-page-header">
+          <div>
+            <h1 class="text-h2 font-bold">Toutes les vidéos</h1>
+            <p class="mt-1 text-secondary">12 vidéos, dont 9 publiées dans le portfolio.</p>
+          </div>
+          <a href="videos-ajouter.html" class="btn btn-primary">
+            <svg aria-hidden="true"><use href="../assets/icons/sprite.svg#plus"></use></svg>
+            <span>Ajouter une vidéo</span>
+          </a>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="card p-6"><div class="stat"><span class="stat-label">Vidéos publiées</span><span class="stat-value">9</span></div></div>
+          <div class="card p-6"><div class="stat"><span class="stat-label">Brouillons</span><span class="stat-value">2</span></div></div>
+          <div class="card p-6"><div class="stat"><span class="stat-label">Archivées</span><span class="stat-value">1</span></div></div>
+          <div class="card p-6"><div class="stat"><span class="stat-label">Mises en avant</span><span class="stat-value">2</span></div></div>
+        </div>
+
+        <div class="card mt-6">
+          <div class="empty-state">
+            <span class="empty-state-icon"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#video"></use></svg></span>
+            <p class="empty-state-title">Contenu de la page</p>
+            <p class="empty-state-text">Chaque page d’administration place ici son tableau, son formulaire ou son tableau de bord.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- @partial admin-scripts -->
+  <script src="../assets/js/theme.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/admin.js" defer></script>
+  <!-- @end admin-scripts -->
+</body>
+
+</html>

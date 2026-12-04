@@ -1,559 +1,325 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 
 <head>
+  <!-- @partial head -->
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="assets/favicon.PNG">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact - GENESYS House</title>
-  <meta name="description"
-    content="Contactez GENESYS House pour votre projet vidéo à Lomé, Togo. Devis gratuit et sans engagement. Réponse garantie sous 24h.">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: { orange: '#FF6B2B', gold: '#C5A572', green: '#00A86B', dark: '#0D0D0D' }
-          },
-          fontFamily: {
-            jakarta: ['Plus Jakarta Sans', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <style>
-    .lucide {
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    input,
-    select,
-    textarea {
-      transition: border-color 0.2s ease;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: #FF6B2B !important;
-      outline: none;
-    }
-
-    .budget-pill {
-      transition: all 0.2s ease;
-    }
-  </style>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t})()</script>
+  <meta name="theme-color" content="#FBF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1F33" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="assets/fonts/gotham/Gotham-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/gotham/Gotham-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <!-- @end head -->
+  <title>Demander un devis, Genesys à Lomé</title>
+  <meta name="description" content="Parlez-nous de votre projet vidéo : devis gratuit et sans engagement, réponse sous 24 h. Genesys, agence de marketing vidéo à Lomé, Togo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Demander un devis à Genesys">
+  <meta property="og:description" content="Devis gratuit et sans engagement, réponse sous 24 h.">
+  <meta property="og:image" content="assets/brand/og-default.png">
 </head>
 
-<body class="bg-white dark:bg-[#050505] text-gray-900 dark:text-white font-jakarta antialiased pt-16">
-
-  <!-- NAV -->
-  <nav
-    class="fixed top-0 left-0 right-0 z-50 bg-white/70 dark:bg-[#050505]/70 backdrop-blur-xl backdrop-saturate-150 border-b border-gray-200/50 dark:border-[#1f1f1f]/60 shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="block">
-        <img src="assets/logo.PNG" alt="GENESYS"
-          class="h-7 w-auto dark:invert dark:hue-rotate-180 transition-all duration-300">
+<body>
+  <!-- @partial site-header -->
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="index.html" class="site-logo">
+        <img class="logo-light" src="assets/brand/logo-horizontal-compact.svg" alt="Genesys, accueil" width="210" height="69">
+        <img class="logo-dark" src="assets/brand/logo-horizontal-light-compact.svg" alt="Genesys, accueil" width="210" height="69">
       </a>
 
-      <!-- Desktop Nav Links -->
-      <div class="hidden md:flex items-center gap-8">
-        <a href="index.html"
-          class="text-gray-600 dark:text-[#888] text-sm font-medium hover:text-gray-900 dark:text-white transition-colors">Accueil</a>
-        <a href="portfolio.html"
-          class="text-gray-600 dark:text-[#888] text-sm font-medium hover:text-gray-900 dark:text-white transition-colors">Portfolio</a>
-        <a href="services.html"
-          class="text-gray-600 dark:text-[#888] text-sm font-medium hover:text-gray-900 dark:text-white transition-colors">Services</a>
-        <a href="about.html"
-          class="text-gray-600 dark:text-[#888] text-sm font-medium hover:text-gray-900 dark:text-white transition-colors">À
-          propos</a>
-        <!-- <a href="contact.html" class="text-brand-orange dark:text-brand-orange text-sm font-bold">Contact</a> -->
-        <a href="login.html"
-          class="text-gray-600 dark:text-[#888] text-sm font-medium hover:text-gray-900 dark:text-white transition-colors flex items-center gap-1.5"><i
-            data-lucide="user" class="w-4 h-4"></i> Connexion</a>
-        <button onclick="toggleTheme()"
-          class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-[#1a1a1a] text-gray-600 dark:text-[#888] hover:text-brand-orange transition-colors"
-          aria-label="Toggle theme"><i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i><i data-lucide="sun"
-            class="w-4 h-4 block dark:hidden"></i></button>
-        <a href="contact.html"
-          class="bg-brand-orange text-gray-900 dark:text-white text-sm font-semibold px-5 py-2.5 rounded-md hover:bg-orange-600 transition-colors">Demander
-          un devis</a>
-      </div>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="portfolio.html" class="nav-link" data-nav="portfolio.html">Réalisations</a>
+        <a href="services.html" class="nav-link" data-nav="services.html">Offres</a>
+        <a href="about.html" class="nav-link" data-nav="about.html">À propos</a>
+        <a href="contact.html" class="nav-link" data-nav="contact.html" aria-current="page">Contact</a>
+      </nav>
 
-      <!-- Mobile Controls (visible on mobile only) -->
-      <div class="flex md:hidden items-center gap-4">
-        <button onclick="toggleTheme()"
-          class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-[#1a1a1a] text-gray-600 dark:text-[#888] hover:text-brand-orange transition-colors"
-          aria-label="Toggle theme">
-          <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
-          <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+      <div class="site-actions">
+        <a href="login.html" class="nav-link desktop-only" data-nav="login.html">Connexion</a>
+        <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle>
+          <svg class="dark:hidden" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="hidden dark:block" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
         </button>
-        <button onclick="toggleMobileMenu()"
-          class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-[#1a1a1a] text-gray-600 dark:text-[#888] hover:text-brand-orange transition-colors"
-          aria-label="Toggle mobile menu">
-          <i id="burgerIcon" data-lucide="menu" class="w-5 h-5"></i>
+        <a href="contact.html" class="btn btn-primary desktop-only">Demander un devis</a>
+        <button type="button" class="btn btn-icon btn-ghost menu-toggle mobile-only" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-disclosure>
+          <svg class="icon-open" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+          <svg class="icon-close" aria-hidden="true"><use href="assets/icons/sprite.svg#x"></use></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu"
-      class="hidden md:hidden bg-white/95 dark:bg-[#050505]/95 backdrop-blur-md border-b border-gray-200 dark:border-[#1f1f1f] px-6 py-6 transition-all duration-300">
-      <div class="flex flex-col gap-4">
-        <a href="index.html"
-          class="text-gray-600 dark:text-[#888] text-base font-medium hover:text-gray-900 dark:text-white transition-colors">Accueil</a>
-        <a href="portfolio.html"
-          class="text-gray-600 dark:text-[#888] text-base font-medium hover:text-gray-900 dark:text-white transition-colors">Portfolio</a>
-        <a href="services.html"
-          class="text-gray-600 dark:text-[#888] text-base font-medium hover:text-gray-900 dark:text-white transition-colors">Services</a>
-        <a href="about.html"
-          class="text-gray-600 dark:text-[#888] text-base font-medium hover:text-gray-900 dark:text-white transition-colors">À
-          propos</a>
-        <!-- <a href="contact.html" class="text-brand-orange dark:text-brand-orange text-base font-bold">Contact</a> -->
-        <a href="login.html"
-          class="text-gray-600 dark:text-[#888] text-base font-medium hover:text-gray-900 dark:text-white transition-colors flex items-center gap-1.5"><i
-            data-lucide="user" class="w-4.5 h-4.5"></i> Connexion</a>
-        <div class="border-t border-gray-200 dark:border-[#1f1f1f] pt-4 mt-2">
-          <a href="contact.html"
-            class="block text-center bg-brand-orange text-gray-900 dark:text-white text-sm font-semibold py-3 rounded-md hover:bg-orange-600 transition-colors">Demander
-            un devis</a>
-        </div>
+    <nav id="site-menu" class="site-menu" aria-label="Menu" hidden>
+      <div class="site-menu-links">
+        <a href="index.html" class="site-menu-link" data-nav="index.html">Accueil <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="portfolio.html" class="site-menu-link" data-nav="portfolio.html">Réalisations <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="services.html" class="site-menu-link" data-nav="services.html">Offres <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="about.html" class="site-menu-link" data-nav="about.html">À propos <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="contact.html" class="site-menu-link" data-nav="contact.html" aria-current="page">Contact <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
       </div>
-    </div>
-  </nav>
-  <!-- HERO -->
-  <section class="py-20 border-b border-gray-200 dark:border-[#1a1a1a]">
-    <div class="max-w-7xl mx-auto px-6">
-      <p class="text-xs text-brand-orange tracking-widest uppercase font-semibold mb-4">Contact</p>
-      <h1 class="font-jakarta text-5xl font-bold text-gray-900 dark:text-white mb-5">Parlons de votre <span
-          class="text-brand-orange">prochain projet.</span></h1>
-      <p class="text-lg text-gray-500 dark:text-[#666] max-w-xl mb-6">Réponse garantie sous 24h. Devis gratuit et sans
-        engagement. Basés à Lomé, on travaille partout en Afrique de l'Ouest.</p>
-      <div class="flex gap-6 text-sm">
-        <div class="flex items-center gap-2 text-gray-600 dark:text-[#777]"><span
-            class="w-2 h-2 bg-brand-green rounded-full"></span> Lun–Ven : 08h–18h</div>
-        <div class="flex items-center gap-2 text-gray-600 dark:text-[#777]"><span
-            class="w-2 h-2 bg-brand-green rounded-full"></span> Samedi : 09h–14h</div>
-        <div class="flex items-center gap-2 text-gray-600 dark:text-[#777]"><span
-            class="w-2 h-2 bg-brand-orange rounded-full"></span> WhatsApp 24/7</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT BODY -->
-  <section class="py-16">
-    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-12">
-
-      <!-- FORM -->
-      <div>
-        <h2 class="font-jakarta text-2xl font-bold text-gray-900 dark:text-white mb-8">Demander un devis</h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-          <div>
-            <label
-              class="block text-xs text-gray-500 dark:text-[#666] font-semibold mb-2 uppercase tracking-wide">Prénom &
-              Nom *</label>
-            <input type="text" placeholder="Kofi Adzoa"
-              class="w-full bg-gray-50 dark:bg-[#0d0d0d] border border-gray-300 dark:border-[#2a2a2a] rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:text-[#444] font-jakarta">
-          </div>
-          <div>
-            <label
-              class="block text-xs text-gray-500 dark:text-[#666] font-semibold mb-2 uppercase tracking-wide">Entreprise</label>
-            <input type="text" placeholder="Ecobank Togo"
-              class="w-full bg-gray-50 dark:bg-[#0d0d0d] border border-gray-300 dark:border-[#2a2a2a] rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:text-[#444] font-jakarta">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-          <div>
-            <label class="block text-xs text-gray-500 dark:text-[#666] font-semibold mb-2 uppercase tracking-wide">Email
-              *</label>
-            <input type="email" placeholder="kofi@entreprise.tg"
-              class="w-full bg-gray-50 dark:bg-[#0d0d0d] border border-gray-300 dark:border-[#2a2a2a] rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:text-[#444] font-jakarta">
-          </div>
-          <div>
-            <label
-              class="block text-xs text-gray-500 dark:text-[#666] font-semibold mb-2 uppercase tracking-wide">Téléphone
-              / WhatsApp</label>
-            <input type="tel" placeholder="+228 XX XX XX XX"
-              class="w-full bg-gray-50 dark:bg-[#0d0d0d] border border-gray-300 dark:border-[#2a2a2a] rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:text-[#444] font-jakarta">
-          </div>
-        </div>
-
-        <div class="mb-5">
-          <label class="block text-xs text-gray-500 dark:text-[#666] font-semibold mb-2 uppercase tracking-wide">Type de
-            projet *</label>
-          <select
-            class="w-full bg-gray-50 dark:bg-[#0d0d0d] border border-gray-300 dark:border-[#2a2a2a] rounded-lg px-4 py-3 text-sm text-gray-600 dark:text-[#888] font-jakarta cursor-pointer appearance-none">
-            <option value="" disabled selected>Sélectionner un service…</option>
-            <option>Spot publicitaire</option>
-            <option>Pack PME Visibilité</option>
-            <option>Reels / TikTok</option>
-            <option>Film de mariage / événement</option>
-            <option>Production institutionnelle</option>
-            <option>Motion Design</option>
-            <option>Autre</option>
-          </select>
-        </div>
-
-        <div class="mb-5">
-          <label class="block text-xs text-gray-500 dark:text-[#666] font-semibold mb-3 uppercase tracking-wide">Budget
-            estimé</label>
-          <div class="flex flex-wrap gap-2">
-            <button
-              class="budget-pill border border-gray-300 dark:border-[#2a2a2a] text-gray-500 dark:text-[#666] bg-transparent rounded-full px-4 py-2 text-xs font-medium hover:border-gray-400 dark:hover:border-[#444] hover:text-[#ccc]"
-              onclick="selectBudget(this)">&lt; 150 000 FCFA</button>
-            <button
-              class="budget-pill border border-brand-orange text-brand-orange bg-brand-orange/10 rounded-full px-4 py-2 text-xs font-medium"
-              onclick="selectBudget(this)">150k – 350k FCFA</button>
-            <button
-              class="budget-pill border border-gray-300 dark:border-[#2a2a2a] text-gray-500 dark:text-[#666] bg-transparent rounded-full px-4 py-2 text-xs font-medium hover:border-gray-400 dark:hover:border-[#444] hover:text-[#ccc]"
-              onclick="selectBudget(this)">350k – 700k FCFA</button>
-            <button
-              class="budget-pill border border-gray-300 dark:border-[#2a2a2a] text-gray-500 dark:text-[#666] bg-transparent rounded-full px-4 py-2 text-xs font-medium hover:border-gray-400 dark:hover:border-[#444] hover:text-[#ccc]"
-              onclick="selectBudget(this)">&gt; 700 000 FCFA</button>
-            <button
-              class="budget-pill border border-gray-300 dark:border-[#2a2a2a] text-gray-500 dark:text-[#666] bg-transparent rounded-full px-4 py-2 text-xs font-medium hover:border-gray-400 dark:hover:border-[#444] hover:text-[#ccc]"
-              onclick="selectBudget(this)">Sur devis</button>
-          </div>
-        </div>
-
-        <div class="mb-6">
-          <label
-            class="block text-xs text-gray-500 dark:text-[#666] font-semibold mb-2 uppercase tracking-wide">Décrivez
-            votre projet</label>
-          <textarea rows="5" placeholder="Parlez-nous de votre objectif, votre cible, votre deadline…"
-            class="w-full bg-gray-50 dark:bg-[#0d0d0d] border border-gray-300 dark:border-[#2a2a2a] rounded-lg px-4 py-3 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:text-[#444] font-jakarta resize-none"></textarea>
-        </div>
-
-        <button onclick="submitForm()"
-          class="w-full bg-brand-orange text-gray-900 dark:text-white font-bold py-4 rounded-lg text-sm hover:bg-orange-600 transition-colors flex items-center justify-center gap-2">
-          Envoyer ma demande <i data-lucide="send" class="w-4 h-4"></i>
-        </button>
-        <p class="text-center text-xs text-gray-400 dark:text-[#444] mt-3 flex items-center justify-center gap-1">
-          <i data-lucide="lock" class="w-3 h-3"></i> Vos données restent confidentielles. Réponse sous 24h.
-        </p>
-
-        <!-- SUCCESS -->
-        <div id="successMsg"
-          class="hidden mt-5 bg-brand-green/10 border border-brand-green/30 rounded-xl p-6 text-center">
-          <i data-lucide="check-circle" class="w-10 h-10 text-brand-green mx-auto mb-3"></i>
-          <p class="font-jakarta text-xl font-bold text-brand-green mb-1">Message envoyé !</p>
-          <p class="text-sm text-gray-500 dark:text-[#666]">GENESYS vous répondra dans les 24h. Merci de votre
-            confiance.</p>
-        </div>
-      </div>
-
-      <!-- CONTACT INFOS -->
-      <div class="flex flex-col gap-5">
-        <h2 class="font-jakarta text-2xl font-bold text-gray-900 dark:text-white">Nos coordonnées</h2>
-
-        <div
-          class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl p-5 flex items-start gap-4 hover:border-brand-orange/40 transition-colors">
-          <div
-            class="w-10 h-10 bg-orange-50 dark:bg-[#1a0800] border border-brand-orange/20 rounded-lg flex items-center justify-center flex-shrink-0">
-            <i data-lucide="map-pin" class="w-5 h-5 text-brand-orange"></i>
-          </div>
-          <div>
-            <p class="text-xs text-gray-500 dark:text-[#555] uppercase tracking-wide font-bold mb-1">Adresse</p>
-            <p class="text-sm font-medium text-gray-900 dark:text-white">Lomé, Togo</p>
-          </div>
-        </div>
-
-        <div
-          class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl p-5 flex items-start gap-4 hover:border-brand-orange/40 transition-colors">
-          <div
-            class="w-10 h-10 bg-orange-50 dark:bg-[#1a0800] border border-brand-orange/20 rounded-lg flex items-center justify-center flex-shrink-0">
-            <i data-lucide="mail" class="w-5 h-5 text-brand-orange"></i>
-          </div>
-          <div>
-            <p class="text-xs text-gray-500 dark:text-[#555] uppercase tracking-wide font-bold mb-1">Email</p>
-            <a href="mailto:thierryamenyah1@gmail.com"
-              class="text-sm font-medium text-gray-900 dark:text-white hover:text-brand-orange transition-colors">thierryamenyah1@gmail.com</a>
-            <p class="text-xs text-gray-500 dark:text-[#666]">Réponse sous 24h</p>
-          </div>
-        </div>
-
-        <div
-          class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl p-5 flex items-start gap-4 hover:border-brand-orange/40 transition-colors">
-          <div
-            class="w-10 h-10 bg-orange-50 dark:bg-[#1a0800] border border-brand-orange/20 rounded-lg flex items-center justify-center flex-shrink-0">
-            <i data-lucide="phone" class="w-5 h-5 text-brand-orange"></i>
-          </div>
-          <div>
-            <p class="text-xs text-gray-500 dark:text-[#555] uppercase tracking-wide font-bold mb-1">Téléphone /
-              WhatsApp</p>
-            <p class="text-sm font-medium text-gray-900 dark:text-white">+228 93 79 11 88</p>
-            <p class="text-xs text-gray-500 dark:text-[#666]">WhatsApp disponible 24/7</p>
-          </div>
-        </div>
-
-        <!-- WHATSAPP CTA -->
-        <a href="https://wa.me/22893791188" target="_blank" rel="noopener noreferrer"
-          class="bg-gradient-to-br from-[#0a1f0a]/10 to-white dark:to-[#0d0d0d] border border-brand-green/20 hover:border-brand-green/45 rounded-xl p-5 flex items-center gap-4 transition-colors group">
-          <div class="w-12 h-12 bg-brand-green rounded-full flex items-center justify-center flex-shrink-0 text-white">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.706 1.459h.008c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-          </div>
-          <div class="flex-1">
-            <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-brand-green transition-colors">Vous préférez WhatsApp ?</p>
-            <p class="text-xs text-gray-500 dark:text-[#666]">Envoyez-nous un message directement.</p>
-          </div>
-          <span
-            class="bg-brand-green text-white text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-green-600 transition-colors flex-shrink-0">Ouvrir
-            →</span>
+      <div class="site-menu-footer">
+        <a href="contact.html" class="btn btn-primary btn-lg">Demander un devis</a>
+        <a href="login.html" class="btn btn-secondary" data-nav="login.html">
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#user"></use></svg>
+          <span>Espace client</span>
         </a>
+      </div>
+    </nav>
+  </header>
+  <!-- @end site-header -->
 
-        <!-- SOCIALS -->
-        <div>
-          <p class="text-xs text-gray-500 dark:text-[#555] uppercase tracking-wide font-bold mb-3">Suivez-nous</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <a href="https://www.instagram.com/genesyshousestudio?igsh=MXBkajNiYzNvdmxzaQ%3D%3D&utm_source=qr"
-              target="_blank" rel="noopener noreferrer"
-              class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl p-4 flex flex-col items-center gap-2 hover:border-brand-orange/40 transition-colors">
-              <svg class="w-5 h-5 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-              <p class="text-[10px] text-gray-500 dark:text-[#555]">@genesyshousestudio</p>
-            </a>
-            <a href="https://www.tiktok.com/@genesyshouse?_r=1&_t=ZS-96gQPHBkm3k" target="_blank"
-              rel="noopener noreferrer"
-              class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl p-4 flex flex-col items-center gap-2 hover:border-brand-orange/40 transition-colors">
-              <svg class="w-5 h-5 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
-              </svg>
-              <p class="text-[10px] text-gray-500 dark:text-[#555]">@genesyshouse</p>
-            </a>
-          </div>
+  <main id="contenu">
+    <section class="section pb-8 md:pb-12" aria-labelledby="titre-contact">
+      <div class="container">
+        <div class="section-header mb-0 md:mb-0">
+          <h1 id="titre-contact" class="text-h1 font-bold">Parlons de votre prochain projet</h1>
+          <p class="text-lead text-secondary">
+            Devis gratuit et sans engagement, réponse sous 24 h. Basés à Lomé, nous travaillons partout en Afrique de l’Ouest.
+          </p>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section class="pb-16 md:pb-24" aria-label="Formulaire et coordonnées">
+      <div class="container grid gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
 
-  <!-- FOOTER -->
-  <footer class="bg-white dark:bg-[#080808] border-t border-gray-200 dark:border-[#1a1a1a] py-16">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-        <div class="col-span-1 md:col-span-2">
-          <a href="index.html" class="block mb-4">
-            <img src="assets/logo.PNG" alt="GENESYS"
-              class="h-8 w-auto dark:invert dark:hue-rotate-180 transition-all duration-300">
+        <!-- FORMULAIRE -->
+        <div>
+          <form id="devis-form" class="card form-stack p-6 md:p-8" data-validate novalidate aria-labelledby="titre-form">
+            <div class="grid gap-1">
+              <h2 id="titre-form" class="text-h3 font-bold">Demander un devis</h2>
+              <p class="text-small text-secondary">Les champs marqués « obligatoire » sont nécessaires pour vous répondre.</p>
+            </div>
+
+            <p class="form-summary" data-form-summary hidden></p>
+
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div class="field">
+                <label class="label" for="nom">Prénom et nom <span class="label-hint">obligatoire</span></label>
+                <input class="input" id="nom" name="nom" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label class="label" for="entreprise">Entreprise</label>
+                <input class="input" id="entreprise" name="entreprise" type="text" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label class="label" for="email">E-mail <span class="label-hint">obligatoire</span></label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" required placeholder="nom@entreprise.tg">
+              </div>
+              <div class="field">
+                <label class="label" for="tel">Téléphone ou WhatsApp</label>
+                <input class="input" id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+228 90 00 00 00" aria-describedby="tel-hint">
+                <p class="field-hint" id="tel-hint">Pour vous répondre plus vite sur WhatsApp.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="type">Type de projet <span class="label-hint">obligatoire</span></label>
+              <div class="select-wrap">
+                <select class="select" id="type" name="type" required>
+                  <option value="">Choisir un service</option>
+                  <optgroup label="Projets ponctuels">
+                    <option value="spot">Spot publicitaire</option>
+                    <option value="reels">Reels et TikTok</option>
+                    <option value="evenement">Film de mariage ou d’événement</option>
+                    <option value="institutionnel">Production institutionnelle</option>
+                    <option value="motion">Motion design</option>
+                    <option value="audit">Audit stratégique</option>
+                    <option value="formation">Formation au marketing vidéo</option>
+                  </optgroup>
+                  <optgroup label="Accompagnement mensuel">
+                    <option value="bronze">Pack Bronze : Starter visibilité</option>
+                    <option value="silver">Pack Silver : Croissance</option>
+                    <option value="gold">Pack Gold : Leadership</option>
+                    <option value="performance">Pack Performance : risque partagé</option>
+                  </optgroup>
+                  <optgroup label="Événements">
+                    <option value="souvenir">Pack Souvenir</option>
+                    <option value="prestige">Pack Prestige</option>
+                    <option value="royal">Pack Royal</option>
+                  </optgroup>
+                  <option value="autre">Autre projet</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend class="label">Budget estimé</legend>
+              <div class="choices">
+                <label class="chip"><input class="sr-only" type="radio" name="budget" value="Moins de 150 000 FCFA"> Moins de 150 000 FCFA</label>
+                <label class="chip"><input class="sr-only" type="radio" name="budget" value="150 000 à 350 000 FCFA"> 150 000 à 350 000 FCFA</label>
+                <label class="chip"><input class="sr-only" type="radio" name="budget" value="350 000 à 700 000 FCFA"> 350 000 à 700 000 FCFA</label>
+                <label class="chip"><input class="sr-only" type="radio" name="budget" value="Plus de 700 000 FCFA"> Plus de 700 000 FCFA</label>
+                <label class="chip"><input class="sr-only" type="radio" name="budget" value="À définir ensemble"> À définir ensemble</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label class="label" for="message">Votre projet</label>
+              <textarea class="textarea" id="message" name="message" rows="5" placeholder="Votre objectif, le public visé, la date souhaitée…"></textarea>
+            </div>
+
+            <div class="grid gap-3">
+              <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto sm:justify-self-start">
+                <span>Envoyer ma demande</span>
+                <svg aria-hidden="true"><use href="assets/icons/sprite.svg#send"></use></svg>
+              </button>
+              <p class="flex items-center gap-2 text-small text-secondary">
+                <svg class="size-4" aria-hidden="true"><use href="assets/icons/sprite.svg#lock"></use></svg>
+                Vos informations servent uniquement à répondre à votre demande.
+              </p>
+            </div>
+          </form>
+
+          <!-- Étape finale sans serveur : envoi par WhatsApp ou e-mail -->
+          <div id="devis-envoi" class="card p-6 md:p-8" hidden tabindex="-1" aria-labelledby="titre-envoi">
+            <div class="alert alert-success mb-6">
+              <svg aria-hidden="true"><use href="assets/icons/sprite.svg#circle-check"></use></svg>
+              <div>
+                <p class="alert-title" id="titre-envoi">Votre demande est prête</p>
+                <p class="alert-text">Dernière étape : choisissez comment nous l’envoyer. Le message est déjà rédigé, vous n’avez qu’à le valider.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a id="envoi-whatsapp" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener" href="https://wa.me/22893791188">
+                <svg aria-hidden="true"><use href="assets/icons/sprite.svg#whatsapp"></use></svg>
+                <span>Envoyer sur WhatsApp</span>
+              </a>
+              <a id="envoi-email" class="btn btn-secondary btn-lg" href="mailto:thierryamenyah1@gmail.com">
+                <svg aria-hidden="true"><use href="assets/icons/sprite.svg#mail"></use></svg>
+                <span>Envoyer par e-mail</span>
+              </a>
+            </div>
+            <button type="button" class="link mt-6" id="envoi-modifier">Modifier ma demande</button>
+          </div>
+
+          <!-- Succès après envoi au serveur (quand data-endpoint est configuré) -->
+          <div id="devis-succes" class="card p-6 md:p-8" hidden tabindex="-1">
+            <div class="alert alert-success">
+              <svg aria-hidden="true"><use href="assets/icons/sprite.svg#circle-check"></use></svg>
+              <div>
+                <p class="alert-title">Demande envoyée</p>
+                <p class="alert-text">Merci ! Nous vous répondons sous 24 h. Pour aller plus vite, écrivez-nous sur WhatsApp.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COORDONNÉES -->
+        <aside class="grid content-start gap-6" aria-labelledby="titre-coordonnees">
+          <div class="card p-6">
+            <h2 id="titre-coordonnees" class="text-h3 font-bold">Nos coordonnées</h2>
+            <ul class="mt-5 grid gap-5" role="list">
+              <li class="flex gap-4">
+                <span class="empty-state-icon m-0 size-11 shrink-0"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"></use></svg></span>
+                <span><span class="block text-small text-secondary">Adresse</span><span class="block font-medium">Lomé, Togo</span></span>
+              </li>
+              <li class="flex gap-4">
+                <span class="empty-state-icon m-0 size-11 shrink-0"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#mail"></use></svg></span>
+                <span class="min-w-0"><span class="block text-small text-secondary">E-mail, réponse sous 24 h</span><a href="mailto:thierryamenyah1@gmail.com" class="link">thierryamenyah1@<wbr>gmail.com</a></span>
+              </li>
+              <li class="flex gap-4">
+                <span class="empty-state-icon m-0 size-11 shrink-0"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#phone"></use></svg></span>
+                <span><span class="block text-small text-secondary">Téléphone et WhatsApp</span><a href="tel:+22893791188" class="link">+228 93 79 11 88</a></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card p-6">
+            <h2 class="text-h3 font-bold">Vous préférez WhatsApp ?</h2>
+            <p class="mt-2 text-secondary">Envoyez-nous un message directement, nous répondons 7 jours sur 7.</p>
+            <a href="https://wa.me/22893791188" class="btn btn-whatsapp btn-block mt-5" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="assets/icons/sprite.svg#whatsapp"></use></svg>
+              <span>Ouvrir WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="card p-6">
+            <h2 class="text-h3 font-bold">Horaires</h2>
+            <dl class="mt-4 grid gap-3">
+              <div class="flex justify-between gap-4"><dt class="text-secondary">Du lundi au vendredi</dt><dd class="font-medium">8 h – 18 h</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-secondary">Samedi</dt><dd class="font-medium">9 h – 14 h</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-secondary">WhatsApp</dt><dd class="font-medium">24 h/24, 7 j/7</dd></div>
+            </dl>
+          </div>
+
+          <div class="card p-6">
+            <h2 class="text-h3 font-bold">Suivez-nous</h2>
+            <ul class="mt-4 grid gap-2" role="list">
+              <li><a href="https://www.instagram.com/genesyshousestudio" class="btn btn-ghost w-full justify-start" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="assets/icons/sprite.svg#instagram"></use></svg>
+                <span>@genesyshousestudio <span class="sr-only">sur Instagram</span></span></a></li>
+              <li><a href="https://www.tiktok.com/@genesyshouse" class="btn btn-ghost w-full justify-start" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="assets/icons/sprite.svg#tiktok"></use></svg>
+                <span>@genesyshouse <span class="sr-only">sur TikTok</span></span></a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- @partial site-footer -->
+  <footer class="site-footer">
+    <div class="container site-footer-grid">
+      <div>
+        <a href="index.html" class="site-logo">
+          <img src="assets/brand/logo-horizontal-light.svg" alt="Genesys, la créativité qui convertit" width="194" height="64" class="h-16 w-auto">
+        </a>
+        <p class="site-footer-tagline">Nous ne vendons pas des vidéos. Nous vendons des résultats. La vidéo n’est que notre arme.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/genesyshousestudio" class="social-link" target="_blank" rel="noopener" aria-label="Genesys sur Instagram">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#instagram"></use></svg>
           </a>
-          <p class="text-sm text-gray-500 dark:text-[#555] leading-relaxed max-w-xs mb-6">Nous ne vendons pas des
-            vidéos. Nous vendons des résultats. La vidéo n'est que notre arme</p>
-          <div class="flex gap-3">
-            <a href="https://www.instagram.com/genesyshousestudio?igsh=MXBkajNiYzNvdmxzaQ%3D%3D&utm_source=qr"
-              target="_blank" rel="noopener noreferrer"
-              class="flex items-center justify-center bg-gray-100 dark:bg-[#111] border border-gray-300 dark:border-[#222] rounded-lg w-10 h-10 text-gray-500 dark:text-[#666] hover:text-brand-orange dark:hover:text-brand-orange hover:border-brand-orange/40 dark:hover:border-brand-orange/40 transition-colors"
-              aria-label="Instagram">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-            <a href="https://www.tiktok.com/@genesyshouse?_r=1&_t=ZS-96gQPHBkm3k" target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center justify-center bg-gray-100 dark:bg-[#111] border border-gray-300 dark:border-[#222] rounded-lg w-10 h-10 text-gray-500 dark:text-[#666] hover:text-brand-orange dark:hover:text-brand-orange hover:border-brand-orange/40 dark:hover:border-brand-orange/40 transition-colors"
-              aria-label="TikTok">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-gray-400 dark:text-[#444] uppercase tracking-widest font-bold mb-5">Navigation</p>
-          <div class="flex flex-col gap-3">
-            <a href="portfolio.html"
-              class="text-sm text-gray-500 dark:text-[#666] hover:text-gray-900 dark:text-white transition-colors">Portfolio
-              / Portfolio</a>
-            <a href="services.html"
-              class="text-sm text-gray-500 dark:text-[#666] hover:text-gray-900 dark:text-white transition-colors">Services
-              & Tarifs</a>
-            <a href="about.html"
-              class="text-sm text-gray-500 dark:text-[#666] hover:text-gray-900 dark:text-white transition-colors">À
-              propos</a>
-            <a href="contact.html"
-              class="text-sm text-gray-500 dark:text-[#666] hover:text-gray-900 dark:text-white transition-colors">Contact</a>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-gray-400 dark:text-[#444] uppercase tracking-widest font-bold mb-5">Contact</p>
-          <div class="flex flex-col gap-3">
-            <p class="text-sm text-gray-500 dark:text-[#666] flex items-center gap-2"><i data-lucide="map-pin"
-                class="w-3.5 h-3.5 text-brand-orange"></i> Lomé, Togo</p>
-            <a href="mailto:thierryamenyah1@gmail.com"
-              class="text-sm text-gray-500 dark:text-[#666] hover:text-gray-900 dark:text-white flex items-center gap-2 transition-colors"><i
-                data-lucide="mail" class="w-3.5 h-3.5 text-brand-orange"></i> thierryamenyah1@gmail.com</a>
-            <p class="text-sm text-gray-500 dark:text-[#666] flex items-center gap-2"><i data-lucide="phone"
-                class="w-3.5 h-3.5 text-brand-orange"></i>+228 93 79 11 88</p>
-          </div>
+          <a href="https://www.tiktok.com/@genesyshouse" class="social-link" target="_blank" rel="noopener" aria-label="Genesys sur TikTok">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#tiktok"></use></svg>
+          </a>
+          <a href="https://wa.me/22893791188" class="social-link" target="_blank" rel="noopener" aria-label="Écrire à Genesys sur WhatsApp">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#whatsapp"></use></svg>
+          </a>
         </div>
       </div>
-      <div
-        class="border-t border-gray-200 dark:border-[#1a1a1a] pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400 dark:text-[#444]">
-        <span>© 2026 GENESYS House — Lomé, Togo</span>
-        <span>Tous droits réservés</span>
+
+      <nav aria-label="Pied de page">
+        <p class="site-footer-title">Navigation</p>
+        <ul class="site-footer-list" role="list">
+          <li><a href="portfolio.html" class="site-footer-link">Réalisations</a></li>
+          <li><a href="services.html" class="site-footer-link">Offres et tarifs</a></li>
+          <li><a href="about.html" class="site-footer-link">À propos</a></li>
+          <li><a href="contact.html" class="site-footer-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="site-footer-title">Contact</p>
+        <ul class="site-footer-list" role="list">
+          <li><span class="site-footer-link"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"></use></svg> Lomé, Togo</span></li>
+          <li><a href="mailto:thierryamenyah1@gmail.com" class="site-footer-link"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#mail"></use></svg> thierryamenyah1@gmail.com</a></li>
+          <li><a href="tel:+22893791188" class="site-footer-link"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#phone"></use></svg> +228 93 79 11 88</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container">
+      <div class="site-footer-bottom">
+        <p>© 2026 Genesys House, Lomé</p>
+        <p>Tous droits réservés</p>
       </div>
     </div>
   </footer>
-
-  <script>
-    function selectBudget(el) {
-      document.querySelectorAll('.budget-pill').forEach(b => {
-        b.className = 'budget-pill border border-gray-300 dark:border-[#2a2a2a] text-gray-500 dark:text-[#666] bg-transparent rounded-full px-4 py-2 text-xs font-medium hover:border-gray-400 dark:hover:border-[#444] hover:text-[#ccc]';
-      });
-      el.className = 'budget-pill border border-brand-orange text-brand-orange bg-brand-orange/10 rounded-full px-4 py-2 text-xs font-medium';
-    }
-
-    function submitForm() {
-      const msg = document.getElementById('successMsg');
-      msg.classList.remove('hidden');
-      msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-
-    // Theme logic
-    function toggleTheme() {
-      const html = document.documentElement;
-      if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
-      } else {
-        html.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-      }
-    }
-
-    // Init theme
-    if (localStorage.getItem('theme') === 'light') {
-      document.documentElement.classList.remove('dark');
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobileMenu');
-      const icon = document.getElementById('burgerIcon');
-      if (menu.classList.contains('hidden')) {
-        menu.classList.remove('hidden');
-        icon.setAttribute('data-lucide', 'x');
-      } else {
-        menu.classList.add('hidden');
-        icon.setAttribute('data-lucide', 'menu');
-      }
-      lucide.createIcons();
-    }
-
-    lucide.createIcons();
-  </script>
-
-  <!-- CHATBOT WIDGET -->
-  <div id="chatbot-widget" class="fixed bottom-6 right-6 z-[9999]">
-    <!-- Chat Panel (hidden by default) -->
-    <div id="chatbot-panel"
-      class="hidden mb-4 w-80 rounded-2xl shadow-2xl overflow-hidden border border-gray-200 dark:border-[#1f1f1f]">
-      <div class="bg-gradient-to-r from-brand-orange to-orange-500 p-4 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
-            <i data-lucide="bot" class="w-5 h-5 text-white"></i>
-          </div>
-          <div>
-            <p class="text-sm font-bold text-white">GENESYS Assistant</p>
-            <p class="text-[11px] text-orange-100">En ligne • Réponse rapide</p>
-          </div>
-        </div>
-        <button onclick="toggleChatbot()" class="text-white/70 hover:text-white transition-colors">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="bg-white dark:bg-[#0d0d0d] p-4 h-64 overflow-y-auto flex flex-col gap-3">
-        <div class="bg-orange-50 dark:bg-[#1a0a00] rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] self-start">
-          <p class="text-sm text-gray-700 dark:text-[#ccc]">👋 Bonjour ! Je suis l'assistant GENESYS.</p>
-          <p class="text-[10px] text-gray-400 dark:text-[#555] mt-1.5">Maintenant</p>
-        </div>
-        <div class="bg-orange-50 dark:bg-[#1a0a00] rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] self-start">
-          <p class="text-sm text-gray-700 dark:text-[#ccc]">Posez-moi vos questions sur nos services, tarifs, ou
-            demandez un devis rapide ! 🎬</p>
-          <p class="text-[10px] text-gray-400 dark:text-[#555] mt-1.5">Maintenant</p>
-        </div>
-      </div>
-      <div class="bg-white dark:bg-[#0d0d0d] p-3 border-t border-gray-200 dark:border-[#1f1f1f]">
-        <div class="flex gap-2">
-          <input type="text" placeholder="Tapez votre message..."
-            class="flex-1 bg-gray-50 dark:bg-[#070707] border border-gray-200 dark:border-[#2a2a2a] rounded-xl px-3.5 py-2.5 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-[#555] focus:border-brand-orange outline-none transition-colors">
-          <button class="bg-brand-orange text-white rounded-xl px-3.5 py-2.5 hover:bg-orange-600 transition-colors">
-            <i data-lucide="send" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-    <!-- Floating Button -->
-    <button onclick="toggleChatbot()" id="chatbot-btn"
-      class="w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:scale-110 hover:shadow-xl transition-all duration-300 relative group bg-transparent border-0 p-0">
-      <img src="assets/chatbot.png" alt="GENESYS Assistant"
-        class="chatbot-icon-open w-16 h-16 object-contain drop-shadow-lg">
-      <div
-        class="chatbot-icon-close hidden w-14 h-14 bg-gradient-to-r from-brand-orange to-orange-500 rounded-full flex items-center justify-center">
-        <i data-lucide="x" class="w-6 h-6 text-white"></i>
-      </div>
-      <span
-        class="absolute -top-1 -right-1 w-4 h-4 bg-[#00A86B] rounded-full border-2 border-white dark:border-[#050505]"
-        style="animation: pulse 2s infinite;"></span>
-    </button>
-  </div>
-
-  <style>
-    @keyframes pulse {
-
-      0%,
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      50% {
-        opacity: 0.7;
-        transform: scale(1.15);
-      }
-    }
-  </style>
-
-  <script>
-    function toggleChatbot() {
-      const panel = document.getElementById('chatbot-panel');
-      const iconOpen = document.querySelector('.chatbot-icon-open');
-      const iconClose = document.querySelector('.chatbot-icon-close');
-      if (panel.classList.contains('hidden')) {
-        panel.classList.remove('hidden');
-        iconOpen.classList.add('hidden');
-        iconClose.classList.remove('hidden');
-      } else {
-        panel.classList.add('hidden');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-      }
-      lucide.createIcons();
-    }
-  </script>
-
+  <!-- @end site-footer -->
+  <!-- @partial site-scripts -->
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <!-- @end site-scripts -->
+  <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
 </body>
 
 </html>

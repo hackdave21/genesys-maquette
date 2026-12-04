@@ -1,0 +1,10 @@
+{
+  "page": "admin/login.html",
+  "theme": "light",
+  "title": "Connexion Administration - GENESYS Admin",
+  "links": [
+    "../index.html",
+    "#"
+  ],
+  "text": "G-PANEL LOGIN\nEspace Administratif\nVeuillez vous authentifier pour accéder au tableau de bord\nIDENTIFIANT OU EMAIL\nMOT DE PASSE\nMot de passe oublié ?\nSession persistante (30 jours)\nAccéder au tableau de bord\n© 2026 GENESYS Admin — Lomé, Togo. Accès réservé aux administrateurs autorisés."
+}

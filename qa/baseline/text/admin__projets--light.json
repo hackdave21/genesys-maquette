@@ -1,0 +1,19 @@
+{
+  "page": "admin/projets.html",
+  "theme": "light",
+  "title": "Projets & Kanban - GENESYS Admin",
+  "links": [
+    "../index.html",
+    "dashboard.html",
+    "devis.html",
+    "projets.html",
+    "#",
+    "temoignages-ajouter.html",
+    "temoignages-liste.html",
+    "videos-ajouter.html",
+    "videos-liste.html",
+    "#",
+    "../index.html"
+  ],
+  "text": "ADMIN PANEL\nGÉNÉRAL\nTableau de bord\nDemandes de Devis\nProjets & Kanban\nClients & Contacts\nCONTENU SITE\nTémoignages\nVidéos\nConfiguration\nVoir le site\nProjets & Suivi\nKanban\nListe\nNouveau Projet\nTA\nScripting\n2\nSpot pub\nSpot Ecobank Togo\nProgression\n20%\nUrgent\nTA\nAK\nReels\nReels Le Belvédère\nProgression\n10%\nMoyen\nTA\nAjouter une carte\nTournage\n2\nÉvénement\nMariage Kokou & Afi\nProgression\n50%\nUrgent\nKD\nEY\nSpot pub\nSpot Hôtel Sarakawa\nProgression\n40%\nBas\nTA\nKD\nAjouter une carte\nMontage\n2\nMotion Design\nMotion GIZ Togo\nProgression\n80%\nUrgent\nAK\nSpot pub\nAftermovie Togo Fashion\nProgression\n70%\nMoyen\nAK\nEY\nAjouter une carte\nTerminé\n2\nReels\nReels Teranga Burger\nProgression\n100%\nLivré\nTA\nSpot pub\nSpot Moov Africa\nProgression\n100%\nLivré\nTA\nAK"
+}

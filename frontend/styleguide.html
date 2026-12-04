@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Design system — GENESYS</title>
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t})()</script>
+  <link rel="preload" href="assets/fonts/gotham/Gotham-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/gotham/Gotham-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+</head>
+
+<body class="bg-page text-primary">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="border-b border-default bg-surface">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 md:px-8">
+      <a href="index.html" class="flex items-center gap-4 rounded-md">
+        <img src="assets/brand/logo-horizontal-compact.svg" alt="Genesys, accueil" class="h-8 w-auto dark:hidden">
+        <img src="assets/brand/logo-horizontal-light-compact.svg" alt="Genesys, accueil" class="hidden h-8 w-auto dark:block">
+      </a>
+      <div class="flex items-center gap-3">
+        <nav aria-label="Design system" class="flex items-center gap-2"><a href="styleguide.html" class="btn btn-ghost btn-sm" aria-current="page">Fondations</a><a href="styleguide-composants.html" class="btn btn-ghost btn-sm">Composants</a></nav>
+        <button type="button" data-theme-toggle
+          class="inline-flex size-11 items-center justify-center rounded-full border border-default bg-surface text-primary transition-colors hover:bg-surface-soft">
+          <svg class="size-5 dark:hidden" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="hidden size-5 dark:block" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="mx-auto max-w-7xl px-5 md:px-8">
+
+    <section class="py-16 md:py-24" aria-labelledby="titre-intro">
+      <h1 id="titre-intro" class="max-w-3xl text-display font-bold">Les fondations de l’interface Genesys</h1>
+      <p class="mt-6 max-w-[65ch] text-lead text-secondary">
+        Couleurs, typographie, rayons, ombres et mouvements tirés de la charte graphique. Chaque page du site
+        utilise uniquement ces valeurs, en thème clair comme en thème sombre.
+      </p>
+    </section>
+
+    <!-- COULEURS -->
+    <section class="border-t border-default py-16" aria-labelledby="titre-couleurs">
+      <h2 id="titre-couleurs" class="text-h2 font-bold">Couleurs</h2>
+      <p class="mt-3 max-w-[65ch] text-secondary">
+        Les pages n’emploient que des rôles. La valeur affichée sous chaque rôle change avec le thème.
+      </p>
+
+      <h3 class="mt-12 text-h3 font-bold">Palette de la charte</h3>
+      <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6" role="list">
+        <li class="overflow-hidden rounded-lg border border-default bg-surface">
+          <div class="h-24 border-b border-default bg-nuit"></div>
+          <p class="px-4 pt-3 font-medium">Bleu Nuit Tech</p>
+          <p class="px-4 pb-4 text-small text-secondary">#0B1F33</p>
+        </li>
+        <li class="overflow-hidden rounded-lg border border-default bg-surface">
+          <div class="h-24 border-b border-default bg-bleu"></div>
+          <p class="px-4 pt-3 font-medium">Bleu Électrique</p>
+          <p class="px-4 pb-4 text-small text-secondary">#146EF5</p>
+        </li>
+        <li class="overflow-hidden rounded-lg border border-default bg-surface">
+          <div class="h-24 border-b border-default bg-orange"></div>
+          <p class="px-4 pt-3 font-medium">Orange Tech</p>
+          <p class="px-4 pb-4 text-small text-secondary">#F47A21</p>
+        </li>
+        <li class="overflow-hidden rounded-lg border border-default bg-surface">
+          <div class="h-24 border-b border-default bg-ambre"></div>
+          <p class="px-4 pt-3 font-medium">Orange Ambre</p>
+          <p class="px-4 pb-4 text-small text-secondary">#FFB547</p>
+        </li>
+        <li class="overflow-hidden rounded-lg border border-default bg-surface">
+          <div class="h-24 border-b border-default bg-ivoire"></div>
+          <p class="px-4 pt-3 font-medium">Ivoire Sable</p>
+          <p class="px-4 pb-4 text-small text-secondary">#EDD9C5</p>
+        </li>
+        <li class="overflow-hidden rounded-lg border border-default bg-surface">
+          <div class="h-24 border-b border-default" style="background:var(--graphite-950)"></div>
+          <p class="px-4 pt-3 font-medium">Noir graphite</p>
+          <p class="px-4 pb-4 text-small text-secondary">#111315</p>
+        </li>
+      </ul>
+
+      <h3 class="mt-14 text-h3 font-bold">Rôles</h3>
+      <div class="mt-6 grid gap-10 lg:grid-cols-2">
+        <div>
+          <h4 class="font-medium">Fonds</h4>
+          <ul class="mt-4 grid gap-3" role="list" data-swatches>
+            <li data-var="--bg-page" data-label="Page" data-class="bg-page"></li>
+            <li data-var="--bg-surface" data-label="Surface (cartes, champs)" data-class="bg-surface"></li>
+            <li data-var="--bg-surface-soft" data-label="Surface douce (sections)" data-class="bg-surface-soft"></li>
+            <li data-var="--bg-brand-soft" data-label="Encart de marque" data-class="bg-brand-soft"></li>
+            <li data-var="--bg-inverse" data-label="Inversé (bandeau d’appel)" data-class="bg-inverse"></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-medium">Textes et bordures</h4>
+          <ul class="mt-4 grid gap-3" role="list" data-swatches>
+            <li data-var="--fg-primary" data-label="Texte principal" data-class="text-primary"></li>
+            <li data-var="--fg-secondary" data-label="Texte secondaire" data-class="text-secondary"></li>
+            <li data-var="--fg-link" data-label="Lien" data-class="text-link"></li>
+            <li data-var="--fg-accent" data-label="Accent (prix, chiffres)" data-class="text-accent"></li>
+            <li data-var="--border-strong" data-label="Bordure de champ" data-class="border-strong"></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-medium">Actions</h4>
+          <ul class="mt-4 grid gap-3" role="list" data-swatches>
+            <li data-var="--action-primary" data-label="Action principale" data-class="bg-action"></li>
+            <li data-var="--action-primary-hover" data-label="Action principale, survol" data-class="bg-action-hover"></li>
+            <li data-var="--highlight" data-label="Mise en avant" data-class="bg-highlight"></li>
+            <li data-var="--focus-ring" data-label="Anneau de focus" data-class="outline-focus"></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-medium">États</h4>
+          <ul class="mt-4 grid gap-3" role="list" data-swatches>
+            <li data-var="--success" data-label="Succès" data-class="text-success"></li>
+            <li data-var="--danger" data-label="Erreur" data-class="text-danger"></li>
+            <li data-var="--warning" data-label="Alerte" data-class="text-warning"></li>
+            <li data-var="--info" data-label="Information" data-class="text-info"></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="mt-14 text-h3 font-bold">Combinaisons validées</h3>
+      <p class="mt-3 max-w-[65ch] text-secondary">
+        Le bouton principal porte toujours un texte Bleu Nuit : le blanc sur l’Orange Tech n’atteint que 2,74:1.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-4">
+        <span class="inline-flex h-12 items-center rounded-md bg-action px-6 font-medium text-on-action">Demander un devis</span>
+        <span class="inline-flex h-12 items-center rounded-md border border-action-secondary px-6 font-medium text-action-secondary">Voir nos réalisations</span>
+        <span class="inline-flex items-center rounded-sm bg-highlight px-3 py-1 text-caption font-medium text-on-highlight">Populaire</span>
+        <span class="inline-flex items-center rounded-sm bg-brand-soft-bg px-3 py-1 text-caption font-medium text-brand-soft-fg">Spot publicitaire</span>
+        <span class="inline-flex items-center rounded-sm bg-success-soft px-3 py-1 text-caption font-medium text-success">+40 % de leads</span>
+        <span class="inline-flex items-center rounded-sm bg-danger-soft px-3 py-1 text-caption font-medium text-danger">Champ obligatoire</span>
+        <span class="inline-flex items-center rounded-sm bg-info-soft px-3 py-1 text-caption font-medium text-info">Réponse sous 24 h</span>
+      </div>
+      <div class="mt-8 rounded-xl bg-inverse p-8 text-on-inverse md:p-12">
+        <p class="text-h3 font-bold">Prêt à créer des vidéos qui convertissent ?</p>
+        <p class="mt-2 opacity-90">Devis gratuit, réponse sous 24 h.</p>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHIE -->
+    <section class="border-t border-default py-16" aria-labelledby="titre-typo">
+      <h2 id="titre-typo" class="text-h2 font-bold">Typographie</h2>
+      <p class="mt-3 max-w-[65ch] text-secondary">
+        Gotham (Book, Medium, Bold), avec Montserrat en repli. Échelle de rapport 1,25, fluide entre 360 et 1 280 px.
+        <span data-font-status class="font-medium text-primary"></span>
+      </p>
+
+      <dl class="mt-10 divide-y divide-default">
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+          <dt class="text-small text-secondary">display · 40→61 px</dt>
+          <dd class="text-display font-bold">Des vidéos qui font sonner votre caisse</dd>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+          <dt class="text-small text-secondary">h1 · 32→49 px</dt>
+          <dd class="text-h1 font-bold">Parlons de votre projet</dd>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+          <dt class="text-small text-secondary">h2 · 26→39 px</dt>
+          <dd class="text-h2 font-bold">Des offres qui s’adaptent à votre budget</dd>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+          <dt class="text-small text-secondary">h3 · 20→25 px</dt>
+          <dd class="text-h3 font-bold">Pack Croissance</dd>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+          <dt class="text-small text-secondary">lead · 18→20 px</dt>
+          <dd class="max-w-[65ch] text-lead text-secondary">Marketing vidéo créatif, résultats mesurables en FCFA.</dd>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+          <dt class="text-small text-secondary">body · 16 px</dt>
+          <dd class="max-w-[65ch]">
+            On comprend votre activité, vos objectifs et votre audience, puis on écrit une histoire sur mesure pour
+            engager vos prospects. Tournage en 4K, montage et étalonnage, puis mesure de l’impact sur vos ventes.
+          </dd>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+          <dt class="text-small text-secondary">small · 14 px</dt>
+          <dd class="text-small text-secondary">Corporate, finance, 2025 — engagement de 3 mois minimum</dd>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+          <dt class="text-small text-secondary">caption · 13 px</dt>
+          <dd class="text-caption font-medium">Taille minimale de l’interface</dd>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+          <dt class="text-small text-secondary">Book italique</dt>
+          <dd class="max-w-[65ch] italic">« Nous avons remarqué une différence considérable en moins d’un trimestre. »</dd>
+        </div>
+        <div class="grid gap-2 py-6 md:grid-cols-[10rem_1fr] md:gap-8">
+          <dt class="text-small text-secondary">Graisses</dt>
+          <dd class="flex flex-wrap gap-x-8 gap-y-2 text-h3">
+            <span class="font-normal">Book 400</span>
+            <span class="font-medium">Medium 500</span>
+            <span class="font-bold">Bold 700</span>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- FORMES -->
+    <section class="border-t border-default py-16" aria-labelledby="titre-formes">
+      <h2 id="titre-formes" class="text-h2 font-bold">Rayons et ombres</h2>
+      <p class="mt-3 max-w-[65ch] text-secondary">
+        Plus l’élément est grand et important, plus son rayon est généreux, comme la rondeur du symbole.
+      </p>
+      <ul class="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4" role="list">
+        <li><div class="grid h-28 place-items-center rounded-sm border border-strong bg-surface">sm · 8 px</div><p class="mt-2 text-small text-secondary">Badges, tags</p></li>
+        <li><div class="grid h-28 place-items-center rounded-md border border-strong bg-surface">md · 12 px</div><p class="mt-2 text-small text-secondary">Champs, boutons</p></li>
+        <li><div class="grid h-28 place-items-center rounded-lg border border-strong bg-surface">lg · 20 px</div><p class="mt-2 text-small text-secondary">Cartes</p></li>
+        <li><div class="grid h-28 place-items-center rounded-xl border border-strong bg-surface">xl · 28 px</div><p class="mt-2 text-small text-secondary">Médias, modales</p></li>
+      </ul>
+      <ul class="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4" role="list">
+        <li><div class="grid h-28 place-items-center rounded-lg bg-surface shadow-xs">xs</div><p class="mt-2 text-small text-secondary">Champs</p></li>
+        <li><div class="grid h-28 place-items-center rounded-lg bg-surface shadow-sm">sm</div><p class="mt-2 text-small text-secondary">Cartes au repos</p></li>
+        <li><div class="grid h-28 place-items-center rounded-lg bg-surface shadow-md">md</div><p class="mt-2 text-small text-secondary">Cartes survolées, menus</p></li>
+        <li><div class="grid h-28 place-items-center rounded-lg bg-surface shadow-lg">lg</div><p class="mt-2 text-small text-secondary">Modales, tiroirs</p></li>
+      </ul>
+    </section>
+
+    <!-- MOTION + FOCUS -->
+    <section class="border-t border-default py-16" aria-labelledby="titre-motion">
+      <h2 id="titre-motion" class="text-h2 font-bold">Mouvement et focus</h2>
+      <p class="mt-3 max-w-[65ch] text-secondary">
+        Trois durées : 120 ms (survol), 200 ms (boutons, champs), 320 ms (tiroirs, modales). Avec le réglage
+        « réduire les animations » du système, tout devient instantané. Parcourez cette section avec la touche
+        Tab pour voir l’anneau de focus.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <button type="button" class="h-12 rounded-md bg-action px-6 font-medium text-on-action transition-colors duration-[var(--duration-fast)] hover:bg-action-hover">Survol 120 ms</button>
+        <button type="button" class="h-12 rounded-md border border-action-secondary px-6 font-medium text-action-secondary transition-[translate] duration-[var(--duration-base)] ease-out hover:-translate-y-0.5">Déplacement 200 ms</button>
+        <a href="#titre-motion" class="inline-flex h-12 items-center rounded-md px-2 font-medium text-link underline underline-offset-4">Lien avec focus</a>
+      </div>
+    </section>
+
+    <!-- LOGOS -->
+    <section class="border-t border-default py-16" aria-labelledby="titre-logos">
+      <h2 id="titre-logos" class="text-h2 font-bold">Logo</h2>
+      <p class="mt-3 max-w-[65ch] text-secondary">
+        Version couleur sur fond clair, version blanc et ivoire sur fond sombre. Pas de filtre CSS pour recolorer le
+        logo. Le slogan disparaît sous 160 px de large.
+      </p>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <figure class="grid place-items-center rounded-xl border border-default p-10" style="background:var(--ivoire-50)">
+          <img src="assets/brand/logo-horizontal.svg" alt="Logo Genesys couleur" class="h-20 w-auto">
+          <figcaption class="mt-6 text-small" style="color:var(--slate-600)">logo-horizontal.svg</figcaption>
+        </figure>
+        <figure class="grid place-items-center rounded-xl border border-default p-10" style="background:var(--nuit-900)">
+          <img src="assets/brand/logo-horizontal-light.svg" alt="Logo Genesys pour fond sombre" class="h-20 w-auto">
+          <figcaption class="mt-6 text-small" style="color:var(--slate-300)">logo-horizontal-light.svg</figcaption>
+        </figure>
+        <figure class="grid place-items-center rounded-xl border border-default p-10" style="background:var(--ivoire-300)">
+          <div class="flex items-end gap-8">
+            <img src="assets/brand/symbol.svg" alt="Symbole Genesys" class="size-16">
+            <img src="assets/brand/symbol-orange.svg" alt="Symbole Genesys orange" class="size-12">
+            <img src="assets/brand/symbol-mono.svg" alt="Symbole Genesys monochrome" class="size-8">
+            <img src="assets/brand/symbol.svg" alt="Symbole Genesys, taille minimale" class="size-6">
+          </div>
+          <figcaption class="mt-6 text-small" style="color:var(--nuit-900)">Symboles : 64, 48, 32 et 24 px (minimum)</figcaption>
+        </figure>
+        <figure class="grid place-items-center rounded-xl border border-default p-10" style="background:var(--ivoire-50)">
+          <img src="assets/brand/logo-vertical-orange.svg" alt="Logo Genesys orange vertical" class="h-32 w-auto">
+          <figcaption class="mt-6 text-small" style="color:var(--slate-600)">logo-vertical-orange.svg</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-default bg-surface-soft">
+    <p class="mx-auto max-w-7xl px-5 py-8 text-small text-secondary md:px-8">
+      Page interne de référence, non indexée. Source des valeurs : src/styles/tokens.css.
+    </p>
+  </footer>
+
+  <script src="assets/js/theme.js" defer></script>
+  <script>
+    // Affiche la valeur réelle de chaque rôle selon le thème actif
+    function renderSwatches() {
+      var styles = getComputedStyle(document.documentElement);
+      document.querySelectorAll('[data-swatches] li').forEach(function (li) {
+        var value = styles.getPropertyValue(li.dataset.var).trim();
+        var cls = li.dataset.class;
+        var isText = cls.indexOf('text-') === 0;
+        li.className = 'flex items-center gap-4 rounded-lg border border-default bg-surface p-3';
+        li.innerHTML =
+          '<span class="grid size-12 shrink-0 place-items-center rounded-md border border-default ' +
+          (isText ? 'bg-page font-bold ' : '') + '" style="' + (isText ? 'color' : 'background') + ':' + value +
+          '" aria-hidden="true">' + (isText ? 'Aa' : '') + '</span>' +
+          '<span class="min-w-0"><span class="block font-medium">' + li.dataset.label + '</span>' +
+          '<span class="block text-small text-secondary">' + cls + ' · ' + value + '</span></span>';
+      });
+    }
+    renderSwatches();
+    document.addEventListener('themechange', renderSwatches);
+
+    // Indique quelle police est réellement chargée
+    document.fonts.ready.then(function () {
+      var el = document.querySelector('[data-font-status]');
+      var gotham = document.fonts.check('700 16px Gotham') && Array.from(document.fonts).some(function (f) {
+        return f.family.indexOf('Gotham') > -1 && f.status === 'loaded';
+      });
+      el.textContent = gotham ? 'Police active : Gotham.' : 'Police active : Montserrat (Gotham indisponible).';
+    });
+  </script>
+</body>
+
+</html>

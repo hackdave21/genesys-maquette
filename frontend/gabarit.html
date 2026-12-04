@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <!-- @partial head -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t})()</script>
+  <meta name="theme-color" content="#FBF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1F33" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="assets/fonts/gotham/Gotham-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/gotham/Gotham-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <!-- @end head -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gabarit de page — Genesys</title>
+  <meta name="description" content="Squelette de référence des pages publiques du site Genesys.">
+</head>
+
+<!-- Gabarit de référence pour migrer une page publique (phase 4).
+     Copier ce fichier, retirer data-nav-page, remplir <main>, puis lancer `npm run partials`. -->
+<body data-nav-page="services.html">
+  <!-- @partial site-header -->
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="index.html" class="site-logo">
+        <img class="logo-light" src="assets/brand/logo-horizontal-compact.svg" alt="Genesys, accueil" width="210" height="69">
+        <img class="logo-dark" src="assets/brand/logo-horizontal-light-compact.svg" alt="Genesys, accueil" width="210" height="69">
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="portfolio.html" class="nav-link" data-nav="portfolio.html">Réalisations</a>
+        <a href="services.html" class="nav-link" data-nav="services.html" aria-current="page">Offres</a>
+        <a href="about.html" class="nav-link" data-nav="about.html">À propos</a>
+        <a href="contact.html" class="nav-link" data-nav="contact.html">Contact</a>
+      </nav>
+
+      <div class="site-actions">
+        <a href="login.html" class="nav-link desktop-only" data-nav="login.html">Connexion</a>
+        <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle>
+          <svg class="dark:hidden" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="hidden dark:block" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+        </button>
+        <a href="contact.html" class="btn btn-primary desktop-only">Demander un devis</a>
+        <button type="button" class="btn btn-icon btn-ghost menu-toggle mobile-only" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-disclosure>
+          <svg class="icon-open" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+          <svg class="icon-close" aria-hidden="true"><use href="assets/icons/sprite.svg#x"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="site-menu" class="site-menu" aria-label="Menu" hidden>
+      <div class="site-menu-links">
+        <a href="index.html" class="site-menu-link" data-nav="index.html">Accueil <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="portfolio.html" class="site-menu-link" data-nav="portfolio.html">Réalisations <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="services.html" class="site-menu-link" data-nav="services.html" aria-current="page">Offres <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="about.html" class="site-menu-link" data-nav="about.html">À propos <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="contact.html" class="site-menu-link" data-nav="contact.html">Contact <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+      </div>
+      <div class="site-menu-footer">
+        <a href="contact.html" class="btn btn-primary btn-lg">Demander un devis</a>
+        <a href="login.html" class="btn btn-secondary" data-nav="login.html">
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#user"></use></svg>
+          <span>Espace client</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+  <!-- @end site-header -->
+
+  <main id="contenu">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h1 class="text-h1 font-bold">Titre de la page</h1>
+          <p class="text-lead text-secondary">Un chapeau d’une ou deux phrases qui dit ce que la personne trouvera ici et ce qu’elle peut faire ensuite.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="contact.html" class="btn btn-primary btn-lg">Demander un devis</a>
+          <a href="portfolio.html" class="btn btn-secondary btn-lg">Voir nos réalisations</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="text-h2 font-bold">Section alternée</h2>
+          <p class="text-secondary">Les sections alternent fond de page et surface douce pour rythmer la lecture sans traits ni dégradés.</p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="card p-6"><p class="card-title">Bloc</p><p class="mt-2 text-secondary">Contenu de démonstration.</p></div>
+          <div class="card p-6"><p class="card-title">Bloc</p><p class="mt-2 text-secondary">Contenu de démonstration.</p></div>
+          <div class="card p-6"><p class="card-title">Bloc</p><p class="mt-2 text-secondary">Contenu de démonstration.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- @partial site-footer -->
+  <footer class="site-footer">
+    <div class="container site-footer-grid">
+      <div>
+        <a href="index.html" class="site-logo">
+          <img src="assets/brand/logo-horizontal-light.svg" alt="Genesys, la créativité qui convertit" width="194" height="64" class="h-16 w-auto">
+        </a>
+        <p class="site-footer-tagline">Nous ne vendons pas des vidéos. Nous vendons des résultats. La vidéo n’est que notre arme.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/genesyshousestudio" class="social-link" target="_blank" rel="noopener" aria-label="Genesys sur Instagram">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#instagram"></use></svg>
+          </a>
+          <a href="https://www.tiktok.com/@genesyshouse" class="social-link" target="_blank" rel="noopener" aria-label="Genesys sur TikTok">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#tiktok"></use></svg>
+          </a>
+          <a href="https://wa.me/22893791188" class="social-link" target="_blank" rel="noopener" aria-label="Écrire à Genesys sur WhatsApp">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#whatsapp"></use></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Pied de page">
+        <p class="site-footer-title">Navigation</p>
+        <ul class="site-footer-list" role="list">
+          <li><a href="portfolio.html" class="site-footer-link">Réalisations</a></li>
+          <li><a href="services.html" class="site-footer-link">Offres et tarifs</a></li>
+          <li><a href="about.html" class="site-footer-link">À propos</a></li>
+          <li><a href="contact.html" class="site-footer-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="site-footer-title">Contact</p>
+        <ul class="site-footer-list" role="list">
+          <li><span class="site-footer-link"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"></use></svg> Lomé, Togo</span></li>
+          <li><a href="mailto:thierryamenyah1@gmail.com" class="site-footer-link"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#mail"></use></svg> thierryamenyah1@gmail.com</a></li>
+          <li><a href="tel:+22893791188" class="site-footer-link"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#phone"></use></svg> +228 93 79 11 88</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container">
+      <div class="site-footer-bottom">
+        <p>© 2026 Genesys House, Lomé</p>
+        <p>Tous droits réservés</p>
+      </div>
+    </div>
+  </footer>
+  <!-- @end site-footer -->
+  <!-- @partial mobile-cta -->
+  <nav class="mobile-cta" aria-label="Contact rapide">
+    <a href="https://wa.me/22893791188" class="btn btn-whatsapp" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="assets/icons/sprite.svg#whatsapp"></use></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="contact.html" class="btn btn-primary">Demander un devis</a>
+  </nav>
+  <!-- @end mobile-cta -->
+  <!-- @partial site-scripts -->
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <!-- @end site-scripts -->
+</body>
+
+</html>

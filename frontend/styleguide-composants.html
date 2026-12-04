@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Composants — Design system GENESYS</title>
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t})()</script>
+  <link rel="preload" href="assets/fonts/gotham/Gotham-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/gotham/Gotham-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="32x32">
+</head>
+
+<body class="bg-page text-primary">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="border-b border-default bg-surface">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 md:px-8">
+      <a href="index.html" class="rounded-md">
+        <img src="assets/brand/logo-horizontal-compact.svg" alt="Genesys, accueil" class="h-8 w-auto dark:hidden">
+        <img src="assets/brand/logo-horizontal-light-compact.svg" alt="Genesys, accueil" class="hidden h-8 w-auto dark:block">
+      </a>
+      <nav aria-label="Design system" class="flex items-center gap-2">
+        <a href="styleguide.html" class="btn btn-ghost btn-sm">Fondations</a>
+        <a href="styleguide-composants.html" class="btn btn-ghost btn-sm" aria-current="page">Composants</a>
+        <button type="button" class="btn btn-icon btn-secondary" data-theme-toggle>
+          <svg class="dark:hidden" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="hidden dark:block" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="mx-auto max-w-7xl px-5 md:px-8">
+    <section class="py-16 md:py-20">
+      <h1 class="text-h1 font-bold">Composants</h1>
+      <p class="mt-4 max-w-[65ch] text-lead text-secondary">
+        Les briques communes à toutes les pages, avec leurs états. Chaque exemple est utilisable au clavier :
+        parcourez la page avec Tab pour le vérifier.
+      </p>
+    </section>
+
+    <!-- BOUTONS -->
+    <section class="border-t border-default py-14" aria-labelledby="t-boutons">
+      <h2 id="t-boutons" class="text-h2 font-bold">Boutons</h2>
+      <p class="mt-3 max-w-[65ch] text-secondary">Un seul bouton principal par zone. Le libellé dit ce qui va se passer.</p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <button type="button" class="btn btn-primary">Demander un devis</button>
+        <button type="button" class="btn btn-secondary">Voir nos réalisations</button>
+        <button type="button" class="btn btn-ghost">Annuler</button>
+        <a href="#t-boutons" class="btn btn-whatsapp">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.34-1.66a11.88 11.88 0 0 0 5.7 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.41Z"/></svg>
+          <span>Écrire sur WhatsApp</span>
+        </a>
+        <button type="button" class="btn btn-danger">Supprimer la vidéo</button>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <button type="button" class="btn btn-primary btn-lg">
+          <span>Envoyer ma demande</span>
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#send"></use></svg>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm">Publier</button>
+        <button type="button" class="btn btn-primary" disabled>Indisponible</button>
+        <button type="button" class="btn btn-primary" aria-busy="true"><span>Envoi en cours</span></button>
+        <button type="button" class="btn btn-icon btn-secondary" aria-label="Modifier">
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#pencil"></use></svg>
+        </button>
+        <button type="button" class="btn btn-icon btn-ghost" aria-label="Supprimer">
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#trash-2"></use></svg>
+        </button>
+        <a href="#t-boutons" class="link">Voir tous les packs</a>
+      </div>
+
+      <div class="mt-6 rounded-xl bg-inverse p-6">
+        <button type="button" class="btn btn-inverse">Bouton sur fond inversé</button>
+      </div>
+    </section>
+
+    <!-- BADGES, CHIPS, ONGLETS -->
+    <section class="border-t border-default py-14" aria-labelledby="t-badges">
+      <h2 id="t-badges" class="text-h2 font-bold">Badges, pastilles et onglets</h2>
+
+      <h3 class="mt-8 text-h3 font-bold">Badges</h3>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <span class="badge">Brouillon</span>
+        <span class="badge badge-brand">Spot publicitaire</span>
+        <span class="badge badge-success">
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#trending-up"></use></svg> +40 % de leads
+        </span>
+        <span class="badge badge-info">Nouveau</span>
+        <span class="badge badge-warning">En attente</span>
+        <span class="badge badge-danger">Refusé</span>
+        <span class="badge badge-highlight">Populaire</span>
+      </div>
+
+      <h3 class="mt-10 text-h3 font-bold">Filtres (sélection unique)</h3>
+      <div class="mt-4 flex flex-wrap gap-2" data-chip-group role="group" aria-label="Filtrer les réalisations">
+        <button type="button" class="chip" aria-pressed="true" data-value="all">Tout</button>
+        <button type="button" class="chip" aria-pressed="false" data-value="spot">Spots publicitaires</button>
+        <button type="button" class="chip" aria-pressed="false" data-value="reels">Reels et TikTok</button>
+        <button type="button" class="chip" aria-pressed="false" data-value="corporate">Corporate</button>
+        <button type="button" class="chip" aria-pressed="false" data-value="event">Événements</button>
+      </div>
+      <p class="mt-3 text-small text-secondary" aria-live="polite" data-chip-output>Filtre actif : Tout</p>
+
+      <h3 class="mt-10 text-h3 font-bold">Onglets</h3>
+      <div class="mt-4">
+        <div class="tabs" role="tablist" aria-label="Types d'offres">
+          <button type="button" class="tab" role="tab" id="tab-mensuel" aria-controls="panel-mensuel" aria-selected="true">Packs mensuels</button>
+          <button type="button" class="tab" role="tab" id="tab-oneshot" aria-controls="panel-oneshot" aria-selected="false">Projets ponctuels</button>
+          <button type="button" class="tab" role="tab" id="tab-event" aria-controls="panel-event" aria-selected="false">Événements</button>
+        </div>
+        <div id="panel-mensuel" role="tabpanel" aria-labelledby="tab-mensuel" class="py-5 text-secondary" tabindex="0">Quatre formules, de 4 à 16 vidéos par mois.</div>
+        <div id="panel-oneshot" role="tabpanel" aria-labelledby="tab-oneshot" class="py-5 text-secondary" tabindex="0" hidden>Spot publicitaire, film institutionnel ou motion design, sur devis.</div>
+        <div id="panel-event" role="tabpanel" aria-labelledby="tab-event" class="py-5 text-secondary" tabindex="0" hidden>Formules Souvenir, Prestige et Royal pour vos mariages et cérémonies.</div>
+      </div>
+    </section>
+
+    <!-- FORMULAIRE -->
+    <section class="border-t border-default py-14" aria-labelledby="t-form">
+      <h2 id="t-form" class="text-h2 font-bold">Formulaire</h2>
+      <p class="mt-3 max-w-[65ch] text-secondary">
+        Validation à la sortie du champ, messages précis, focus sur la première erreur à l’envoi. Essayez d’envoyer
+        le formulaire vide.
+      </p>
+
+      <form class="form-stack mt-8 max-w-2xl rounded-xl border border-default bg-surface p-6 md:p-8" data-validate id="demo-form" novalidate>
+        <p class="form-summary" data-form-summary hidden></p>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div class="field">
+            <label class="label" for="nom">Prénom et nom <span class="label-hint">obligatoire</span></label>
+            <input class="input" id="nom" name="nom" type="text" autocomplete="name" required placeholder="Kofi Adzoa">
+          </div>
+          <div class="field">
+            <label class="label" for="entreprise">Entreprise</label>
+            <input class="input" id="entreprise" name="entreprise" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label class="label" for="email">E-mail <span class="label-hint">obligatoire</span></label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" required placeholder="kofi@entreprise.tg">
+          </div>
+          <div class="field">
+            <label class="label" for="tel">Téléphone ou WhatsApp</label>
+            <input class="input" id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+228 90 00 00 00" aria-describedby="tel-hint">
+            <p class="field-hint" id="tel-hint">Pour vous répondre plus vite sur WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="type">Type de projet <span class="label-hint">obligatoire</span></label>
+          <div class="select-wrap">
+            <select class="select" id="type" name="type" required>
+              <option value="">Choisir un service</option>
+              <option>Spot publicitaire</option>
+              <option>Reels et TikTok</option>
+              <option>Film d’entreprise</option>
+              <option>Mariage ou événement</option>
+              <option>Motion design</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="choice-group">
+          <legend class="label">Budget estimé <span class="label-hint">obligatoire</span></legend>
+          <div class="choices">
+            <label class="chip"><input class="sr-only" type="radio" name="budget" value="lt150" required> Moins de 150 000 FCFA</label>
+            <label class="chip"><input class="sr-only" type="radio" name="budget" value="150-350"> 150 000 à 350 000 FCFA</label>
+            <label class="chip"><input class="sr-only" type="radio" name="budget" value="350-700"> 350 000 à 700 000 FCFA</label>
+            <label class="chip"><input class="sr-only" type="radio" name="budget" value="gt700"> Plus de 700 000 FCFA</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="label" for="message">Votre projet</label>
+          <textarea class="textarea" id="message" name="message" placeholder="Objectif, public visé, date souhaitée…"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="label" for="mdp">Mot de passe <span class="label-hint">obligatoire</span></label>
+          <div class="input-group">
+            <input class="input" id="mdp" name="mdp" type="password" autocomplete="new-password" minlength="8" required aria-describedby="mdp-hint">
+            <button type="button" class="input-action" data-password-toggle aria-label="Afficher le mot de passe" aria-pressed="false">
+              <svg aria-hidden="true" data-icon-show><use href="assets/icons/sprite.svg#eye"></use></svg>
+              <svg aria-hidden="true" data-icon-hide hidden><use href="assets/icons/sprite.svg#eye-off"></use></svg>
+            </button>
+          </div>
+          <p class="field-hint" id="mdp-hint">Au moins 8 caractères.</p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="recherche">Recherche</label>
+          <div class="input-icon">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#search"></use></svg>
+            <input class="input" id="recherche" type="search" placeholder="Rechercher une vidéo">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="desactive">Champ désactivé</label>
+          <input class="input" id="desactive" type="text" value="Lomé, Togo" disabled>
+        </div>
+
+        <label class="check"><input type="checkbox" name="rgpd" required> J’accepte d’être recontacté au sujet de ma demande.</label>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="submit" class="btn btn-primary btn-lg"><span>Envoyer ma demande</span></button>
+          <p class="text-small text-secondary">Réponse sous 24 h, sans engagement.</p>
+        </div>
+      </form>
+    </section>
+
+    <!-- CARTES -->
+    <section class="border-t border-default py-14" aria-labelledby="t-cartes">
+      <h2 id="t-cartes" class="text-h2 font-bold">Cartes</h2>
+
+      <h3 class="mt-8 text-h3 font-bold">Réalisation</h3>
+      <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="card card-link">
+          <div class="media">
+            <span class="badge badge-brand media-tag">Spot publicitaire</span>
+            <button type="button" class="play-button" data-video="https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+              data-video-title="Ecobank Togo, spot digital" aria-label="Lire la vidéo Ecobank Togo">
+              <svg aria-hidden="true"><use href="assets/icons/sprite.svg#play"></use></svg>
+            </button>
+            <span class="media-duration">0:45</span>
+          </div>
+          <div class="card-body">
+            <h4 class="card-title"><a href="#t-cartes" class="card-link-target">Ecobank Togo</a></h4>
+            <p class="card-meta">Corporate, finance, 2025</p>
+            <div class="card-footer">
+              <span class="badge badge-success"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#trending-up"></use></svg> +40 % de leads après diffusion</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" aria-busy="true" aria-label="Chargement d’une réalisation">
+          <span class="skeleton skeleton-media"></span>
+          <div class="card-body gap-3">
+            <span class="skeleton skeleton-title"></span>
+            <span class="skeleton skeleton-text w-1/2"></span>
+            <span class="skeleton skeleton-text mt-4 w-2/3"></span>
+          </div>
+        </article>
+
+        <div class="card quote">
+          <div class="rating" role="img" aria-label="Note : 5 sur 5">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#star"></use></svg>
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#star"></use></svg>
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#star"></use></svg>
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#star"></use></svg>
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#star"></use></svg>
+          </div>
+          <figure class="grid gap-6">
+            <blockquote>« Nous avons remarqué une différence considérable en moins d’un trimestre, sur notre chiffre d’affaires comme sur notre notoriété. »</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">B</span>
+              <span><span class="block font-bold">Bérénice</span><span class="block text-small text-secondary">Gérante, Passion Event Restaurant</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <h3 class="mt-12 text-h3 font-bold">Offres</h3>
+      <div class="mt-4 grid gap-6 md:grid-cols-3">
+        <article class="card card-pack">
+          <span class="badge self-start">Pack Starter</span>
+          <h4 class="card-title">Visibilité</h4>
+          <p class="pack-price">250 000 FCFA <small>/ mois</small></p>
+          <ul class="pack-features" role="list">
+            <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> 4 vidéos par mois</li>
+            <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> 12 publications sur 2 plateformes</li>
+            <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> Stratégie mensuelle</li>
+          </ul>
+          <p class="card-meta">Engagement de 3 mois minimum</p>
+          <a href="#t-cartes" class="btn btn-secondary btn-block mt-auto">Choisir ce pack</a>
+        </article>
+        <article class="card card-pack is-featured">
+          <span class="badge badge-highlight self-start">Populaire</span>
+          <h4 class="card-title">Croissance</h4>
+          <p class="pack-price">500 000 FCFA <small>/ mois</small></p>
+          <ul class="pack-features" role="list">
+            <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> 8 vidéos par mois</li>
+            <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> 24 publications sur 4 plateformes</li>
+            <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> Gestion de communauté et rapport de résultats</li>
+          </ul>
+          <p class="card-meta">Engagement de 6 mois minimum</p>
+          <a href="#t-cartes" class="btn btn-primary btn-block mt-auto">Choisir ce pack</a>
+        </article>
+        <div class="card grid content-start gap-6 p-6">
+          <div class="stat">
+            <span class="stat-label">Chiffre d’affaires du mois</span>
+            <span class="stat-value">3,4 M FCFA</span>
+            <span class="stat-trend is-up"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#trending-up"></use></svg> +18,2 % sur un mois</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Projets en retard</span>
+            <span class="stat-value">1</span>
+            <span class="stat-trend is-down"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#trending-down"></use></svg> Montage Le Belvédère</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RETOURS D'ÉTAT -->
+    <section class="border-t border-default py-14" aria-labelledby="t-etats">
+      <h2 id="t-etats" class="text-h2 font-bold">Retours d’état</h2>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="alert alert-success" role="status">
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#circle-check"></use></svg>
+          <div><p class="alert-title">Demande envoyée</p><p class="alert-text">Nous vous répondons sous 24 h. Pour aller plus vite, écrivez-nous sur WhatsApp.</p></div>
+        </div>
+        <div class="alert alert-error">
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#circle-alert"></use></svg>
+          <div><p class="alert-title">Envoi impossible</p><p class="alert-text">La connexion a été interrompue. Vos réponses sont conservées : réessayez dans un instant.</p></div>
+        </div>
+        <div class="alert alert-warning">
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#triangle-alert"></use></svg>
+          <div><p class="alert-title">Vidéo sans vignette</p><p class="alert-text">Ajoutez une image pour qu’elle apparaisse dans le portfolio.</p></div>
+        </div>
+        <div class="alert alert-info">
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#info"></use></svg>
+          <div><p class="alert-title">Devis gratuit</p><p class="alert-text">Sans engagement, réponse sous 24 h ouvrées.</p></div>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <div class="card">
+          <div class="empty-state">
+            <span class="empty-state-icon"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#video"></use></svg></span>
+            <p class="empty-state-title">Aucune vidéo pour l’instant</p>
+            <p class="empty-state-text">Ajoutez votre première réalisation : elle apparaîtra dans le portfolio dès sa publication.</p>
+            <a href="#t-etats" class="btn btn-primary">Ajouter une vidéo</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="empty-state">
+            <span class="empty-state-icon"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#search"></use></svg></span>
+            <p class="empty-state-title">Aucun résultat pour « drone »</p>
+            <p class="empty-state-text">Vérifiez l’orthographe ou retirez un filtre.</p>
+            <button type="button" class="btn btn-secondary">Effacer les filtres</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <span class="spinner" role="status" aria-label="Chargement"></span>
+        <button type="button" class="btn btn-secondary" data-toast="success">Notification de succès</button>
+        <button type="button" class="btn btn-secondary" data-toast="error">Notification d’erreur</button>
+        <button type="button" class="btn btn-secondary" data-dialog-open="demo-modal">Ouvrir une modale</button>
+        <button type="button" class="btn btn-secondary" data-dialog-open="demo-drawer">Ouvrir un tiroir</button>
+      </div>
+    </section>
+
+    <!-- TABLEAU -->
+    <section class="border-t border-default py-14" aria-labelledby="t-table">
+      <h2 id="t-table" class="text-h2 font-bold">Tableau</h2>
+      <p class="mt-3 max-w-[65ch] text-secondary">Sous 768 px de large, chaque ligne devient une carte.</p>
+
+      <div class="table-wrap mt-8">
+        <table class="table table-stack">
+          <caption>Dernières demandes de devis</caption>
+          <thead>
+            <tr>
+              <th scope="col">Client</th>
+              <th scope="col">Projet</th>
+              <th scope="col" class="is-numeric">Budget</th>
+              <th scope="col">Statut</th>
+              <th scope="col" aria-sort="descending"><button type="button" class="table-sort">Date</button></th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Client" class="font-medium">Hôtel Sarakawa</td>
+              <td data-label="Projet">Couverture galas et fêtes</td>
+              <td data-label="Budget" class="is-numeric">350 000 à 700 000 FCFA</td>
+              <td data-label="Statut"><span class="badge badge-info">Nouveau</span></td>
+              <td data-label="Date">Aujourd’hui</td>
+              <td data-label=""><a href="#t-table" class="link">Ouvrir<span class="sr-only"> la demande Hôtel Sarakawa</span></a></td>
+            </tr>
+            <tr>
+              <td data-label="Client" class="font-medium">ONG Espoir Togo</td>
+              <td data-label="Projet">Film institutionnel, 3 min</td>
+              <td data-label="Budget" class="is-numeric">Sur devis</td>
+              <td data-label="Statut"><span class="badge badge-warning">Devis envoyé</span></td>
+              <td data-label="Date">Hier</td>
+              <td data-label=""><a href="#t-table" class="link">Ouvrir<span class="sr-only"> la demande ONG Espoir Togo</span></a></td>
+            </tr>
+            <tr>
+              <td data-label="Client" class="font-medium">Le Belvédère</td>
+              <td data-label="Projet">Pack 4 Reels promotion</td>
+              <td data-label="Budget" class="is-numeric">250 000 FCFA</td>
+              <td data-label="Statut"><span class="badge badge-success">Accepté</span></td>
+              <td data-label="Date">24 mai 2026</td>
+              <td data-label=""><a href="#t-table" class="link">Ouvrir<span class="sr-only"> la demande Le Belvédère</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <nav class="pagination mt-6" aria-label="Pagination des demandes">
+        <p class="pagination-info">Demandes 1 à 3 sur 12</p>
+        <ul class="pagination-list" role="list">
+          <li><a class="pagination-link" role="link" aria-disabled="true" aria-label="Page précédente"><svg class="size-4" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-left"></use></svg></a></li>
+          <li><a class="pagination-link" href="#t-table" aria-current="page">1</a></li>
+          <li><a class="pagination-link" href="#t-table">2</a></li>
+          <li><a class="pagination-link" href="#t-table">3</a></li>
+          <li><a class="pagination-link" href="#t-table" aria-label="Page suivante"><svg class="size-4" aria-hidden="true"><use href="assets/icons/sprite.svg#chevron-right"></use></svg></a></li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="border-t border-default bg-surface-soft">
+    <p class="mx-auto max-w-7xl px-5 py-8 text-small text-secondary md:px-8">
+      Page interne de référence, non indexée. Sources : src/styles/components/ et assets/js/.
+    </p>
+  </footer>
+
+  <!-- Modale de démonstration -->
+  <dialog id="demo-modal" class="modal" aria-labelledby="demo-modal-title" aria-describedby="demo-modal-desc">
+    <div class="modal-header">
+      <h2 id="demo-modal-title" class="modal-title">Supprimer cette vidéo ?</h2>
+      <button type="button" class="btn btn-icon btn-ghost btn-sm" data-dialog-close aria-label="Fermer">
+        <svg aria-hidden="true"><use href="assets/icons/sprite.svg#x"></use></svg>
+      </button>
+    </div>
+    <p class="modal-body" id="demo-modal-desc">« Aftermovie Togo Fashion Week 2026 » disparaîtra du portfolio. Cette action est définitive.</p>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost" data-dialog-close>Annuler</button>
+      <button type="button" class="btn btn-danger" data-dialog-close value="delete">Supprimer la vidéo</button>
+    </div>
+  </dialog>
+
+  <!-- Tiroir de démonstration -->
+  <dialog id="demo-drawer" class="drawer" aria-labelledby="demo-drawer-title">
+    <div class="drawer-header">
+      <h2 id="demo-drawer-title" class="text-h3 font-bold">Modifier le témoignage</h2>
+      <button type="button" class="btn btn-icon btn-ghost btn-sm" data-dialog-close aria-label="Fermer">
+        <svg aria-hidden="true"><use href="assets/icons/sprite.svg#x"></use></svg>
+      </button>
+    </div>
+    <div class="drawer-body form-stack">
+      <div class="field">
+        <label class="label" for="d-nom">Nom du client</label>
+        <input class="input" id="d-nom" type="text" value="Koffi Mensah">
+      </div>
+      <div class="field">
+        <label class="label" for="d-texte">Témoignage</label>
+        <textarea class="textarea" id="d-texte">Un service impeccable pour la promotion de notre restaurant.</textarea>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-ghost" data-dialog-close>Annuler</button>
+      <button type="button" class="btn btn-primary" data-dialog-close data-toast="success">Enregistrer</button>
+    </div>
+  </dialog>
+
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/video.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Démo : filtres
+      document.addEventListener('genesys:chipchange', function (e) {
+        document.querySelector('[data-chip-output]').textContent = 'Filtre actif : ' + e.detail.chip.textContent;
+      });
+      // Démo : notifications
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-toast]');
+        if (!b) return;
+        if (b.dataset.toast === 'error') GenesysUI.toast('La vidéo n’a pas pu être publiée. Vérifiez le lien puis réessayez.', { type: 'error' });
+        else GenesysUI.toast(b.closest('#demo-drawer') ? 'Témoignage enregistré.' : 'Vidéo publiée.', { type: 'success' });
+      });
+      // Démo : envoi simulé du formulaire
+      var form = document.getElementById('demo-form');
+      form.addEventListener('genesys:submit', function (e) {
+        e.preventDefault();
+        GenesysForms.setBusy(form, true);
+        setTimeout(function () {
+          GenesysForms.setBusy(form, false);
+          GenesysUI.toast('Demande envoyée. Nous vous répondons sous 24 h.', { type: 'success' });
+        }, 1200);
+      });
+    });
+  </script>
+</body>
+
+</html>

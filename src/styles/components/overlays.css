@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Modale, tiroir, notifications (toasts)
+   Modale et tiroir utilisent l'élément natif <dialog> : focus piégé,
+   fermeture par Échap et restitution du focus sont gérés par le navigateur.
+   ========================================================================== */
+
+@layer components {
+  /* --- Modale ----------------------------------------------------------- */
+  .modal {
+    width: min(100% - 2rem, 32rem);
+    max-height: min(100dvh - 2rem, 48rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xl);
+    background-color: var(--bg-surface);
+    color: var(--fg-primary);
+    box-shadow: var(--elev-lg);
+    overflow: auto;
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      scale var(--duration-slow) var(--ease-out),
+      overlay var(--duration-slow) allow-discrete,
+      display var(--duration-slow) allow-discrete;
+  }
+  .modal:not([open]) {
+    opacity: 0;
+    scale: 0.96;
+  }
+  @starting-style {
+    .modal[open] { opacity: 0; scale: 0.96; }
+  }
+
+  .modal::backdrop,
+  .drawer::backdrop {
+    background-color: rgb(11 31 51 / 0.55);
+    backdrop-filter: blur(2px);
+    opacity: 1;
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      overlay var(--duration-slow) allow-discrete,
+      display var(--duration-slow) allow-discrete;
+  }
+  .modal:not([open])::backdrop,
+  .drawer:not([open])::backdrop { opacity: 0; }
+  @starting-style {
+    .modal[open]::backdrop,
+    .drawer[open]::backdrop { opacity: 0; }
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 1.5rem 0;
+  }
+  .modal-title {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .modal-body {
+    padding: 1rem 1.5rem 1.5rem;
+    color: var(--fg-secondary);
+  }
+  .modal-footer {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem 1.5rem;
+  }
+  @media (max-width: 479px) {
+    .modal-footer > .btn { flex: 1 1 100%; }
+  }
+
+  /* Modale vidéo (assets/js/video.js) */
+  .modal-video {
+    width: min(100% - 2rem, 72rem);
+    max-height: none;
+    border: 0;
+    background-color: #000000;
+    overflow: visible;
+  }
+  .modal-video-frame {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  .modal-video-frame > iframe,
+  .modal-video-frame > video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .modal-video-close {
+    position: absolute;
+    top: -3.5rem;
+    right: 0;
+  }
+
+  /* --- Tiroir latéral (édition dans l'admin, filtres sur mobile) ------- */
+  .drawer {
+    width: min(100%, 28rem);
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--border-default);
+    background-color: var(--bg-surface);
+    color: var(--fg-primary);
+    box-shadow: var(--elev-lg);
+    translate: 0 0;
+    transition:
+      translate var(--duration-slow) var(--ease-out),
+      overlay var(--duration-slow) allow-discrete,
+      display var(--duration-slow) allow-discrete;
+  }
+  .drawer:not([open]) { translate: 100% 0; }
+  @starting-style {
+    .drawer[open] { translate: 100% 0; }
+  }
+  .drawer[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-default);
+  }
+  .drawer-body {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+  }
+  .drawer-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-default);
+  }
+
+  /* --- Notifications (assets/js/ui.js : GenesysUI.toast) --------------- */
+  .toast-region {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    pointer-events: none;
+  }
+  @media (min-width: 640px) {
+    .toast-region { left: auto; width: 24rem; }
+  }
+  /* La zone est un popover : elle passe dans le premier plan du navigateur
+     (top layer), au-dessus des modales et tiroirs ouverts. */
+  .toast-region[popover] {
+    inset: auto 1rem 1rem 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  @media (min-width: 640px) {
+    .toast-region[popover] { left: auto; }
+  }
+
+  .toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.875rem 0.875rem 0.875rem 1rem;
+    border: 1px solid var(--border-default);
+    border-left: 4px solid var(--toast-accent, var(--info));
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    color: var(--fg-primary);
+    box-shadow: var(--elev-lg);
+    pointer-events: auto;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out);
+  }
+  @starting-style {
+    .toast { opacity: 0; translate: 0 0.75rem; }
+  }
+  .toast.is-leaving {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+  .toast-success { --toast-accent: var(--success); }
+  .toast-error { --toast-accent: var(--danger); }
+  .toast-warning { --toast-accent: var(--warning); }
+  .toast-info { --toast-accent: var(--info); }
+
+  .toast > svg {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.125rem;
+    color: var(--toast-accent, var(--info));
+  }
+  .toast-message {
+    flex: 1;
+    font-size: var(--text-small);
+    line-height: 1.5;
+    padding-top: 0.125rem;
+  }
+  .toast-close {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-sm);
+    color: var(--fg-secondary);
+    cursor: pointer;
+  }
+  .toast-close:hover {
+    background-color: var(--bg-surface-soft);
+    color: var(--fg-primary);
+  }
+  .toast-close > svg { width: 1rem; height: 1rem; }
+}
