@@ -140,6 +140,17 @@
   }
   .avatar-stack > .avatar + .avatar { margin-left: -0.375rem; }
 
+  /* Badge de statut cliquable (bascule publié / brouillon) */
+  .badge-toggle {
+    min-height: 1.75rem;
+    border: 0;
+    cursor: pointer;
+  }
+  .badge-toggle:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   /* Le détail, quand il est dans le tiroir, s'affiche sans carte */
   .drawer > #devis-detail {
     border: 0;

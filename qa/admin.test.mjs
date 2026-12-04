@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { start } from './server.mjs';
 import { characterization } from './devis.characterization.mjs';
 import { characterization as projetsCharacterization } from './projets.characterization.mjs';
+import { liste as temoListe, ajout as temoAjout, resetData as resetTemo } from './temoignages.characterization.mjs';
 
 const server = await start(4177);
 const browser = await chromium.launch();
@@ -242,6 +243,80 @@ await test('Projets mobile : kanban défilant au clavier, sans débordement de p
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(400);
   assert.ok(await board.evaluate((e) => e.scrollLeft > 0), 'défilement au clavier');
+}, { width: 360, height: 760 });
+
+// --- Témoignages ---------------------------------------------------------
+for (const [name, fn] of temoListe) await test(`${name} (comportement d’origine conservé)`, 'admin/temoignages-liste.html', fn, { width: 1440, height: 900 });
+for (const [name, fn] of temoAjout) await test(`${name} (comportement d’origine conservé)`, 'admin/temoignages-ajouter.html', fn, { width: 1440, height: 900 });
+
+await test('Témoignages : un ajout arrive en tête, avec une notification', 'admin/temoignages-ajouter.html', async (page) => {
+  await resetTemo(page);
+  await page.fill('#name', 'Afi Koudjo');
+  await page.fill('#text', 'Superbe travail.');
+  await Promise.all([page.waitForURL(/temoignages-liste\.html$/), page.click('#form-testimonial [type="submit"]')]);
+  assert.match(await page.locator('#testimonials-table-body tr >> nth=0').textContent(), /Afi Koudjo/);
+  await page.waitForSelector('.toast-success:has-text("Témoignage ajouté : Afi Koudjo")');
+  const item = await page.evaluate(() => JSON.parse(localStorage.getItem('genesys_testimonials')).find((t) => t.name === 'Afi Koudjo'));
+  assert.equal(item.company, 'Client');
+  assert.match(item.date, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+await test('Témoignages : un texte contenant du code n’est jamais exécuté', 'admin/temoignages-liste.html', async (page) => {
+  await page.evaluate(() => {
+    const list = JSON.parse(localStorage.getItem('genesys_testimonials'));
+    list.push({ id: String(Date.now()), name: '<img src=x onerror="window.__xss=1">', company: '<b>Test</b>', text: '<script>window.__xss=2</script>', status: 'published' });
+    localStorage.setItem('genesys_testimonials', JSON.stringify(list));
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+  assert.equal(await page.evaluate(() => window.__xss), undefined);
+  assert.match(await page.locator('#testimonials-table-body tr >> nth=0').textContent(), /<img src=x/);
+  await resetTemo(page);
+});
+
+await test('Témoignages : compteurs, annulation de suppression, focus conservé après bascule', 'admin/temoignages-liste.html', async (page) => {
+  await resetTemo(page);
+  assert.deepEqual(await page.locator('[data-temoignages-filters] [data-count]').allTextContents(), ['(3)', '(2)', '(1)']);
+  await page.click('#testimonials-table-body tr:has-text("Amina Bello") [data-action="delete"]');
+  assert.match(await page.textContent('#delete-title'), /Amina Bello/);
+  await page.click('#delete-modal [value="annuler"]');
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('#testimonials-table-body tr').count(), 3);
+  const toggle = page.locator('#testimonials-table-body tr:has-text("Koffi Mensah") [data-action="toggle"]');
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.action), 'toggle');
+  assert.match(await page.evaluate(() => document.activeElement.textContent), /Publié/);
+  assert.deepEqual(await page.locator('[data-temoignages-filters] [data-count]').allTextContents(), ['(3)', '(3)', '(0)']);
+  await resetTemo(page);
+});
+
+await test('Témoignages : tiroir de modification validé, nom vide refusé', 'admin/temoignages-liste.html', async (page) => {
+  await resetTemo(page);
+  await page.click('#testimonials-table-body tr:has-text("Jean-Pierre Lawson") [data-action="edit"]');
+  await page.waitForTimeout(400);
+  await page.fill('#edit-name', '');
+  await page.click('#form-edit [type="submit"]');
+  assert.equal(await page.textContent('#edit-name-error'), 'Ce champ est obligatoire.');
+  assert.equal(await page.locator('#edit-drawer').evaluate((d) => d.open), true);
+  const item = await page.evaluate(() => JSON.parse(localStorage.getItem('genesys_testimonials')).find((t) => t.id === '1'));
+  assert.equal(item.name, 'Jean-Pierre Lawson');
+});
+
+await test('Témoignages : recherche sans résultat → état vide', 'admin/temoignages-liste.html', async (page) => {
+  await page.fill('#search-input', 'introuvable');
+  assert.equal(await page.isVisible('[data-temoignages-empty]'), true);
+  assert.equal(await page.isVisible('[data-temoignages-table]'), false);
+});
+
+await test('Témoignages mobile : liste en cartes, sans débordement', 'admin/temoignages-liste.html', async (page) => {
+  assert.equal(await noOverflow(page), true);
+  const aligned = await page.evaluate(() => { const td = document.querySelector('#testimonials-table-body tr td:first-child'); return Math.abs(td.querySelector('.font-medium').getBoundingClientRect().left - td.querySelector('.text-secondary').getBoundingClientRect().left) < 2; });
+  assert.equal(aligned, true, 'entreprise décalée sous le libellé');
+  assert.equal(await page.locator('.table-stack td >> nth=0').evaluate((td) => getComputedStyle(td).display), 'grid');
+}, { width: 360, height: 760 });
+
+await test('Ajout de témoignage mobile : sans débordement', 'admin/temoignages-ajouter.html', async (page) => {
+  assert.equal(await noOverflow(page), true);
 }, { width: 360, height: 760 });
 
 await browser.close();
