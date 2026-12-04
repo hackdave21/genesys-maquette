@@ -18,7 +18,7 @@ const check = process.argv.includes('--check');
 
 const partials = {};
 for (const f of (await readdir(partialsDir)).filter((n) => n.endsWith('.html'))) {
-  partials[f.slice(0, -5)] = (await readFile(join(partialsDir, f), 'utf8')).trim();
+  partials[f.slice(0, -5)] = (await readFile(join(partialsDir, f), 'utf8')).replace(/\r\n/g, '\n').trim();
 }
 
 async function htmlFiles(dir) {
@@ -64,10 +64,13 @@ for (const file of await htmlFiles(root)) {
   pagesWithPartials++;
   // Page courante : nom du fichier, ou <body data-nav-page="x.html"> (gabarits de démonstration)
   const page = (src.match(/<body[^>]*\sdata-nav-page="([^"]+)"/) || [])[1] || basename(file);
-  const next = src.replace(MARKER, (m, indent, name) => {
+  // Fins de ligne : on conserve celles du fichier (CRLF sous Windows avec core.autocrlf)
+  const eol = src.includes('\r\n') ? '\r\n' : '\n';
+  const nextLf = src.replace(/\r\n/g, '\n').replace(MARKER, (m, indent, name) => {
     if (!partials[name]) throw new Error(`${relative(root, file)} : partial inconnu « ${name} »`);
     return `${indent}<!-- @partial ${name} -->\n${render(name, file, indent, page)}\n${indent}<!-- @end ${name} -->`;
   });
+  const next = eol === '\n' ? nextLf : nextLf.replace(/\n/g, eol);
   if (next !== src) {
     if (check) {
       outdated++;

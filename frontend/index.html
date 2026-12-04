@@ -1,760 +1,396 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 
 <head>
+  <!-- @partial head -->
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="assets/favicon.PNG">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GENESYS - Agence de Marketing Vidéo Créatif | Lomé, Togo</title>
-  <meta name="description"
-    content="GENESYS est une agence de marketing vidéo créatif basée à Lomé, Togo. Nous créons des vidéos qui convertissent : spots publicitaires, Reels, films corporate et événementiels.">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              orange: '#FF6B2B',
-              gold: '#C5A572',
-              green: '#00A86B',
-              dark: '#0D0D0D',
-            }
-          },
-          fontFamily: {
-            jakarta: ['Plus Jakarta Sans', 'sans-serif'],
-            caveat: ['Caveat', 'cursive'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap"
-    rel="stylesheet">
-
-  <style>
-    .lucide {
-      display: inline-block;
-      vertical-align: middle;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    .hero-grid {
-      background-image: radial-gradient(rgba(255, 107, 43, 0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-
-    .card-hover {
-      transition: all 0.25s ease;
-    }
-
-    .card-hover:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 107, 43, 0.4);
-    }
-  </style>
-
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t})()</script>
+  <meta name="theme-color" content="#FBF8F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1F33" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="assets/fonts/gotham/Gotham-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/gotham/Gotham-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <!-- @end head -->
+  <title>Genesys, agence de marketing vidéo à Lomé, Togo</title>
+  <meta name="description" content="Genesys est une agence de marketing vidéo créatif basée à Lomé, Togo. Spots publicitaires, Reels, films d’entreprise et événements : des vidéos qui convertissent, avec des résultats mesurés en FCFA.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Genesys, la créativité qui convertit">
+  <meta property="og:description" content="Agence de marketing vidéo à Lomé : des vidéos regardées jusqu’au bout, des résultats mesurés en FCFA.">
+  <meta property="og:image" content="assets/brand/og-default.png">
 </head>
 
-<body class="bg-white dark:bg-[#050505] text-gray-900 dark:text-white font-jakarta antialiased pt-16">
-
-  <!-- NAV -->
-  <nav
-    class="fixed top-0 left-0 right-0 z-50 bg-white/70 dark:bg-[#050505]/70 backdrop-blur-xl backdrop-saturate-150 border-b border-gray-200/50 dark:border-[#1f1f1f]/60 shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="index.html" class="block">
-        <img src="assets/logo.PNG" alt="GENESYS"
-          class="h-7 w-auto dark:invert dark:hue-rotate-180 transition-all duration-300">
+<body>
+  <!-- @partial site-header -->
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="index.html" class="site-logo">
+        <img class="logo-light" src="assets/brand/logo-horizontal-compact.svg" alt="Genesys, accueil" width="210" height="69">
+        <img class="logo-dark" src="assets/brand/logo-horizontal-light-compact.svg" alt="Genesys, accueil" width="210" height="69">
       </a>
 
-      <!-- Desktop Nav Links -->
-      <div class="hidden md:flex items-center gap-8">
-        <a href="index.html" class="text-brand-orange dark:text-brand-orange text-sm font-bold">Accueil</a>
-        <a href="portfolio.html"
-          class="text-gray-600 dark:text-[#888] text-sm font-medium hover:text-gray-900 dark:text-white transition-colors">Portfolio</a>
-        <a href="services.html"
-          class="text-gray-600 dark:text-[#888] text-sm font-medium hover:text-gray-900 dark:text-white transition-colors">Services</a>
-        <a href="about.html"
-          class="text-gray-600 dark:text-[#888] text-sm font-medium hover:text-gray-900 dark:text-white transition-colors">À
-          propos</a>
-        <!-- <a href="contact.html" class="text-gray-600 dark:text-[#888] text-sm font-medium hover:text-gray-900 dark:text-white transition-colors">Contact</a> -->
-        <a href="login.html"
-          class="text-gray-600 dark:text-[#888] text-sm font-medium hover:text-gray-900 dark:text-white transition-colors flex items-center gap-1.5"><i
-            data-lucide="user" class="w-4 h-4"></i> Connexion</a>
-        <button onclick="toggleTheme()"
-          class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-[#1a1a1a] text-gray-600 dark:text-[#888] hover:text-brand-orange transition-colors"
-          aria-label="Toggle theme"><i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i><i data-lucide="sun"
-            class="w-4 h-4 block dark:hidden"></i></button>
-        <a href="contact.html"
-          class="bg-brand-orange text-gray-900 dark:text-white text-sm font-semibold px-5 py-2.5 rounded-md hover:bg-orange-600 transition-colors">Demander
-          un devis</a>
-      </div>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="portfolio.html" class="nav-link" data-nav="portfolio.html">Réalisations</a>
+        <a href="services.html" class="nav-link" data-nav="services.html">Offres</a>
+        <a href="about.html" class="nav-link" data-nav="about.html">À propos</a>
+        <a href="contact.html" class="nav-link" data-nav="contact.html">Contact</a>
+      </nav>
 
-      <!-- Mobile Controls (visible on mobile only) -->
-      <div class="flex md:hidden items-center gap-4">
-        <button onclick="toggleTheme()"
-          class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-[#1a1a1a] text-gray-600 dark:text-[#888] hover:text-brand-orange transition-colors"
-          aria-label="Toggle theme">
-          <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
-          <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+      <div class="site-actions">
+        <a href="login.html" class="nav-link desktop-only" data-nav="login.html">Connexion</a>
+        <button type="button" class="btn btn-icon btn-ghost" data-theme-toggle>
+          <svg class="dark:hidden" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="hidden dark:block" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
         </button>
-        <button onclick="toggleMobileMenu()"
-          class="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-[#1a1a1a] text-gray-600 dark:text-[#888] hover:text-brand-orange transition-colors"
-          aria-label="Toggle mobile menu">
-          <i id="burgerIcon" data-lucide="menu" class="w-5 h-5"></i>
+        <a href="contact.html" class="btn btn-primary desktop-only">Demander un devis</a>
+        <button type="button" class="btn btn-icon btn-ghost menu-toggle mobile-only" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-disclosure>
+          <svg class="icon-open" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+          <svg class="icon-close" aria-hidden="true"><use href="assets/icons/sprite.svg#x"></use></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu"
-      class="hidden md:hidden bg-white/95 dark:bg-[#050505]/95 backdrop-blur-md border-b border-gray-200 dark:border-[#1f1f1f] px-6 py-6 transition-all duration-300">
-      <div class="flex flex-col gap-4">
-        <a href="index.html" class="text-brand-orange dark:text-brand-orange text-base font-bold">Accueil</a>
-        <a href="portfolio.html"
-          class="text-gray-600 dark:text-[#888] text-base font-medium hover:text-gray-900 dark:text-white transition-colors">Portfolio</a>
-        <a href="services.html"
-          class="text-gray-600 dark:text-[#888] text-base font-medium hover:text-gray-900 dark:text-white transition-colors">Services</a>
-        <a href="about.html"
-          class="text-gray-600 dark:text-[#888] text-base font-medium hover:text-gray-900 dark:text-white transition-colors">À
-          propos</a>
-        <!-- <a href="contact.html" class="text-gray-600 dark:text-[#888] text-base font-medium hover:text-gray-900 dark:text-white transition-colors">Contact</a> -->
-        <a href="login.html"
-          class="text-gray-600 dark:text-[#888] text-base font-medium hover:text-gray-900 dark:text-white transition-colors flex items-center gap-1.5"><i
-            data-lucide="user" class="w-4.5 h-4.5"></i> Connexion</a>
-        <div class="border-t border-gray-200 dark:border-[#1f1f1f] pt-4 mt-2">
-          <a href="contact.html"
-            class="block text-center bg-brand-orange text-gray-900 dark:text-white text-sm font-semibold py-3 rounded-md hover:bg-orange-600 transition-colors">Demander
-            un devis</a>
+    <nav id="site-menu" class="site-menu" aria-label="Menu" hidden>
+      <div class="site-menu-links">
+        <a href="index.html" class="site-menu-link" data-nav="index.html" aria-current="page">Accueil <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="portfolio.html" class="site-menu-link" data-nav="portfolio.html">Réalisations <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="services.html" class="site-menu-link" data-nav="services.html">Offres <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="about.html" class="site-menu-link" data-nav="about.html">À propos <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+        <a href="contact.html" class="site-menu-link" data-nav="contact.html">Contact <svg aria-hidden="true"><use href="assets/icons/sprite.svg#arrow-up-right"></use></svg></a>
+      </div>
+      <div class="site-menu-footer">
+        <a href="contact.html" class="btn btn-primary btn-lg">Demander un devis</a>
+        <a href="login.html" class="btn btn-secondary" data-nav="login.html">
+          <svg aria-hidden="true"><use href="assets/icons/sprite.svg#user"></use></svg>
+          <span>Espace client</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+  <!-- @end site-header -->
+
+  <main id="contenu">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="titre-hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="titre-hero" class="hero-title text-display font-bold">
+            Nous créons les vidéos que les gens regardent jusqu’au bout, et qui font sonner votre caisse.
+          </h1>
+          <p class="hero-lead text-lead text-secondary">
+            Marketing vidéo créatif à Lomé. Des résultats mesurés en FCFA, une créativité de niveau international au
+            service de toutes les entreprises.
+          </p>
+          <div class="hero-actions">
+            <a href="contact.html" class="btn btn-primary btn-lg">Demander un devis</a>
+            <a href="portfolio.html" class="btn btn-secondary btn-lg">Voir nos réalisations</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dd>25+</dd><dt>projets livrés</dt></div>
+            <div><dd>450K+</dd><dt>vues générées</dt></div>
+            <div><dd>18+</dd><dt>clients satisfaits</dt></div>
+          </dl>
+        </div>
+
+        <figure class="hero-media">
+          <div class="hero-frame">
+            <svg class="hero-arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="arc-soft" d="M3 86 C 28 106, 90 102, 98 60 C 103 32, 88 9, 64 2" />
+              <path class="arc-main" pathLength="1" d="M3 86 C 28 106, 90 102, 98 60 C 103 32, 88 9, 64 2" />
+            </svg>
+            <div class="media media-rounded media-placeholder">
+              <a href="portfolio.html" class="play-button play-button-lg" aria-label="Voir nos réalisations en vidéo">
+                <svg aria-hidden="true"><use href="assets/icons/sprite.svg#play"></use></svg>
+              </a>
+              <span class="media-duration">2:14</span>
+            </div>
+          </div>
+          <figcaption class="hero-caption">
+            <span>Showreel 2026</span>
+            <span>Spots, Reels, films d’entreprise, événements</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- RÉALISATIONS -->
+    <section class="section section-soft" aria-labelledby="titre-realisations">
+      <div class="container">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
+          <div class="grid max-w-2xl gap-3">
+            <h2 id="titre-realisations" class="text-h2 font-bold">Nos réalisations récentes</h2>
+            <p class="text-secondary">Chaque vidéo a un objectif chiffré. Voici ce qu’elles ont rapporté à nos clients.</p>
+          </div>
+          <a href="portfolio.html" class="link">Voir toutes les réalisations</a>
+        </div>
+
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+          <li>
+            <article class="card card-link h-full">
+              <div class="media media-placeholder">
+                <span class="badge badge-brand media-tag">Spot publicitaire</span>
+                <span class="media-duration">0:45</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title"><a href="portfolio.html" class="card-link-target">Ecobank Togo</a></h3>
+                <p class="card-meta">Corporate, finance, 2025</p>
+                <div class="card-footer">
+                  <span class="badge badge-success"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#trending-up"></use></svg> +40 % de leads après diffusion</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card card-link h-full">
+              <div class="media media-placeholder" data-tone="orange">
+                <span class="badge badge-brand media-tag">Reels et TikTok</span>
+                <span class="media-duration">0:30</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title"><a href="portfolio.html" class="card-link-target">Restaurant Le Belvédère</a></h3>
+                <p class="card-meta">Hôtellerie et restauration, 2026</p>
+                <div class="card-footer">
+                  <span class="badge badge-success"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#trending-up"></use></svg> 850K vues sur TikTok</span>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card card-link h-full">
+              <div class="media media-placeholder" data-tone="ivoire">
+                <span class="badge badge-brand media-tag">Événement</span>
+                <span class="media-duration">3:20</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title"><a href="portfolio.html" class="card-link-target">Mariage de Kokou et Afi</a></h3>
+                <p class="card-meta">Événementiel, Lomé, 2025</p>
+                <div class="card-footer">
+                  <span class="badge badge-info"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#video"></use></svg> Film cinématique en 4K</span>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OFFRES -->
+    <section class="section" aria-labelledby="titre-offres">
+      <div class="container">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4 md:mb-14">
+          <div class="grid max-w-2xl gap-3">
+            <h2 id="titre-offres" class="text-h2 font-bold">Des offres qui s’adaptent à votre budget</h2>
+            <p class="text-secondary">Un accompagnement mensuel pour publier régulièrement, ou une formule à risque partagé.</p>
+          </div>
+          <a href="services.html" class="link">Comparer toutes les offres</a>
+        </div>
+
+        <ul class="grid gap-6 md:grid-cols-2 xl:grid-cols-4" role="list">
+          <li>
+            <article class="card card-pack h-full">
+              <span class="badge self-start">Pack Bronze</span>
+              <h3 class="card-title">Starter visibilité</h3>
+              <p class="pack-price">250 000 FCFA <small>/ mois</small></p>
+              <ul class="pack-features" role="list">
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> 4 vidéos par mois</li>
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> 12 publications sur 2 plateformes</li>
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> Stratégie mensuelle</li>
+              </ul>
+              <p class="card-meta mt-auto">Engagement de 3 mois minimum</p>
+              <a href="contact.html?pack=bronze" class="btn btn-secondary btn-block">Choisir ce pack<span class="sr-only"> : Starter visibilité</span></a>
+            </article>
+          </li>
+          <li>
+            <article class="card card-pack is-featured h-full">
+              <span class="badge badge-highlight self-start">Pack Silver, le plus choisi</span>
+              <h3 class="card-title">Croissance</h3>
+              <p class="pack-price">500 000 FCFA <small>/ mois</small></p>
+              <ul class="pack-features" role="list">
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> 8 vidéos par mois</li>
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> 24 publications sur 4 plateformes</li>
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> Gestion de communauté</li>
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> Rapport de retour sur investissement</li>
+              </ul>
+              <p class="card-meta mt-auto">Engagement de 6 mois minimum</p>
+              <a href="contact.html?pack=silver" class="btn btn-primary btn-block">Choisir ce pack<span class="sr-only"> : Croissance</span></a>
+            </article>
+          </li>
+          <li>
+            <article class="card card-pack h-full">
+              <span class="badge self-start">Pack Gold</span>
+              <h3 class="card-title">Leadership</h3>
+              <p class="pack-price">900 000 FCFA <small>/ mois</small></p>
+              <ul class="pack-features" role="list">
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> 16 vidéos par mois</li>
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> 48 publications sur 7 plateformes</li>
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> Référencement YouTube</li>
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> Publicités sponsorisées incluses</li>
+              </ul>
+              <p class="card-meta mt-auto">Engagement de 12 mois minimum</p>
+              <a href="contact.html?pack=gold" class="btn btn-secondary btn-block">Choisir ce pack<span class="sr-only"> : Leadership</span></a>
+            </article>
+          </li>
+          <li>
+            <article class="card card-pack h-full">
+              <span class="badge badge-brand self-start">Pack Performance, notre signature</span>
+              <h3 class="card-title">Risque partagé</h3>
+              <p class="pack-price">150 000 FCFA <small>de dépôt</small></p>
+              <ul class="pack-features" role="list">
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> Dépôt minimal, puis 10 % du chiffre d’affaires généré</li>
+                <li><svg aria-hidden="true"><use href="assets/icons/sprite.svg#check"></use></svg> Nous partageons le risque et les résultats</li>
+              </ul>
+              <p class="card-meta mt-auto">10 % du chiffre d’affaires additionnel, sur 6 mois</p>
+              <a href="contact.html?pack=performance" class="btn btn-secondary btn-block">Choisir ce pack<span class="sr-only"> : Risque partagé</span></a>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MÉTHODE -->
+    <section class="section section-soft" aria-labelledby="titre-methode">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="titre-methode" class="text-h2 font-bold">Notre méthode, du brief aux ventes</h2>
+          <p class="text-secondary">De la première discussion à la mesure des ventes, chaque campagne suit les mêmes quatre étapes.</p>
+        </div>
+        <ol class="steps" role="list">
+          <li class="step">
+            <h3 class="step-title">Brief créatif</h3>
+            <p class="step-text">Nous comprenons votre activité, vos objectifs et votre public pour poser des bases stratégiques solides.</p>
+          </li>
+          <li class="step">
+            <h3 class="step-title">Concept et script</h3>
+            <p class="step-text">Nous écrivons une histoire captivante et persuasive, sur mesure, pour engager et convertir vos prospects.</p>
+          </li>
+          <li class="step">
+            <h3 class="step-title">Production</h3>
+            <p class="step-text">Tournage professionnel en 4K avec un équipement haut de gamme, montage cinématique et étalonnage.</p>
+          </li>
+          <li class="step">
+            <h3 class="step-title">Résultats</h3>
+            <p class="step-text">Nous mesurons l’impact de vos vidéos sur votre chiffre d’affaires : vues, contacts et ventes, en FCFA.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TÉMOIGNAGE -->
+    <section class="section" aria-labelledby="titre-temoignage">
+      <div class="container">
+        <h2 id="titre-temoignage" class="text-h2 font-bold">Ce qu’en disent nos clients</h2>
+        <figure class="card quote quote-featured mt-10 max-w-3xl md:p-10">
+          <div class="rating" role="img" aria-label="Note : 5 sur 5">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#star"></use></svg>
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#star"></use></svg>
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#star"></use></svg>
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#star"></use></svg>
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#star"></use></svg>
+          </div>
+          <blockquote>
+            <p>« Le travail que l’équipe Genesys a effectué pour la communication de mon restaurant est, comme on le dit,
+            presque parfait ! Nous avons remarqué une différence considérable en moins d’un trimestre, aussi bien sur
+            notre chiffre d’affaires que sur notre notoriété. Nous qui avions du mal à gérer toute la partie réseaux
+            sociaux, nous sommes aujourd’hui pleinement satisfaits des résultats obtenus. Je recommande fortement leurs
+            services ! Au plaisir de collaborer à nouveau avec vous. »</p>
+          </blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">B</span>
+            <span><span class="block font-bold">Bérénice</span><span class="block text-small text-secondary">Gérante de Passion Event Restaurant</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- APPEL À L'ACTION -->
+    <section class="pb-16 md:pb-24" aria-labelledby="titre-cta">
+      <div class="container">
+        <div class="rounded-xl bg-inverse p-8 text-on-inverse md:p-14">
+          <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div class="grid max-w-2xl gap-3">
+              <h2 id="titre-cta" class="text-h2 font-bold">Prêt à créer des vidéos qui convertissent vraiment ?</h2>
+              <p class="text-lead">Devis gratuit et sans engagement, réponse sous 24 h.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="contact.html" class="btn btn-primary btn-lg">Demander un devis</a>
+              <a href="https://wa.me/22893791188" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="assets/icons/sprite.svg#whatsapp"></use></svg>
+                <span>Écrire sur WhatsApp</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </nav>
-  <!-- HERO -->
-  <section
-    class="hero-grid min-h-[90vh] flex items-center relative overflow-hidden border-b border-gray-200 dark:border-[#1a1a1a]">
-    <div
-      class="absolute inset-0 bg-gradient-to-b from-white dark:from-[#050505] via-transparent to-white dark:to-[#050505] pointer-events-none">
-    </div>
-    <div
-      class="max-w-7xl mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+    </section>
+  </main>
+
+  <!-- @partial site-footer -->
+  <footer class="site-footer">
+    <div class="container site-footer-grid">
       <div>
-
-        <h1 class="font-jakarta text-5xl xl:text-6xl font-bold leading-[1.1] text-gray-900 dark:text-white mb-6">
-          Nous créons les vidéos que les gens regardent<br>jusqu'au bout<br>
-          <span class="text-brand-orange">et qui font sonner votre caisse.</span>
-        </h1>
-
-        <p class="text-lg text-gray-600 dark:text-[#777] leading-relaxed mb-10 max-w-xl">
-          Marketing vidéo créatif. Résultats mesurables en FCFA. La créativité internationale au service de tous.
-        </p>
-
-        <div class="flex gap-4">
-          <a href="portfolio.html"
-            class="bg-brand-orange text-gray-900 dark:text-white font-bold px-8 py-4 rounded-lg hover:bg-orange-600 transition-colors flex items-center gap-2">
-            Voir notre travail
+        <a href="index.html" class="site-logo">
+          <img src="assets/brand/logo-horizontal-light.svg" alt="Genesys, la créativité qui convertit" width="194" height="64" class="h-16 w-auto">
+        </a>
+        <p class="site-footer-tagline">Nous ne vendons pas des vidéos. Nous vendons des résultats. La vidéo n’est que notre arme.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/genesyshousestudio" class="social-link" target="_blank" rel="noopener" aria-label="Genesys sur Instagram">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#instagram"></use></svg>
           </a>
-          <a href="contact.html"
-            class="bg-transparent border border-gray-300 dark:border-[#333] text-gray-900 dark:text-white font-medium px-8 py-4 rounded-lg hover:border-gray-400 dark:hover:border-[#555] transition-colors flex items-center gap-2">
-            Demander un devis
+          <a href="https://www.tiktok.com/@genesyshouse" class="social-link" target="_blank" rel="noopener" aria-label="Genesys sur TikTok">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#tiktok"></use></svg>
+          </a>
+          <a href="https://wa.me/22893791188" class="social-link" target="_blank" rel="noopener" aria-label="Écrire à Genesys sur WhatsApp">
+            <svg aria-hidden="true"><use href="assets/icons/sprite.svg#whatsapp"></use></svg>
           </a>
         </div>
       </div>
 
-      <div class="flex flex-col gap-4">
-        <!-- VIDEO PLAYER MOCK -->
-        <div
-          class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-2xl overflow-hidden">
-          <div
-            class="bg-gradient-to-br from-orange-50 dark:from-[#1a0800] to-white dark:to-[#0d0d0d] h-64 flex items-center justify-center relative">
-            <button
-              class="w-16 h-16 bg-brand-orange rounded-full flex items-center justify-center hover:scale-105 transition-transform shadow-2xl shadow-orange-900/50">
-              <i data-lucide="play" class="w-6 h-6 text-gray-900 dark:text-white fill-current ml-1"></i>
-            </button>
-            <span
-              class="absolute bottom-4 left-5 text-xs text-gray-500 dark:text-[#555] tracking-widest uppercase">Showreel
-              2026 — 2 min</span>
-            <span
-              class="absolute top-4 right-4 bg-gray-50 dark:bg-white/80 dark:bg-[#0d0d0d]/80 backdrop-blur rounded px-2 py-1 text-xs text-gray-600 dark:text-[#888]">2:14</span>
-          </div>
-        </div>
+      <nav aria-label="Pied de page">
+        <p class="site-footer-title">Navigation</p>
+        <ul class="site-footer-list" role="list">
+          <li><a href="portfolio.html" class="site-footer-link">Réalisations</a></li>
+          <li><a href="services.html" class="site-footer-link">Offres et tarifs</a></li>
+          <li><a href="about.html" class="site-footer-link">À propos</a></li>
+          <li><a href="contact.html" class="site-footer-link">Contact</a></li>
+        </ul>
+      </nav>
 
-        <!-- STATS -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div
-            class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl p-4 card-hover">
-            <div class="font-jakarta text-3xl font-bold text-brand-orange mb-1">25+</div>
-            <div class="text-xs text-gray-500 dark:text-[#666]">Projets livrés</div>
-          </div>
-          <div
-            class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl p-4 card-hover">
-            <div class="font-jakarta text-3xl font-bold text-brand-orange mb-1">450K+</div>
-            <div class="text-xs text-gray-500 dark:text-[#666]">Vues générées</div>
-          </div>
-          <div
-            class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl p-4 card-hover">
-            <div class="font-jakarta text-3xl font-bold text-brand-orange mb-1">18+</div>
-            <div class="text-xs text-gray-500 dark:text-[#666]">Clients satisfaits</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PORTFOLIO SECTION -->
-  <section class="py-24 border-b border-gray-200 dark:border-[#1a1a1a]">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="flex items-end justify-between mb-12">
-        <div>
-          <p class="text-xs text-brand-orange tracking-widest uppercase font-semibold mb-3">Portfolio</p>
-          <h2 class="font-jakarta text-4xl font-bold text-gray-900 dark:text-white">Notre travail récent</h2>
-        </div>
-        <a href="portfolio.html"
-          class="text-sm text-gray-500 dark:text-[#555] hover:text-brand-orange flex items-center gap-1 transition-colors">
-          Voir tout <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- CARD 1 -->
-        <div
-          class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl overflow-hidden card-hover cursor-pointer group">
-          <div
-            class="h-52 bg-gradient-to-br from-orange-50 dark:from-[#1a0a00] to-white dark:to-[#0d0d0d] flex items-center justify-center relative">
-            <button
-              class="w-12 h-12 bg-brand-orange/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
-              <i data-lucide="play" class="w-5 h-5 text-gray-900 dark:text-white fill-current ml-0.5"></i>
-            </button>
-            <i data-lucide="clapperboard"
-              class="w-10 h-10 text-brand-orange/30 absolute group-hover:opacity-0 transition-opacity"></i>
-            <span
-              class="absolute top-3 left-3 bg-brand-orange/15 border border-brand-orange/30 rounded px-2 py-1 text-[10px] text-brand-orange font-semibold">Spot
-              publicitaire</span>
-            <span
-              class="absolute bottom-3 right-3 bg-gray-50 dark:bg-white/80 dark:bg-[#0d0d0d]/80 rounded px-2 py-1 text-[10px] text-gray-600 dark:text-[#888]">0:45</span>
-          </div>
-          <div class="p-5">
-            <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-1">Ecobank Togo</h3>
-            <p class="text-xs text-gray-500 dark:text-[#555] mb-3">Corporate · Finance · 2025</p>
-            <div
-              class="inline-flex items-center gap-1 bg-brand-green/10 border border-brand-green/25 rounded px-2.5 py-1 text-[10px] text-brand-green font-semibold">
-              <i data-lucide="trending-up" class="w-3 h-3"></i> +40% leads post-diffusion
-            </div>
-          </div>
-        </div>
-
-        <!-- CARD 2 -->
-        <div
-          class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl overflow-hidden card-hover cursor-pointer group">
-          <div
-            class="h-52 bg-gradient-to-br from-green-50 dark:from-[#001a0d] to-white dark:to-[#0d0d0d] flex items-center justify-center relative">
-            <button
-              class="w-12 h-12 bg-brand-orange/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
-              <i data-lucide="play" class="w-5 h-5 text-gray-900 dark:text-white fill-current ml-0.5"></i>
-            </button>
-            <i data-lucide="smartphone"
-              class="w-10 h-10 text-brand-green/30 absolute group-hover:opacity-0 transition-opacity"></i>
-            <span
-              class="absolute top-3 left-3 bg-brand-green/15 border border-brand-green/30 rounded px-2 py-1 text-[10px] text-brand-green font-semibold">Reels
-              / TikTok</span>
-            <span
-              class="absolute bottom-3 right-3 bg-gray-50 dark:bg-white/80 dark:bg-[#0d0d0d]/80 rounded px-2 py-1 text-[10px] text-gray-600 dark:text-[#888]">0:30</span>
-          </div>
-          <div class="p-5">
-            <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-1">Restaurant Le Belvédère</h3>
-            <p class="text-xs text-gray-500 dark:text-[#555] mb-3">Hospitalité · 2026</p>
-            <div
-              class="inline-flex items-center gap-1 bg-brand-green/10 border border-brand-green/25 rounded px-2.5 py-1 text-[10px] text-brand-green font-semibold">
-              <i data-lucide="trending-up" class="w-3 h-3"></i> 850K vues TikTok
-            </div>
-          </div>
-        </div>
-
-        <!-- CARD 3 -->
-        <div
-          class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl overflow-hidden card-hover cursor-pointer group">
-          <div
-            class="h-52 bg-gradient-to-br from-purple-50 dark:from-[#0a0a1a] to-white dark:to-[#0d0d0d] flex items-center justify-center relative">
-            <button
-              class="w-12 h-12 bg-brand-orange/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
-              <i data-lucide="play" class="w-5 h-5 text-gray-900 dark:text-white fill-current ml-0.5"></i>
-            </button>
-            <i data-lucide="video"
-              class="w-10 h-10 text-purple-500/30 absolute group-hover:opacity-0 transition-opacity"></i>
-            <span
-              class="absolute top-3 left-3 bg-purple-500/15 border border-purple-500/30 rounded px-2 py-1 text-[10px] text-purple-400 font-semibold">Événement</span>
-            <span
-              class="absolute bottom-3 right-3 bg-gray-50 dark:bg-white/80 dark:bg-[#0d0d0d]/80 rounded px-2 py-1 text-[10px] text-gray-600 dark:text-[#888]">3:20</span>
-          </div>
-          <div class="p-5">
-            <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-1">Mariage Kokou & Afi</h3>
-            <p class="text-xs text-gray-500 dark:text-[#555] mb-3">Événementiel · Lomé 2025</p>
-            <div
-              class="inline-flex items-center gap-1 bg-purple-500/10 border border-purple-500/25 rounded px-2.5 py-1 text-[10px] text-purple-400 font-semibold">
-              <i data-lucide="video" class="w-3 h-3"></i> Film cinématique 4K
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES SECTION -->
-  <section class="py-24 border-b border-gray-200 dark:border-[#1a1a1a]">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="flex items-end justify-between mb-12">
-        <div>
-          <p class="text-2xl text-brand-orange tracking-widest uppercase font-bold mb-3">Nos offres</p>
-          <h2 class="font-jakarta text-4xl font-bold text-gray-900 dark:text-white">Des services qui s'adaptent<br>à
-            votre budget</h2>
-        </div>
-        <a href="services.html"
-          class="text-sm text-gray-500 dark:text-[#555] hover:text-brand-orange flex items-center gap-1 transition-colors">
-          Voir tous les packs <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- BRONZE -->
-        <div
-          class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl p-6 card-hover hover:border-[#CD7F32]/40 flex flex-col">
-          <div class="flex items-center gap-2 mb-5">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#CD7F32]"></span>
-            <p class="text-[10px] text-[#CD7F32] uppercase tracking-widest font-bold">Pack BRONZE</p>
-          </div>
-          <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Starter visibilité</h3>
-          <p class="text-sm text-gray-500 dark:text-[#666] leading-relaxed mb-4 flex-1">4 vidéos/mois · 12 publications
-            · 2 plateformes · Stratégie mensuelle</p>
-          <div>
-            <p class="text-lg font-extrabold text-brand-orange">250 000 FCFA<span
-                class="text-xs font-normal text-gray-400 dark:text-[#555]">/mois</span></p>
-            <p class="text-[10px] text-gray-400 dark:text-[#555] mt-0.5">Engagement 3 mois min.</p>
-          </div>
-        </div>
-
-        <!-- SILVER -->
-        <div
-          class="bg-gray-50 dark:bg-[#0d0d0d] border border-brand-gold rounded-xl p-6 card-hover relative flex flex-col">
-          <div class="absolute top-4 right-4 bg-brand-gold text-[#0d0d0d] text-[10px] font-bold px-2 py-1 rounded">
-            <i data-lucide="star" class="w-2.5 h-2.5 fill-current inline mr-0.5"></i> Populaire
-          </div>
-          <div class="flex items-center gap-2 mb-5">
-            <span class="w-2.5 h-2.5 rounded-full bg-gray-400"></span>
-            <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Pack SILVER</p>
-          </div>
-          <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Croissance</h3>
-          <p class="text-sm text-gray-500 dark:text-[#666] leading-relaxed mb-4 flex-1">8 vidéos/mois · 24 publications
-            · CM · 4 plateformes · Reporting ROI</p>
-          <div>
-            <p class="text-lg font-extrabold text-brand-orange">500 000 FCFA<span
-                class="text-xs font-normal text-gray-400 dark:text-[#555]">/mois</span></p>
-            <p class="text-[10px] text-gray-400 dark:text-[#555] mt-0.5">Engagement 6 mois min.</p>
-          </div>
-        </div>
-
-        <!-- GOLD -->
-        <div
-          class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-xl p-6 card-hover flex flex-col">
-          <div class="flex items-center gap-2 mb-5">
-            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
-            <p class="text-[10px] text-yellow-500 dark:text-yellow-400 uppercase tracking-widest font-bold">Pack GOLD
-            </p>
-          </div>
-          <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Leadership</h3>
-          <p class="text-sm text-gray-500 dark:text-[#666] leading-relaxed mb-4 flex-1">16 vidéos/mois · 48 publications
-            · 7 plateformes · YouTube SEO · Ads inclus</p>
-          <div>
-            <p class="text-lg font-extrabold text-brand-orange">900 000 FCFA<span
-                class="text-xs font-normal text-gray-400 dark:text-[#555]">/mois</span></p>
-            <p class="text-[10px] text-gray-400 dark:text-[#555] mt-0.5">Engagement 12 mois min.</p>
-          </div>
-        </div>
-
-        <!-- PERFORMANCE -->
-        <div
-          class="bg-gradient-to-br from-orange-50 dark:from-[#1a0800] to-white dark:to-[#0d0d0d] border border-brand-orange/40 rounded-xl p-6 card-hover relative flex flex-col">
-          <div class="absolute top-4 right-4 bg-brand-orange text-white text-[10px] font-bold px-2 py-1 rounded">
-            Signature</div>
-          <div class="flex items-center gap-2 mb-5">
-            <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
-            <p class="text-[10px] text-brand-orange uppercase tracking-widest font-bold">Pack PERFORMANCE</p>
-          </div>
-          <h3 class="text-base font-semibold text-gray-900 dark:text-white mb-2">Risque partagé</h3>
-          <p class="text-sm text-gray-500 dark:text-[#666] leading-relaxed mb-4 flex-1">Dépôt minimal + 10% du CA
-            généré. On partage le risque ET les fruits.</p>
-          <div>
-            <p class="text-lg font-extrabold text-brand-orange">150 000 FCFA<span
-                class="text-xs font-normal text-gray-400 dark:text-[#555]"> dépôt</span></p>
-            <p class="text-[10px] text-gray-400 dark:text-[#555] mt-0.5">+ 10% CA additionnel / 6 mois</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- METHODOLOGY SECTION -->
-  <section class="py-24 border-b border-gray-200 dark:border-[#1a1a1a] relative overflow-hidden">
-    <!-- Ambient glow background elements -->
-    <div class="absolute top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-brand-orange/5 dark:bg-brand-orange/[0.01] rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-0 right-10 w-80 h-80 bg-brand-gold/5 dark:bg-brand-gold/[0.01] rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-      <div class="text-center max-w-2xl mx-auto mb-20">
-        <p class="text-xs text-brand-orange tracking-widest uppercase font-semibold mb-3">Notre Processus</p>
-        <h2 class="font-jakarta text-4xl font-bold text-gray-900 dark:text-white mb-4">Notre méthodologie</h2>
-        <p class="text-sm text-gray-500 dark:text-[#666] leading-relaxed">
-          De la première discussion à la mesure des ventes, nous suivons une méthode rigoureuse pour garantir le succès de vos campagnes.
-        </p>
-      </div>
-
-      <!-- Steps Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-        <!-- Connecting Line for Desktop (lg and up) -->
-        <div class="hidden lg:block absolute top-1/3 left-8 right-8 h-[1px] bg-gradient-to-r from-brand-orange/20 via-brand-gold/20 to-brand-orange/20 pointer-events-none z-0"></div>
-
-        <!-- Step 1 -->
-        <div class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1a1a1a] hover:border-brand-orange/30 dark:hover:border-brand-orange/30 rounded-2xl p-6 relative group transition-all duration-300 hover:-translate-y-1 z-10 flex flex-col justify-between h-full">
-          <div>
-            <div class="flex justify-between items-start mb-6">
-              <div class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center text-brand-orange">
-                <i data-lucide="users" class="w-6 h-6"></i>
-              </div>
-              <span class="font-jakarta text-4xl font-black text-brand-orange/10 group-hover:text-brand-orange/20 transition-colors">01</span>
-            </div>
-            <h3 class="font-jakarta text-lg font-bold text-gray-900 dark:text-white mb-2">Brief créatif</h3>
-            <p class="text-sm text-gray-500 dark:text-[#666] leading-relaxed">On comprend votre business, vos objectifs et votre audience pour poser des bases stratégiques solides.</p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-gray-100 dark:border-[#161616] text-[10px] uppercase font-bold tracking-wider text-brand-orange">Étape 1</div>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1a1a1a] hover:border-brand-orange/30 dark:hover:border-brand-orange/30 rounded-2xl p-6 relative group transition-all duration-300 hover:-translate-y-1 z-10 flex flex-col justify-between h-full">
-          <div>
-            <div class="flex justify-between items-start mb-6">
-              <div class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center text-brand-orange">
-                <i data-lucide="clapperboard" class="w-6 h-6"></i>
-              </div>
-              <span class="font-jakarta text-4xl font-black text-brand-orange/10 group-hover:text-brand-orange/20 transition-colors">02</span>
-            </div>
-            <h3 class="font-jakarta text-lg font-bold text-gray-900 dark:text-white mb-2">Concept & Script</h3>
-            <p class="text-sm text-gray-500 dark:text-[#666] leading-relaxed">On crée une histoire captivante et persuasive, rédigée sur-mesure pour engager et convertir vos prospects.</p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-gray-100 dark:border-[#161616] text-[10px] uppercase font-bold tracking-wider text-brand-orange">Étape 2</div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1a1a1a] hover:border-brand-orange/30 dark:hover:border-brand-orange/30 rounded-2xl p-6 relative group transition-all duration-300 hover:-translate-y-1 z-10 flex flex-col justify-between h-full">
-          <div>
-            <div class="flex justify-between items-start mb-6">
-              <div class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center text-brand-orange">
-                <i data-lucide="video" class="w-6 h-6"></i>
-              </div>
-              <span class="font-jakarta text-4xl font-black text-brand-orange/10 group-hover:text-brand-orange/20 transition-colors">03</span>
-            </div>
-            <h3 class="font-jakarta text-lg font-bold text-gray-900 dark:text-white mb-2">Production</h3>
-            <p class="text-sm text-gray-500 dark:text-[#666] leading-relaxed">Tournage professionnel en qualité 4K avec équipement haut de gamme, montage cinématique et étalonnage.</p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-gray-100 dark:border-[#161616] text-[10px] uppercase font-bold tracking-wider text-brand-orange">Étape 3</div>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1a1a1a] hover:border-brand-orange/30 dark:hover:border-brand-orange/30 rounded-2xl p-6 relative group transition-all duration-300 hover:-translate-y-1 z-10 flex flex-col justify-between h-full">
-          <div>
-            <div class="flex justify-between items-start mb-6">
-              <div class="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center text-brand-orange">
-                <i data-lucide="trending-up" class="w-6 h-6"></i>
-              </div>
-              <span class="font-jakarta text-4xl font-black text-brand-orange/10 group-hover:text-brand-orange/20 transition-colors">04</span>
-            </div>
-            <h3 class="font-jakarta text-lg font-bold text-gray-900 dark:text-white mb-2">Résultats</h3>
-            <p class="text-sm text-gray-500 dark:text-[#666] leading-relaxed">On mesure précisément l'impact de vos vidéos sur votre chiffre d'affaires : vues, leads, ventes — en FCFA.</p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-gray-100 dark:border-[#161616] text-[10px] uppercase font-bold tracking-wider text-brand-orange">Étape 4</div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- TESTIMONIALS SECTION -->
-  <section class="py-24 border-b border-gray-200 dark:border-[#1a1a1a]">
-    <div class="max-w-7xl mx-auto px-6">
-      <p class="text-xs text-brand-orange tracking-widest uppercase font-semibold mb-3">Témoignages</p>
-      <h2 class="font-jakarta text-4xl font-bold text-gray-900 dark:text-white mb-12">Ce que disent nos clients</h2>
-
-      <div class="max-w-xl mx-auto">
-        <div class="relative group">
-          <!-- Ambient glow -->
-          <div
-            class="absolute -inset-0.5 bg-gradient-to-r from-brand-orange/20 to-orange-500/20 rounded-2xl blur-md opacity-75 group-hover:opacity-100 transition duration-300">
-          </div>
-          <div
-            class="relative bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#1f1f1f] rounded-2xl p-6 md:p-8 card-hover shadow-lg">
-            <!-- Rating & Quote Icon Header -->
-            <div class="flex items-center justify-between mb-5">
-              <i data-lucide="quote" class="w-6 h-6 text-brand-orange/40"></i>
-              <div class="flex gap-0.5">
-                <i data-lucide="star" class="w-3.5 h-3.5 text-brand-gold fill-current"></i>
-                <i data-lucide="star" class="w-3.5 h-3.5 text-brand-gold fill-current"></i>
-                <i data-lucide="star" class="w-3.5 h-3.5 text-brand-gold fill-current"></i>
-                <i data-lucide="star" class="w-3.5 h-3.5 text-brand-gold fill-current"></i>
-                <i data-lucide="star" class="w-3.5 h-3.5 text-brand-gold fill-current"></i>
-              </div>
-            </div>
-
-            <p
-              class="font-jakarta text-sm md:text-[15px] text-gray-600 dark:text-[#b3b3b3] leading-relaxed mb-6 italic">
-              « Le travail que l’équipe Genesys a effectué pour la communication de mon restaurant est, comme on le dit,
-              presque parfait ! Nous avons remarqué une différence considérable en moins d’un trimestre, aussi bien sur
-              notre chiffre d’affaires que sur notre notoriété. Nous qui avions du mal à gérer toute la partie réseaux
-              sociaux, nous sommes aujourd’hui pleinement satisfaits des résultats obtenus. Je recommande fortement
-              leurs services ! Au plaisir de collaborer à nouveau avec vous. »
-            </p>
-
-            <!-- Profile Footer -->
-            <div class="flex items-center gap-3 border-t border-gray-200/50 dark:border-[#1f1f1f]/80 pt-4">
-              <div
-                class="w-10 h-10 bg-orange-50 dark:bg-[#1a0800] border border-brand-orange/20 rounded-full flex items-center justify-center text-sm font-extrabold text-brand-orange flex-shrink-0">
-                B</div>
-              <div>
-                <p class="font-jakarta text-sm font-bold text-gray-900 dark:text-white">BERENICE</p>
-                <p class="font-jakarta text-xs text-gray-500 dark:text-[#666]">Gérante de Passion Event Restaurant</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA BAND -->
-  <section class="bg-brand-orange py-20">
-    <div
-      class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
       <div>
-        <h2 class="font-jakarta text-4xl font-bold text-gray-900 dark:text-white mb-3">Prêt à créer des vidéos qui
-          convertissent vraiment ?</h2>
-        <p class="text-orange-200 text-lg">Réponse garantie sous 24h. Devis gratuit et sans engagement.</p>
-      </div>
-      <div class="flex gap-4 shrink-0">
-        <a href="contact.html"
-          class="bg-white text-brand-orange font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors">Demander
-          un devis</a>
-        <a href="https://wa.me/22893791188" target="_blank" rel="noopener noreferrer"
-          class="bg-white text-brand-orange font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors flex items-center gap-2">
-          <svg class="w-5 h-5 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.706 1.459h.008c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg> WhatsApp
-        </a>
+        <p class="site-footer-title">Contact</p>
+        <ul class="site-footer-list" role="list">
+          <li><span class="site-footer-link"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#map-pin"></use></svg> Lomé, Togo</span></li>
+          <li><a href="mailto:thierryamenyah1@gmail.com" class="site-footer-link"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#mail"></use></svg> thierryamenyah1@gmail.com</a></li>
+          <li><a href="tel:+22893791188" class="site-footer-link"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#phone"></use></svg> +228 93 79 11 88</a></li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bg-white dark:bg-[#080808] border-t border-gray-200 dark:border-[#1a1a1a] py-16">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-        <div class="col-span-1 md:col-span-2">
-          <a href="index.html" class="block mb-4">
-            <img src="assets/logo.PNG" alt="GENESYS"
-              class="h-8 w-auto dark:invert dark:hue-rotate-180 transition-all duration-300">
-          </a>
-          <p class="text-sm text-gray-500 dark:text-[#555] leading-relaxed max-w-xs mb-6">Nous ne vendons pas des
-            vidéos. Nous vendons des résultats. La vidéo n'est que notre arme</p>
-          <div class="flex gap-3">
-            <a href="https://www.instagram.com/genesyshousestudio?igsh=MXBkajNiYzNvdmxzaQ%3D%3D&utm_source=qr"
-              target="_blank" rel="noopener noreferrer"
-              class="flex items-center justify-center bg-gray-100 dark:bg-[#111] border border-gray-300 dark:border-[#222] rounded-lg w-10 h-10 text-gray-500 dark:text-[#666] hover:text-brand-orange dark:hover:text-brand-orange hover:border-brand-orange/40 dark:hover:border-brand-orange/40 transition-colors"
-              aria-label="Instagram">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-            <a href="https://www.tiktok.com/@genesyshouse?_r=1&_t=ZS-96gQPHBkm3k" target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center justify-center bg-gray-100 dark:bg-[#111] border border-gray-300 dark:border-[#222] rounded-lg w-10 h-10 text-gray-500 dark:text-[#666] hover:text-brand-orange dark:hover:text-brand-orange hover:border-brand-orange/40 dark:hover:border-brand-orange/40 transition-colors"
-              aria-label="TikTok">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-gray-400 dark:text-[#444] uppercase tracking-widest font-bold mb-5">Navigation</p>
-          <div class="flex flex-col gap-3">
-            <a href="portfolio.html"
-              class="text-sm text-gray-500 dark:text-[#666] hover:text-gray-900 dark:text-white transition-colors">Portfolio
-              / Portfolio</a>
-            <a href="services.html"
-              class="text-sm text-gray-500 dark:text-[#666] hover:text-gray-900 dark:text-white transition-colors">Services
-              & Tarifs</a>
-            <a href="about.html"
-              class="text-sm text-gray-500 dark:text-[#666] hover:text-gray-900 dark:text-white transition-colors">À
-              propos</a>
-            <a href="contact.html"
-              class="text-sm text-gray-500 dark:text-[#666] hover:text-gray-900 dark:text-white transition-colors">Contact</a>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs text-gray-400 dark:text-[#444] uppercase tracking-widest font-bold mb-5">Contact</p>
-          <div class="flex flex-col gap-3">
-            <p class="text-sm text-gray-500 dark:text-[#666] flex items-center gap-2"><i data-lucide="map-pin"
-                class="w-3.5 h-3.5 text-brand-orange"></i> Lomé, Togo</p>
-            <a href="mailto:thierryamenyah1@gmail.com"
-              class="text-sm text-gray-500 dark:text-[#666] hover:text-gray-900 dark:text-white flex items-center gap-2 transition-colors"><i
-                data-lucide="mail" class="w-3.5 h-3.5 text-brand-orange"></i> thierryamenyah1@gmail.com</a>
-            <p class="text-sm text-gray-500 dark:text-[#666] flex items-center gap-2"><i data-lucide="phone"
-                class="w-3.5 h-3.5 text-brand-orange"></i>+228 93 79 11 88</p>
-          </div>
-        </div>
-      </div>
-      <div
-        class="border-t border-gray-200 dark:border-[#1a1a1a] pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400 dark:text-[#444]">
-        <span>© 2026 GENESYS House — Lomé, Togo</span>
-        <span>Tous droits réservés</span>
+    <div class="container">
+      <div class="site-footer-bottom">
+        <p>© 2026 Genesys House, Lomé</p>
+        <p>Tous droits réservés</p>
       </div>
     </div>
   </footer>
-
-  <script>
-    // Theme logic
-    function toggleTheme() {
-      const html = document.documentElement;
-      if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
-      } else {
-        html.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-      }
-    }
-
-    // Init theme
-    if (localStorage.getItem('theme') === 'light') {
-      document.documentElement.classList.remove('dark');
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobileMenu');
-      const icon = document.getElementById('burgerIcon');
-      if (menu.classList.contains('hidden')) {
-        menu.classList.remove('hidden');
-        icon.setAttribute('data-lucide', 'x');
-      } else {
-        menu.classList.add('hidden');
-        icon.setAttribute('data-lucide', 'menu');
-      }
-      lucide.createIcons();
-    }
-
-    lucide.createIcons();</script>
-
-  <!-- CHATBOT WIDGET -->
-  <div id="chatbot-widget" class="fixed bottom-6 right-6 z-[9999]">
-    <!-- Chat Panel (hidden by default) -->
-    <div id="chatbot-panel"
-      class="hidden mb-4 w-80 rounded-2xl shadow-2xl overflow-hidden border border-gray-200 dark:border-[#1f1f1f]">
-      <div class="bg-gradient-to-r from-brand-orange to-orange-500 p-4 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
-            <i data-lucide="bot" class="w-5 h-5 text-white"></i>
-          </div>
-          <div>
-            <p class="text-sm font-bold text-white">GENESYS Assistant</p>
-            <p class="text-[11px] text-orange-100">En ligne • Réponse rapide</p>
-          </div>
-        </div>
-        <button onclick="toggleChatbot()" class="text-white/70 hover:text-white transition-colors">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="bg-white dark:bg-[#0d0d0d] p-4 h-64 overflow-y-auto flex flex-col gap-3">
-        <div class="bg-orange-50 dark:bg-[#1a0a00] rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] self-start">
-          <p class="text-sm text-gray-700 dark:text-[#ccc]">👋 Bonjour ! Je suis l'assistant GENESYS.</p>
-          <p class="text-[10px] text-gray-400 dark:text-[#555] mt-1.5">Maintenant</p>
-        </div>
-        <div class="bg-orange-50 dark:bg-[#1a0a00] rounded-2xl rounded-tl-sm p-3.5 max-w-[85%] self-start">
-          <p class="text-sm text-gray-700 dark:text-[#ccc]">Posez-moi vos questions sur nos services, tarifs, ou
-            demandez un devis rapide ! 🎬</p>
-          <p class="text-[10px] text-gray-400 dark:text-[#555] mt-1.5">Maintenant</p>
-        </div>
-      </div>
-      <div class="bg-white dark:bg-[#0d0d0d] p-3 border-t border-gray-200 dark:border-[#1f1f1f]">
-        <div class="flex gap-2">
-          <input type="text" placeholder="Tapez votre message..."
-            class="flex-1 bg-gray-50 dark:bg-[#070707] border border-gray-200 dark:border-[#2a2a2a] rounded-xl px-3.5 py-2.5 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-[#555] focus:border-brand-orange outline-none transition-colors">
-          <button class="bg-brand-orange text-white rounded-xl px-3.5 py-2.5 hover:bg-orange-600 transition-colors">
-            <i data-lucide="send" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-    <!-- Floating Button -->
-    <button onclick="toggleChatbot()" id="chatbot-btn"
-      class="w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:scale-110 hover:shadow-xl transition-all duration-300 relative group bg-transparent border-0 p-0">
-      <img src="assets/chatbot.png" alt="GENESYS Assistant"
-        class="chatbot-icon-open w-16 h-16 object-contain drop-shadow-lg">
-      <div
-        class="chatbot-icon-close hidden w-14 h-14 bg-gradient-to-r from-brand-orange to-orange-500 rounded-full flex items-center justify-center">
-        <i data-lucide="x" class="w-6 h-6 text-white"></i>
-      </div>
-      <span
-        class="absolute -top-1 -right-1 w-4 h-4 bg-[#00A86B] rounded-full border-2 border-white dark:border-[#050505]"
-        style="animation: pulse 2s infinite;"></span>
-    </button>
-  </div>
-
-  <style>
-    @keyframes pulse {
-
-      0%,
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      50% {
-        opacity: 0.7;
-        transform: scale(1.15);
-      }
-    }
-  </style>
-
-  <script>
-    function toggleChatbot() {
-      const panel = document.getElementById('chatbot-panel');
-      const iconOpen = document.querySelector('.chatbot-icon-open');
-      const iconClose = document.querySelector('.chatbot-icon-close');
-      if (panel.classList.contains('hidden')) {
-        panel.classList.remove('hidden');
-        iconOpen.classList.add('hidden');
-        iconClose.classList.remove('hidden');
-      } else {
-        panel.classList.add('hidden');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-      }
-      lucide.createIcons();
-    }
-  </script>
-
+  <!-- @end site-footer -->
+  <!-- @partial mobile-cta -->
+  <nav class="mobile-cta" aria-label="Contact rapide">
+    <a href="https://wa.me/22893791188" class="btn btn-whatsapp" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="assets/icons/sprite.svg#whatsapp"></use></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="contact.html" class="btn btn-primary">Demander un devis</a>
+  </nav>
+  <!-- @end mobile-cta -->
+  <!-- @partial site-scripts -->
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/ui.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <!-- @end site-scripts -->
 </body>
 
 </html>
