@@ -73,6 +73,14 @@ await test('Formulaire : e-mail invalide à la sortie du champ, correction en di
   assert.doesNotMatch((await attr(page, '#email', 'aria-describedby')) ?? '', /email-error/);
 });
 
+await test('Formulaire : clic sur Envoyer juste après une saisie invalide, l’envoi a bien lieu', async (page) => {
+  // Régression : le message inséré à la sortie du champ décalait le bouton et le clic tombait à côté
+  await page.fill('#email', 'invalide');
+  await page.click('#demo-form [type="submit"]');
+  assert.equal(await page.isVisible('[data-form-summary]'), true, 'le formulaire n’a pas été soumis');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'nom');
+});
+
 await test('Formulaire : aide conservée + erreur sur le téléphone', async (page) => {
   await page.fill('#tel', '12');
   await page.keyboard.press('Tab');

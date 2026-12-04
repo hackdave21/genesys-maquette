@@ -142,9 +142,20 @@
     form.dataset.validateReady = 'true';
     form.noValidate = true;
 
+    // Appui sur le bouton d'envoi : on suspend la validation à la sortie du champ.
+    // Sinon le message d'erreur inséré décale le bouton sous le pointeur et le clic
+    // tombe à côté (l'envoi ne part pas). L'envoi valide de toute façon tout le formulaire.
+    var submitting = false;
+    form.addEventListener('pointerdown', function (e) {
+      if (!e.target.closest('[type="submit"]')) return;
+      submitting = true;
+      setTimeout(function () { submitting = false; }, 600);
+    });
+
     form.addEventListener('focusout', function (e) {
       var el = e.target;
       if (!el.matches || !el.matches('input, select, textarea')) return;
+      if (submitting || (e.relatedTarget && e.relatedTarget.type === 'submit' && e.relatedTarget.form === form)) return;
       // Groupe radio : on attend que le focus quitte tout le groupe
       if (el.type === 'radio' && e.relatedTarget && e.relatedTarget.name === el.name) return;
       if (el.value || el.dataset.touched || el.type === 'checkbox') {
