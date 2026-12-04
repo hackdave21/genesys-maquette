@@ -135,6 +135,7 @@
 @import "./components/feedback.css";
 @import "./components/table.css";
 @import "./components/layout.css";
+@import "./components/disclosure.css";
 
 /* Pages (phase 4) */
 @import "./pages/home.css";

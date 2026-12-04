@@ -139,6 +139,64 @@ await test('Contact mobile : formulaire avant les coordonnées, sans débordemen
   assert.ok(form < aside);
 }, { width: 360, height: 760 });
 
+// --- Offres --------------------------------------------------------------
+await test('Offres : chaque bouton d’offre pré-remplit une option existante du devis', 'services.html', async (page) => {
+  const presets = await page.locator('main a[href*="contact.html?pack="]').evaluateAll((as) => as.map((a) => new URL(a.href).searchParams.get('pack')));
+  assert.deepEqual(presets, ['bronze', 'silver', 'gold', 'performance', 'souvenir', 'prestige', 'royal']);
+  await page.goto(`${server.url}/contact.html`);
+  const options = await page.locator('#type option').evaluateAll((os) => os.map((o) => o.value));
+  for (const p of presets) assert.ok(options.includes(p), `option « ${p} » absente du formulaire de devis`);
+});
+
+await test('Offres : un seul h1, hiérarchie continue, prix tous affichés', 'services.html', async (page) => {
+  const levels = await page.evaluate(() => [...document.querySelectorAll('main h1, main h2, main h3')].map((h) => +h.tagName[1]));
+  assert.equal(levels.filter((l) => l === 1).length, 1);
+  levels.forEach((l, i) => i && assert.ok(l - levels[i - 1] <= 1, `saut h${levels[i - 1]} → h${l}`));
+  const prices = await page.locator('.pack-price').allTextContents();
+  assert.equal(prices.length, 7);
+  assert.equal(await page.locator('#ponctuels tbody tr').count(), 6);
+});
+
+await test('Offres mobile : carrousels défilants, focusables, sans débordement de page', 'services.html', async (page) => {
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  const scrollers = await page.locator('.scroller').evaluateAll((els) => els.map((e) => ({
+    scrollable: e.scrollWidth > e.clientWidth, tabindex: e.getAttribute('tabindex'), label: e.getAttribute('aria-label'),
+  })));
+  assert.equal(scrollers.length, 2);
+  for (const s of scrollers) {
+    assert.ok(s.scrollable, 'carrousel non défilant');
+    assert.equal(s.tabindex, '0');
+    assert.ok(s.label);
+  }
+  await page.focus('#abonnements .scroller');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(400);
+  assert.ok(await page.locator('#abonnements .scroller').evaluate((e) => e.scrollLeft > 0), 'défilement au clavier');
+  assert.equal(await page.locator('#ponctuels .table-stack td >> nth=0').evaluate((td) => getComputedStyle(td).display), 'grid');
+}, { width: 360, height: 760 });
+
+await test('Offres desktop : grilles sans défilement horizontal', 'services.html', async (page) => {
+  const scrollable = await page.locator('.scroller').evaluateAll((els) => els.map((e) => e.scrollWidth > e.clientWidth + 1));
+  assert.deepEqual(scrollable, [false, false]);
+  assert.equal(await page.isVisible('.scroller-hint'), false);
+}, { width: 1440, height: 900 });
+
+await test('Offres : FAQ au clavier et ancres sous l’en-tête collant', 'services.html', async (page) => {
+  const summary = page.locator('#faq summary').first();
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#faq details').first().evaluate((d) => d.open), true);
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#faq details').first().evaluate((d) => d.open), false);
+  await page.click('.page-nav a[href="#evenements"]');
+  await page.waitForTimeout(800);
+  const [titleTop, headerBottom] = await page.evaluate(() => [
+    document.getElementById('titre-evenements').getBoundingClientRect().top,
+    document.querySelector('.site-header').getBoundingClientRect().bottom,
+  ]);
+  assert.ok(titleTop >= headerBottom, `titre masqué par l’en-tête (${titleTop} < ${headerBottom})`);
+});
+
 await browser.close();
 server.close();
 for (const [status, name, err] of results) console.log(`${status} ${name}${err ? `\n    → ${err}` : ''}`);

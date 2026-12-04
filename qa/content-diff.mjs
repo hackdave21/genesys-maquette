@@ -15,6 +15,8 @@ const server = await start(4175);
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 await tab.goto(`${server.url}/${page}`, { waitUntil: 'networkidle' });
+// Les accordéons fermés ne comptent pas dans innerText : on les ouvre avant la mesure
+await tab.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
 const current = await tab.evaluate(() => ({
   text: document.body.innerText,
   links: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')),

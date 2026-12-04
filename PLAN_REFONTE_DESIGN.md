@@ -684,11 +684,16 @@ Défauts trouvés et corrigés pendant la phase : menu mobile limité à la haut
 |---|---|---|
 | `index.html` (accueil) | ✅ migrée le 4 décembre 2026 | Hero : titre, appels à l'action, chiffres clés en ligne sobre ; showreel encadré par l'arc « découpe » (seule animation orchestrée du site, tracée une fois, instantanée en mouvement réduit). Réalisations en cartes cliquables, 4 packs avec lien vers le devis pré-rempli (`contact.html?pack=…`), méthode en 4 étapes numérotées, témoignage, bandeau final devis + WhatsApp. Styles : `src/styles/pages/home.css` |
 | `contact.html` | ✅ migrée le 4 décembre 2026 | Vrai formulaire validé (`forms.js`), budget en pastilles radio, type de projet pré-rempli par `?pack=`. **Envoi sans faux succès** (`assets/js/contact.js`) : avec `data-endpoint`, envoi JSON au serveur (chargement, succès, erreur avec données conservées) ; sans serveur, la demande rédigée est envoyée en un clic par WhatsApp ou e-mail. Coordonnées, horaires et réseaux en colonne latérale (sous le formulaire sur mobile). L'option « Pack PME Visibilité », absente des offres publiées, est remplacée par les 4 packs réels |
-| `services.html` | À faire | |
+| `services.html` (offres) | ✅ migrée le 4 décembre 2026 | Navigation interne par ancres (abonnements, services ponctuels, événements, FAQ). 4 abonnements et 3 packs événementiels en **carrousel défilant sur mobile** (accessible au clavier), en grille sur grand écran ; chaque offre pré-remplit le devis (options Souvenir, Prestige, Royal, audit et formation ajoutées au formulaire). Tableau des services ponctuels empilé sur mobile. FAQ en accordéon natif (`<details>`). Nouveaux composants : `src/styles/components/disclosure.css` (accordéon, carrousel, ancres) et `.badge-row` |
 | `portfolio.html` | À faire | |
 | `about.html` | À faire | |
 | `login.html`, `register.html` | À faire | |
 
 Outils ajoutés : `qa/content-diff.mjs` (`npm run content-diff -- page.html`) compare le texte et les liens d'une page migrée avec la référence ; `qa/pages.test.mjs` (`npm run test:pages`, 12 tests) couvre l'accueil et le parcours de devis complet. L'outil de partials conserve désormais les fins de ligne de chaque fichier (CRLF sous Windows).
+
+**Incohérences relevées dans le contenu d'origine (conservées telles quelles, à arbitrer par Genesys)** :
+- la FAQ des offres cite un « Pack Découverte » qui n'existe dans aucune offre ;
+- la formation vaut 250 000 FCFA la journée dans le tableau des services ponctuels, mais 150 000 FCFA par personne dans la FAQ ;
+- le pack mis en avant diffère : Silver (« le plus choisi ») sur l'accueil, Gold (« le plus complet ») sur la page Offres.
 
 Contenus en attente : vraies vidéos et vignettes (le bouton lecture du hero mène pour l'instant aux réalisations ; les cartes affichent une vignette aux couleurs de la charte), adresse e-mail professionnelle, adresse du serveur de réception des devis (`data-endpoint`).
