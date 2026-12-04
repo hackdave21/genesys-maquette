@@ -1,0 +1,24 @@
+{
+  "page": "admin/dashboard.html",
+  "theme": "light",
+  "title": "Tableau de bord - GENESYS Admin",
+  "links": [
+    "../index.html",
+    "dashboard.html",
+    "devis.html",
+    "projets.html",
+    "#",
+    "temoignages-ajouter.html",
+    "temoignages-liste.html",
+    "videos-ajouter.html",
+    "videos-liste.html",
+    "#",
+    "../index.html",
+    "login.html",
+    "devis.html",
+    "devis.html",
+    "devis.html",
+    "devis.html"
+  ],
+  "text": "ADMIN PANEL\nGÉNÉRAL\nTableau de bord\nDemandes de Devis\nProjets & Kanban\nClients & Contacts\nCONTENU SITE\nTémoignages\nVidéos\nConfiguration\nVoir le site\nTableau de bord\nTA\nThierry Amenyah\nCHIFFRE D'AFFAIRES\n3.4M FCFA\n+18.2% ce mois\nDEVIS REÇUS\n12 demandes\n4 nouveaux cette sem.\nPROJETS EN COURS\n8 actifs\n1 retard critique\nTAUX CONVERSION\n28.4%\n+2.1% vs mois préc.\nCA Généré par Mois (FCFA)\nSemestre 2026\n400K\nJan\n600K\nFév\n800K\nMar\n650K\nAvr\n950K\nMai\n1.1M\nJuin\nActivité récente\nTout voir\nProjet Ecobank Spot marqué Terminé\nIl y a 10 min\nPaiement reçu : 150 000 FCFA\nIl y a 2h\nNouveau projet planifié : Le Belvédère Reels\nIl y a 5h\nDevis soumis : ONG Espoir Togo\nHier\nNouveau client : Hôtel Sarakawa\nAvant-hier\nDernières demandes de devis\nVoir tous les devis\nCLIENT\tPROJET\tBUDGET\tSTATUT\tDATE\nHotel Sarakawa\tCouverture Galas & Fêtes\t350k - 700k FCFA\tNouveau\tAujourd'hui\tVoir →\nNGO Espoir Togo\tFilm Institutionnel 3 min\tSur devis\tDevis Envoyé\tHier\tVoir →\nLe Belvédère\tPack 4 Reels Promotion\t250 000 FCFA\tAccepté\t24 mai 2026\tVoir →"
+}

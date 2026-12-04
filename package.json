@@ -1,0 +1,20 @@
+{
+  "name": "genesys-maquette",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Site GENESYS - outillage de la refonte design",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/styles/app.css -o ./frontend/assets/css/app.css --watch=always",
+    "build": "tailwindcss -i ./src/styles/app.css -o ./frontend/assets/css/app.css --minify",
+    "baseline": "node qa/capture.mjs baseline",
+    "capture": "node qa/capture.mjs current",
+    "icons": "node tools/icons.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "lucide": "1.87.0",
+    "lucide-static": "1.87.0",
+    "playwright": "1.65.2",
+    "tailwindcss": "4.3.5"
+  }
+}

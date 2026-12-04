@@ -1,0 +1,16 @@
+/* ==========================================================================
+   GENESYS — feuille de style source (Tailwind v4)
+   Compilée vers frontend/assets/css/app.css par `npm run build`.
+   Les pages encore sur le CDN Tailwind ne chargent pas ce fichier :
+   la migration se fait page par page (voir PLAN_REFONTE_DESIGN.md).
+   ========================================================================== */
+
+@import "tailwindcss" source(none);
+
+/* Fichiers analysés pour générer les classes utilitaires */
+@source "../../frontend/**/*.{html,js}";
+@source "./**/*.css";
+
+@import "./fonts.css";
+
+/* Phase 1 : tokens.css, base.css, puis composants */

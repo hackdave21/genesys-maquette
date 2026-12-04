@@ -1,0 +1,12 @@
+{
+  "page": "login.html",
+  "theme": "light",
+  "title": "Connexion - GENESYS House",
+  "links": [
+    "index.html",
+    "index.html",
+    "#",
+    "register.html"
+  ],
+  "text": "Retour à l'accueil\nBon retour !\nEntrez vos identifiants pour accéder à votre espace client\nADRESSE E-MAIL\nMOT DE PASSE\nMot de passe oublié ?\nSe souvenir de moi\nSe connecter\nNouveau sur GENESYS ? Créer un compte\n© 2026 GENESYS House — Lomé, Togo. Tous droits réservés."
+}
