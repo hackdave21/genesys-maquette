@@ -67,7 +67,7 @@ await test('Formulaire : e-mail invalide à la sortie du champ, correction en di
   await page.fill('#email', 'kofi@entreprise');
   await page.keyboard.press('Tab');
   assert.match(await page.textContent('#email-error'), /adresse e-mail valide/);
-  await page.fill('#email', 'kofi@entreprise.tg');
+  await page.fill('#email', 'kofi@entreprise.com');
   assert.equal(await page.isVisible('#email-error'), false);
   assert.equal(await attr(page, '#email', 'aria-invalid'), null);
   assert.doesNotMatch((await attr(page, '#email', 'aria-describedby')) ?? '', /email-error/);
@@ -89,7 +89,7 @@ await test('Formulaire : aide conservée + erreur sur le téléphone', async (pa
 
 await test('Formulaire valide : bouton en chargement puis notification', async (page) => {
   await page.fill('#nom', 'Kofi Adzoa');
-  await page.fill('#email', 'kofi@entreprise.tg');
+  await page.fill('#email', 'kofi@entreprise.com');
   await page.selectOption('#type', 'Spot publicitaire');
   await page.click('label.chip:has-text("150 000 à 350 000")');
   assert.equal(await page.isChecked('input[value="150-350"]'), true);

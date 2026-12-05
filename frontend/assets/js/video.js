@@ -2,7 +2,7 @@
    GENESYS — lecture vidéo en modale
    --------------------------------------------------------------------------
    <button type="button" class="play-button" data-video="https://www.youtube.com/watch?v=ID"
-           data-video-title="Ecobank Togo, spot publicitaire" aria-label="Lire la vidéo Ecobank Togo">…</button>
+           data-video-title="Ecobank, spot publicitaire" aria-label="Lire la vidéo Ecobank">…</button>
 
    - Aucune iframe n'est chargée avant le clic (performance, pas de cookies tiers).
    - YouTube passe par youtube-nocookie.com ; Vimeo et les fichiers .mp4 sont acceptés.

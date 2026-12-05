@@ -44,10 +44,10 @@ const clippedButtons = (page) => page.evaluate(() => [...document.querySelectorA
 
 async function fillValid(page) {
   await page.fill('#nom', 'Kofi Adzoa');
-  await page.fill('#email', 'kofi@entreprise.tg');
-  await page.fill('#entreprise', 'Ecobank Togo');
-  await page.selectOption('#type', 'spot');
-  await page.click('label.chip:has-text("150 000 à 350 000")');
+  await page.fill('#email', 'kofi@entreprise.com');
+  await page.fill('#entreprise', 'Ecobank');
+  await page.selectOption('#type', 'creative');
+  await page.click('label.chip:has-text("150 000 à 400 000")');
   await page.fill('#message', 'Spot de 30 secondes pour le lancement.');
 }
 
@@ -58,9 +58,9 @@ await test('Accueil : un seul h1, hiérarchie de titres continue', 'index.html',
   levels.forEach((l, i) => i && assert.ok(l - levels[i - 1] <= 1, `saut de niveau h${levels[i - 1]} → h${l}`));
 });
 
-await test('Accueil : chaque pack mène au devis pré-rempli', 'index.html', async (page) => {
+await test('Accueil : chaque offre mène au devis pré-rempli ou à son détail', 'index.html', async (page) => {
   const hrefs = await page.locator('.card-pack a.btn').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-  assert.deepEqual(hrefs, ['contact.html?pack=bronze', 'contact.html?pack=silver', 'contact.html?pack=gold', 'contact.html?pack=performance']);
+  assert.deepEqual(hrefs, ['contact.html?pack=pme', 'services.html#unite', 'services.html#abonnements', 'services.html#campagnes']);
 });
 
 await test('Accueil : arc du hero tracé une seule fois, instantané en mouvement réduit', 'index.html', async (page) => {
@@ -84,8 +84,8 @@ await test('Accueil mobile : titre et appels à l’action avant la vidéo, sans
 }, { width: 360, height: 760 });
 
 // --- Contact -------------------------------------------------------------
-await test('Contact : pré-remplissage depuis ?pack=silver', 'contact.html?pack=silver', async (page) => {
-  assert.equal(await page.inputValue('#type'), 'silver');
+await test('Contact : pré-remplissage depuis ?pack=growth', 'contact.html?pack=growth', async (page) => {
+  assert.equal(await page.inputValue('#type'), 'growth');
 });
 
 await test('Contact : paramètre inconnu ignoré', 'contact.html?pack=inexistant', async (page) => {
@@ -107,7 +107,7 @@ await test('Contact sans serveur : demande rédigée, envoi WhatsApp et e-mail',
   assert.equal(await page.evaluate(() => document.activeElement.id), 'devis-envoi', 'focus sur l’étape finale');
   const wa = decodeURIComponent(await attr(page, '#envoi-whatsapp', 'href'));
   assert.ok(wa.startsWith('https://wa.me/22893791188?text='));
-  for (const s of ['Nom : Kofi Adzoa', 'Entreprise : Ecobank Togo', 'Type de projet : Spot publicitaire', 'Budget estimé : 150 000 à 350 000 FCFA', 'Spot de 30 secondes']) {
+  for (const s of ['Nom : Kofi Adzoa', 'Entreprise : Ecobank', 'Type de projet : Vidéo Creative', 'Budget estimé : 150 000 à 400 000 FCFA', 'Spot de 30 secondes']) {
     assert.ok(wa.includes(s), `message WhatsApp sans « ${s} »`);
   }
   const mail = decodeURIComponent(await attr(page, '#envoi-email', 'href'));
@@ -131,7 +131,7 @@ await test('Contact avec serveur : succès réel après réponse 200', 'contact.
   await page.click('#devis-form [type="submit"]');
   await page.waitForSelector('#devis-succes:not([hidden])');
   assert.equal(payload.nom, 'Kofi Adzoa');
-  assert.equal(payload.type, 'spot');
+  assert.equal(payload.type, 'creative');
 });
 
 await test('Contact avec serveur : erreur 500 → message, données conservées', 'contact.html', async (page) => {
@@ -159,7 +159,7 @@ await test('Contact mobile : formulaire avant les coordonnées, sans débordemen
 // --- Offres --------------------------------------------------------------
 await test('Offres : chaque bouton d’offre pré-remplit une option existante du devis', 'services.html', async (page) => {
   const presets = await page.locator('main a[href*="contact.html?pack="]').evaluateAll((as) => as.map((a) => new URL(a.href).searchParams.get('pack')));
-  assert.deepEqual(presets, ['bronze', 'silver', 'gold', 'performance', 'souvenir', 'prestige', 'royal']);
+  assert.deepEqual(presets, ['pme', 'essential', 'creative', 'cinematic', 'starter', 'growth', 'business', 'strategie', 'lancement', 'corporate']);
   await page.goto(`${server.url}/contact.html`);
   const options = await page.locator('#type option').evaluateAll((os) => os.map((o) => o.value));
   for (const p of presets) assert.ok(options.includes(p), `option « ${p} » absente du formulaire de devis`);
@@ -170,8 +170,8 @@ await test('Offres : un seul h1, hiérarchie continue, prix tous affichés', 'se
   assert.equal(levels.filter((l) => l === 1).length, 1);
   levels.forEach((l, i) => i && assert.ok(l - levels[i - 1] <= 1, `saut h${levels[i - 1]} → h${l}`));
   const prices = await page.locator('.pack-price').allTextContents();
-  assert.equal(prices.length, 7);
-  assert.equal(await page.locator('#ponctuels tbody tr').count(), 6);
+  assert.equal(prices.length, 8);
+  assert.equal(await page.locator('#panel-fcfa tbody tr').count(), 5);
 });
 
 await test('Offres mobile : carrousels défilants, focusables, sans débordement de page', 'services.html', async (page) => {
@@ -190,14 +190,14 @@ await test('Offres mobile : carrousels défilants, focusables, sans débordement
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(400);
   assert.ok(await page.locator('#abonnements .scroller').evaluate((e) => e.scrollLeft > 0), 'défilement au clavier');
-  assert.equal(await page.locator('#ponctuels .table-stack td >> nth=0').evaluate((td) => getComputedStyle(td).display), 'grid');
+  assert.equal(await page.locator('#complementaires .table-stack td >> nth=0').evaluate((td) => getComputedStyle(td).display), 'grid');
 }, { width: 360, height: 760 });
 
 await test('Offres desktop : grilles sans défilement horizontal', 'services.html', async (page) => {
   const scrollable = await page.locator('.scroller').evaluateAll((els) => els.map((e) => e.scrollWidth > e.clientWidth + 1));
   assert.deepEqual(scrollable, [false, false]);
   assert.equal(await page.isVisible('.scroller-hint'), false);
-  assert.equal(await page.locator('#ponctuels .table-wrap').evaluate((e) => e.scrollWidth <= e.clientWidth + 1), true, 'tableau qui déborde');
+  assert.deepEqual(await page.locator('main .table-wrap').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).length), 0, 'tableau qui déborde');
   // Espace insécable : largeur normale (les fichiers Gotham fournis ont un glyphe U+00A0 de 25 em)
   const w = await page.evaluate(() => {
     const el = document.createElement('span'); el.textContent = '150 000 FCFA'; el.style.cssText = 'font-size:16px;white-space:nowrap';
@@ -213,10 +213,10 @@ await test('Offres : FAQ au clavier et ancres sous l’en-tête collant', 'servi
   assert.equal(await page.locator('#faq details').first().evaluate((d) => d.open), true);
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('#faq details').first().evaluate((d) => d.open), false);
-  await page.click('.page-nav a[href="#evenements"]');
+  await page.click('.page-nav a[href="#campagnes"]');
   await page.waitForTimeout(800);
   const [titleTop, headerBottom] = await page.evaluate(() => [
-    document.getElementById('titre-evenements').getBoundingClientRect().top,
+    document.getElementById('titre-campagnes').getBoundingClientRect().top,
     document.querySelector('.site-header').getBoundingClientRect().bottom,
   ]);
   assert.ok(titleTop >= headerBottom, `titre masqué par l’en-tête (${titleTop} < ${headerBottom})`);
@@ -233,7 +233,7 @@ await test('Réalisations : compteurs calculés d’après les projets', 'portfo
 
 await test('Réalisations : filtre, annonce, adresse partageable', 'portfolio.html', async (page) => {
   await page.click('[data-value="spot"]');
-  assert.deepEqual(await visibleProjects(page), ['Ecobank Togo', 'Moov Africa Togo']);
+  assert.deepEqual(await visibleProjects(page), ['Ecobank', 'Moov Africa']);
   assert.equal(await page.textContent('[data-portfolio-count]'), '2 réalisations dans cette catégorie');
   assert.equal(await attr(page, '[data-portfolio-count]', 'aria-live'), 'polite');
   assert.equal(await attr(page, '[data-value="spot"]', 'aria-pressed'), 'true');
@@ -300,7 +300,7 @@ await test('Connexion vide : 2 erreurs, focus sur l’e-mail, aucun message d’
 });
 
 await test('Connexion sans serveur : pas de faux succès, message honnête', 'login.html', async (page) => {
-  await page.fill('#email', 'kofi@entreprise.tg');
+  await page.fill('#email', 'kofi@entreprise.com');
   await page.fill('#mdp', 'motdepasse');
   await page.click('form [type="submit"]');
   assert.equal(await page.isVisible('[data-auth-notice]'), true);
@@ -312,7 +312,7 @@ await test('Connexion avec serveur : 401 → identifiants incorrects, 200 → re
   let status = 401;
   await page.route('**/api/login', (r) => r.fulfill({ status, body: '{}' }));
   await page.evaluate(() => { const f = document.querySelector('form[data-auth]'); f.dataset.endpoint = '/api/login'; f.dataset.redirect = 'portfolio.html'; });
-  await page.fill('#email', 'kofi@entreprise.tg');
+  await page.fill('#email', 'kofi@entreprise.com');
   await page.fill('#mdp', 'mauvais');
   await page.click('form [type="submit"]');
   await page.waitForFunction(() => !document.querySelector('[data-form-summary]').hidden);
@@ -338,7 +338,7 @@ await test('Inscription avec serveur : 409 → compte existant, confirmation non
   await page.route('**/api/register', async (r) => { payload = JSON.parse(r.request().postData()); await r.fulfill({ status: 409, body: '{}' }); });
   await page.evaluate(() => { document.querySelector('form[data-auth]').dataset.endpoint = '/api/register'; });
   await page.fill('#nom', 'Kofi Adzoa');
-  await page.fill('#email', 'kofi@entreprise.tg');
+  await page.fill('#email', 'kofi@entreprise.com');
   await page.fill('#tel', '+228 90 00 00 00');
   await page.fill('#mdp', 'motdepasse1');
   await page.fill('#mdp2', 'motdepasse1');
@@ -347,7 +347,7 @@ await test('Inscription avec serveur : 409 → compte existant, confirmation non
   await page.waitForFunction(() => !document.querySelector('[data-form-summary]').hidden);
   assert.match(await page.textContent('[data-form-summary]'), /Un compte existe déjà/);
   assert.equal(payload.password_confirm, undefined);
-  assert.equal(payload.email, 'kofi@entreprise.tg');
+  assert.equal(payload.email, 'kofi@entreprise.com');
 });
 
 await test('Authentification desktop : panneau de marque à gauche, un seul logo visible', 'login.html', async (page) => {

@@ -22,9 +22,9 @@
     required: 'Ce champ est obligatoire.',
     choice: 'Choisissez une option.',
     checkbox: 'Cochez cette case pour continuer.',
-    email: 'Entrez une adresse e-mail valide, par exemple nom@entreprise.tg.',
+    email: 'Entrez une adresse e-mail valide, par exemple nom@entreprise.com.',
     tel: 'Entrez un numéro valide, par exemple +228 90 00 00 00.',
-    url: 'Entrez une adresse web complète, par exemple https://exemple.tg.',
+    url: 'Entrez une adresse web complète, par exemple https://exemple.com.',
     minlength: function (n) { return 'Saisissez au moins ' + n + ' caractères.'; },
     pattern: 'Le format saisi n’est pas valide.',
     match: 'Les deux valeurs ne correspondent pas.'

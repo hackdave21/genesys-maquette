@@ -202,3 +202,11 @@
     line-height: 1.65;
   }
 }
+
+@layer components {
+  /* Variante à 3 colonnes (processus en 6 étapes, page Offres) */
+  @media (min-width: 1024px) {
+    .steps.steps-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .steps.steps-3 .step:nth-child(3n)::after { display: none; }
+  }
+}
